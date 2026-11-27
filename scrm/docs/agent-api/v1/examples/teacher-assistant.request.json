@@ -1,0 +1,19 @@
+{
+  "context": {
+    "studentId": "stu_demo_001",
+    "courseId": "course_demo_01"
+  },
+  "input": {
+    "type": "message",
+    "parts": [
+      {
+        "type": "text",
+        "text": "帮我快速看一下这位学员的学习进度、当前卡点和跟进重点。"
+      }
+    ]
+  },
+  "options": {
+    "verbosity": "concise",
+    "modelRouteId": "bailian-qwen-max"
+  }
+}

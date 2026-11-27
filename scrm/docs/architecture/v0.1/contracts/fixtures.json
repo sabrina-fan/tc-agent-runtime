@@ -1,0 +1,1443 @@
+{
+  "notice": "全部为合成协议样例，无真实数据、有效凭据或业务正确性背书。",
+  "createReference": {
+    "contractVersion": "1.0",
+    "runId": "11111111-1111-4111-8111-111111111111",
+    "taskId": "task-demo-001",
+    "generation": 1,
+    "scope": {
+      "tenantId": "tenant-demo",
+      "corpId": "corp-demo",
+      "teacherId": "teacher-demo",
+      "studentId": "student-demo",
+      "conversationId": "conversation-demo"
+    },
+    "versions": {
+      "inputRevision": "input-v7",
+      "ownerVersion": "owner-v2",
+      "policyVersion": "policy-v3",
+      "assetReleaseId": "assets-v5"
+    },
+    "courseRef": {
+      "courseId": "course-demo",
+      "courseVersion": "v1"
+    },
+    "triggerMessageIds": [
+      "msg-demo-1"
+    ],
+    "requestedCandidateCount": 1,
+    "deadlineAt": "2026-11-02T04:01:00Z",
+    "limits": {
+      "maxModelAttempts": 6,
+      "maxToolCalls": 8,
+      "maxOutputTokens": 6000
+    },
+    "executionProfile": "teacher-reply-text-v1",
+    "modelPolicyId": "scrm-text-policy-v1"
+  },
+  "cases": [
+    {
+      "name": "提交任务",
+      "schema": "RunCreate",
+      "valid": true,
+      "check": "schema",
+      "value": {
+        "contractVersion": "1.0",
+        "runId": "11111111-1111-4111-8111-111111111111",
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "scope": {
+          "tenantId": "tenant-demo",
+          "corpId": "corp-demo",
+          "teacherId": "teacher-demo",
+          "studentId": "student-demo",
+          "conversationId": "conversation-demo"
+        },
+        "versions": {
+          "inputRevision": "input-v7",
+          "ownerVersion": "owner-v2",
+          "policyVersion": "policy-v3",
+          "assetReleaseId": "assets-v5"
+        },
+        "courseRef": {
+          "courseId": "course-demo",
+          "courseVersion": "v1"
+        },
+        "triggerMessageIds": [
+          "msg-demo-1"
+        ],
+        "requestedCandidateCount": 1,
+        "deadlineAt": "2026-11-02T04:01:00Z",
+        "limits": {
+          "maxModelAttempts": 6,
+          "maxToolCalls": 8,
+          "maxOutputTokens": 6000
+        },
+        "executionProfile": "teacher-reply-text-v1",
+        "modelPolicyId": "scrm-text-policy-v1"
+      }
+    },
+    {
+      "name": "排队快照",
+      "schema": "RunSnapshot",
+      "valid": true,
+      "check": "schema",
+      "value": {
+        "contractVersion": "1.0",
+        "runId": "11111111-1111-4111-8111-111111111111",
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "status": "QUEUED",
+        "eventSequence": 1,
+        "acceptedAt": "2026-11-02T04:00:00Z",
+        "updatedAt": "2026-11-02T04:00:00Z",
+        "deadlineAt": "2026-11-02T04:01:00Z",
+        "usageRevision": 1,
+        "usage": {
+          "modelAttempts": 0,
+          "toolCalls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "accountingStatus": "PROVISIONAL",
+          "models": []
+        },
+        "result": null,
+        "error": null,
+        "traceId": "22222222222222222222222222222222"
+      }
+    },
+    {
+      "name": "完成候选",
+      "schema": "RunSnapshot",
+      "valid": true,
+      "check": "semantic",
+      "value": {
+        "contractVersion": "1.0",
+        "runId": "11111111-1111-4111-8111-111111111111",
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "status": "SUCCEEDED",
+        "eventSequence": 5,
+        "acceptedAt": "2026-11-02T04:00:00Z",
+        "updatedAt": "2026-11-02T04:00:10Z",
+        "deadlineAt": "2026-11-02T04:01:00Z",
+        "usageRevision": 2,
+        "usage": {
+          "modelAttempts": 2,
+          "toolCalls": 2,
+          "inputTokens": 1200,
+          "outputTokens": 150,
+          "accountingStatus": "FINAL",
+          "models": [
+            {
+              "routeId": "text-route-demo",
+              "requestedModel": "configured-model-demo",
+              "actualModel": "actual-model-demo",
+              "attempts": 2,
+              "inputTokens": 1200,
+              "outputTokens": 150,
+              "providerRequestId": null
+            }
+          ]
+        },
+        "result": {
+          "disposition": "PROPOSE_REPLY",
+          "issues": [
+            {
+              "issueId": "issue-1",
+              "caseId": null,
+              "summary": "请教一项课程操作的下一步"
+            }
+          ],
+          "candidates": [
+            {
+              "candidateId": "candidate-1",
+              "replyMessages": [
+                {
+                  "messageId": "reply-1",
+                  "order": 1,
+                  "text": "可以先按课程中的这一步操作，再把执行结果发来，我们继续确认。",
+                  "resourceRefs": [],
+                  "evidenceIds": [
+                    "evidence-1"
+                  ]
+                }
+              ],
+              "coverage": [
+                {
+                  "issueId": "issue-1",
+                  "status": "ANSWERED",
+                  "replyMessageIds": [
+                    "reply-1"
+                  ],
+                  "reason": null
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "evidenceId": "evidence-1",
+              "kind": "ASSET",
+              "sourceRef": "asset-ref-demo",
+              "assetId": "procedure-demo",
+              "assetVersion": "v1",
+              "observedAt": "2026-11-02T04:00:00Z",
+              "excerpt": "合成样例：先完成指定操作，再观察执行结果。"
+            }
+          ],
+          "versions": {
+            "inputRevision": "input-v7",
+            "ownerVersion": "owner-v2",
+            "policyVersion": "policy-v3",
+            "assetReleaseId": "assets-v5",
+            "workflowVersion": "teacher-reply-v1",
+            "runtimeVersion": "demo-sha",
+            "promptVersion": "prompt-v1",
+            "skillVersions": [
+              "teacher-tone:v1"
+            ],
+            "modelPolicyId": "scrm-text-policy-v1"
+          },
+          "warnings": [],
+          "reason": null
+        },
+        "error": null,
+        "traceId": "22222222222222222222222222222222"
+      }
+    },
+    {
+      "name": "受控业务上下文",
+      "schema": "BusinessContext",
+      "valid": true,
+      "check": "schema",
+      "value": {
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "scope": {
+          "tenantId": "tenant-demo",
+          "corpId": "corp-demo",
+          "teacherId": "teacher-demo",
+          "studentId": "student-demo",
+          "conversationId": "conversation-demo"
+        },
+        "versions": {
+          "inputRevision": "input-v7",
+          "ownerVersion": "owner-v2",
+          "policyVersion": "policy-v3",
+          "assetReleaseId": "assets-v5"
+        },
+        "courseRef": {
+          "courseId": "course-demo",
+          "courseVersion": "v1"
+        },
+        "messages": [
+          {
+            "messageId": "msg-demo-1",
+            "senderRole": "STUDENT",
+            "text": "下一步应该怎么操作？",
+            "mediaRefs": [],
+            "sentAt": "2026-11-02T04:00:00Z"
+          }
+        ],
+        "facts": [
+          {
+            "key": "learning_progress",
+            "value": null,
+            "status": "UNKNOWN",
+            "sourceRef": null,
+            "observedAt": "2026-11-02T04:00:00Z"
+          }
+        ],
+        "serviceCases": [],
+        "skills": [
+          {
+            "skillId": "teacher-tone",
+            "version": "v1",
+            "sourceRef": "skill-demo-v1",
+            "instructions": "合成样例：简短、具体；事实未知时先澄清。"
+          }
+        ],
+        "policyBundle": {
+          "version": "policy-v3",
+          "normalizationVersion": "norm-v1",
+          "rules": []
+        },
+        "allowedTools": [
+          "get_student_facts",
+          "get_learning_progress",
+          "search_business_assets",
+          "get_course_resources",
+          "get_service_cases"
+        ],
+        "asOf": "2026-11-02T04:00:00Z"
+      }
+    },
+    {
+      "name": "检索工具",
+      "schema": "ToolRequest",
+      "valid": true,
+      "check": "schema",
+      "value": {
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "toolCallId": "tool-1",
+        "toolName": "search_business_assets",
+        "input": {
+          "query": "课程操作下一步",
+          "assetTypes": [
+            "TASK_PROCEDURE"
+          ],
+          "topK": 5
+        }
+      }
+    },
+    {
+      "name": "工具输入-get_student_facts",
+      "schema": "ToolRequest",
+      "valid": true,
+      "check": "schema",
+      "value": {
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "toolCallId": "tool-get_student_facts",
+        "toolName": "get_student_facts",
+        "input": {
+          "fields": [
+            "entitlement"
+          ]
+        }
+      }
+    },
+    {
+      "name": "工具输出-get_student_facts",
+      "schema": "ToolResponse",
+      "valid": true,
+      "check": "schema",
+      "value": {
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "toolCallId": "tool-get_student_facts",
+        "toolName": "get_student_facts",
+        "status": "UNAVAILABLE",
+        "data": {
+          "facts": []
+        },
+        "reason": "合成样例：未接入真实业务数据",
+        "asOf": "2026-11-02T04:00:00Z",
+        "policyVersion": "policy-v3"
+      }
+    },
+    {
+      "name": "工具输入-get_learning_progress",
+      "schema": "ToolRequest",
+      "valid": true,
+      "check": "schema",
+      "value": {
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "toolCallId": "tool-get_learning_progress",
+        "toolName": "get_learning_progress",
+        "input": {
+          "targetIds": []
+        }
+      }
+    },
+    {
+      "name": "工具输出-get_learning_progress",
+      "schema": "ToolResponse",
+      "valid": true,
+      "check": "schema",
+      "value": {
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "toolCallId": "tool-get_learning_progress",
+        "toolName": "get_learning_progress",
+        "status": "UNAVAILABLE",
+        "data": {
+          "facts": []
+        },
+        "reason": "合成样例：未接入真实业务数据",
+        "asOf": "2026-11-02T04:00:00Z",
+        "policyVersion": "policy-v3"
+      }
+    },
+    {
+      "name": "工具输入-search_business_assets",
+      "schema": "ToolRequest",
+      "valid": true,
+      "check": "schema",
+      "value": {
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "toolCallId": "tool-search_business_assets",
+        "toolName": "search_business_assets",
+        "input": {
+          "query": "课程操作下一步",
+          "assetTypes": [
+            "TASK_PROCEDURE"
+          ],
+          "topK": 5
+        }
+      }
+    },
+    {
+      "name": "工具输出-search_business_assets",
+      "schema": "ToolResponse",
+      "valid": true,
+      "check": "schema",
+      "value": {
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "toolCallId": "tool-search_business_assets",
+        "toolName": "search_business_assets",
+        "status": "UNAVAILABLE",
+        "data": {
+          "assets": []
+        },
+        "reason": "合成样例：未接入真实业务数据",
+        "asOf": "2026-11-02T04:00:00Z",
+        "policyVersion": "policy-v3"
+      }
+    },
+    {
+      "name": "工具输入-get_course_resources",
+      "schema": "ToolRequest",
+      "valid": true,
+      "check": "schema",
+      "value": {
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "toolCallId": "tool-get_course_resources",
+        "toolName": "get_course_resources",
+        "input": {
+          "targetIds": []
+        }
+      }
+    },
+    {
+      "name": "工具输出-get_course_resources",
+      "schema": "ToolResponse",
+      "valid": true,
+      "check": "schema",
+      "value": {
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "toolCallId": "tool-get_course_resources",
+        "toolName": "get_course_resources",
+        "status": "UNAVAILABLE",
+        "data": {
+          "resources": []
+        },
+        "reason": "合成样例：未接入真实业务数据",
+        "asOf": "2026-11-02T04:00:00Z",
+        "policyVersion": "policy-v3"
+      }
+    },
+    {
+      "name": "工具输入-get_service_cases",
+      "schema": "ToolRequest",
+      "valid": true,
+      "check": "schema",
+      "value": {
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "toolCallId": "tool-get_service_cases",
+        "toolName": "get_service_cases",
+        "input": {}
+      }
+    },
+    {
+      "name": "工具输出-get_service_cases",
+      "schema": "ToolResponse",
+      "valid": true,
+      "check": "schema",
+      "value": {
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "toolCallId": "tool-get_service_cases",
+        "toolName": "get_service_cases",
+        "status": "UNAVAILABLE",
+        "data": {
+          "cases": []
+        },
+        "reason": "合成样例：未接入真实业务数据",
+        "asOf": "2026-11-02T04:00:00Z",
+        "policyVersion": "policy-v3"
+      }
+    },
+    {
+      "name": "事件页",
+      "schema": "EventPage",
+      "valid": true,
+      "check": "schema",
+      "value": {
+        "events": [
+          {
+            "runId": "11111111-1111-4111-8111-111111111111",
+            "sequence": 1,
+            "occurredAt": "2026-11-02T04:00:00Z",
+            "type": "QUEUED",
+            "phase": null
+          }
+        ],
+        "nextSequence": 1,
+        "hasMore": false
+      }
+    },
+    {
+      "name": "需要追问仍有可审阅候选",
+      "schema": "RunSnapshot",
+      "valid": true,
+      "check": "semantic",
+      "value": {
+        "contractVersion": "1.0",
+        "runId": "11111111-1111-4111-8111-111111111111",
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "status": "SUCCEEDED",
+        "eventSequence": 5,
+        "acceptedAt": "2026-11-02T04:00:00Z",
+        "updatedAt": "2026-11-02T04:00:10Z",
+        "deadlineAt": "2026-11-02T04:01:00Z",
+        "usageRevision": 2,
+        "usage": {
+          "modelAttempts": 2,
+          "toolCalls": 2,
+          "inputTokens": 1200,
+          "outputTokens": 150,
+          "accountingStatus": "FINAL",
+          "models": [
+            {
+              "routeId": "text-route-demo",
+              "requestedModel": "configured-model-demo",
+              "actualModel": "actual-model-demo",
+              "attempts": 2,
+              "inputTokens": 1200,
+              "outputTokens": 150,
+              "providerRequestId": null
+            }
+          ]
+        },
+        "result": {
+          "disposition": "NEEDS_INPUT",
+          "issues": [
+            {
+              "issueId": "issue-1",
+              "caseId": null,
+              "summary": "请教一项课程操作的下一步"
+            }
+          ],
+          "candidates": [
+            {
+              "candidateId": "candidate-1",
+              "replyMessages": [
+                {
+                  "messageId": "reply-1",
+                  "order": 1,
+                  "text": "可以先按课程中的这一步操作，再把执行结果发来，我们继续确认。",
+                  "resourceRefs": [],
+                  "evidenceIds": [
+                    "evidence-1"
+                  ]
+                }
+              ],
+              "coverage": [
+                {
+                  "issueId": "issue-1",
+                  "status": "CLARIFY",
+                  "replyMessageIds": [
+                    "reply-1"
+                  ],
+                  "reason": null
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "evidenceId": "evidence-1",
+              "kind": "ASSET",
+              "sourceRef": "asset-ref-demo",
+              "assetId": "procedure-demo",
+              "assetVersion": "v1",
+              "observedAt": "2026-11-02T04:00:00Z",
+              "excerpt": "合成样例：先完成指定操作，再观察执行结果。"
+            }
+          ],
+          "versions": {
+            "inputRevision": "input-v7",
+            "ownerVersion": "owner-v2",
+            "policyVersion": "policy-v3",
+            "assetReleaseId": "assets-v5",
+            "workflowVersion": "teacher-reply-v1",
+            "runtimeVersion": "demo-sha",
+            "promptVersion": "prompt-v1",
+            "skillVersions": [
+              "teacher-tone:v1"
+            ],
+            "modelPolicyId": "scrm-text-policy-v1"
+          },
+          "warnings": [],
+          "reason": "需要学员补充当前操作结果"
+        },
+        "error": null,
+        "traceId": "22222222222222222222222222222222"
+      }
+    },
+    {
+      "name": "数字租户ID",
+      "schema": "RunCreate",
+      "valid": false,
+      "check": "schema",
+      "value": {
+        "contractVersion": "1.0",
+        "runId": "11111111-1111-4111-8111-111111111111",
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "scope": {
+          "tenantId": 9007199254740993,
+          "corpId": "corp-demo",
+          "teacherId": "teacher-demo",
+          "studentId": "student-demo",
+          "conversationId": "conversation-demo"
+        },
+        "versions": {
+          "inputRevision": "input-v7",
+          "ownerVersion": "owner-v2",
+          "policyVersion": "policy-v3",
+          "assetReleaseId": "assets-v5"
+        },
+        "courseRef": {
+          "courseId": "course-demo",
+          "courseVersion": "v1"
+        },
+        "triggerMessageIds": [
+          "msg-demo-1"
+        ],
+        "requestedCandidateCount": 1,
+        "deadlineAt": "2026-11-02T04:01:00Z",
+        "limits": {
+          "maxModelAttempts": 6,
+          "maxToolCalls": 8,
+          "maxOutputTokens": 6000
+        },
+        "executionProfile": "teacher-reply-text-v1",
+        "modelPolicyId": "scrm-text-policy-v1"
+      }
+    },
+    {
+      "name": "禁止未知字段",
+      "schema": "RunCreate",
+      "valid": false,
+      "check": "schema",
+      "value": {
+        "contractVersion": "1.0",
+        "runId": "11111111-1111-4111-8111-111111111111",
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "scope": {
+          "tenantId": "tenant-demo",
+          "corpId": "corp-demo",
+          "teacherId": "teacher-demo",
+          "studentId": "student-demo",
+          "conversationId": "conversation-demo"
+        },
+        "versions": {
+          "inputRevision": "input-v7",
+          "ownerVersion": "owner-v2",
+          "policyVersion": "policy-v3",
+          "assetReleaseId": "assets-v5"
+        },
+        "courseRef": {
+          "courseId": "course-demo",
+          "courseVersion": "v1"
+        },
+        "triggerMessageIds": [
+          "msg-demo-1"
+        ],
+        "requestedCandidateCount": 1,
+        "deadlineAt": "2026-11-02T04:01:00Z",
+        "limits": {
+          "maxModelAttempts": 6,
+          "maxToolCalls": 8,
+          "maxOutputTokens": 6000
+        },
+        "executionProfile": "teacher-reply-text-v1",
+        "apiKey": "not-a-real-key",
+        "modelPolicyId": "scrm-text-policy-v1"
+      }
+    },
+    {
+      "name": "不支持的备选数",
+      "schema": "RunCreate",
+      "valid": false,
+      "check": "schema",
+      "value": {
+        "contractVersion": "1.0",
+        "runId": "11111111-1111-4111-8111-111111111111",
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "scope": {
+          "tenantId": "tenant-demo",
+          "corpId": "corp-demo",
+          "teacherId": "teacher-demo",
+          "studentId": "student-demo",
+          "conversationId": "conversation-demo"
+        },
+        "versions": {
+          "inputRevision": "input-v7",
+          "ownerVersion": "owner-v2",
+          "policyVersion": "policy-v3",
+          "assetReleaseId": "assets-v5"
+        },
+        "courseRef": {
+          "courseId": "course-demo",
+          "courseVersion": "v1"
+        },
+        "triggerMessageIds": [
+          "msg-demo-1"
+        ],
+        "requestedCandidateCount": 2,
+        "deadlineAt": "2026-11-02T04:01:00Z",
+        "limits": {
+          "maxModelAttempts": 6,
+          "maxToolCalls": 8,
+          "maxOutputTokens": 6000
+        },
+        "executionProfile": "teacher-reply-text-v1",
+        "modelPolicyId": "scrm-text-policy-v1"
+      }
+    },
+    {
+      "name": "超出调用预算",
+      "schema": "RunCreate",
+      "valid": false,
+      "check": "schema",
+      "value": {
+        "contractVersion": "1.0",
+        "runId": "11111111-1111-4111-8111-111111111111",
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "scope": {
+          "tenantId": "tenant-demo",
+          "corpId": "corp-demo",
+          "teacherId": "teacher-demo",
+          "studentId": "student-demo",
+          "conversationId": "conversation-demo"
+        },
+        "versions": {
+          "inputRevision": "input-v7",
+          "ownerVersion": "owner-v2",
+          "policyVersion": "policy-v3",
+          "assetReleaseId": "assets-v5"
+        },
+        "courseRef": {
+          "courseId": "course-demo",
+          "courseVersion": "v1"
+        },
+        "triggerMessageIds": [
+          "msg-demo-1"
+        ],
+        "requestedCandidateCount": 1,
+        "deadlineAt": "2026-11-02T04:01:00Z",
+        "limits": {
+          "maxModelAttempts": 7,
+          "maxToolCalls": 8,
+          "maxOutputTokens": 6000
+        },
+        "executionProfile": "teacher-reply-text-v1",
+        "modelPolicyId": "scrm-text-policy-v1"
+      }
+    },
+    {
+      "name": "不支持的协议版本",
+      "schema": "RunCreate",
+      "valid": false,
+      "check": "schema",
+      "value": {
+        "contractVersion": "2.0",
+        "runId": "11111111-1111-4111-8111-111111111111",
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "scope": {
+          "tenantId": "tenant-demo",
+          "corpId": "corp-demo",
+          "teacherId": "teacher-demo",
+          "studentId": "student-demo",
+          "conversationId": "conversation-demo"
+        },
+        "versions": {
+          "inputRevision": "input-v7",
+          "ownerVersion": "owner-v2",
+          "policyVersion": "policy-v3",
+          "assetReleaseId": "assets-v5"
+        },
+        "courseRef": {
+          "courseId": "course-demo",
+          "courseVersion": "v1"
+        },
+        "triggerMessageIds": [
+          "msg-demo-1"
+        ],
+        "requestedCandidateCount": 1,
+        "deadlineAt": "2026-11-02T04:01:00Z",
+        "limits": {
+          "maxModelAttempts": 6,
+          "maxToolCalls": 8,
+          "maxOutputTokens": 6000
+        },
+        "executionProfile": "teacher-reply-text-v1",
+        "modelPolicyId": "scrm-text-policy-v1"
+      }
+    },
+    {
+      "name": "模型不能换学员",
+      "schema": "ToolRequest",
+      "valid": false,
+      "check": "schema",
+      "value": {
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "toolCallId": "tool-1",
+        "toolName": "search_business_assets",
+        "input": {
+          "query": "课程操作下一步",
+          "assetTypes": [
+            "TASK_PROCEDURE"
+          ],
+          "topK": 5,
+          "studentId": "another-student"
+        }
+      }
+    },
+    {
+      "name": "成功缺结果",
+      "schema": "RunSnapshot",
+      "valid": false,
+      "check": "schema",
+      "value": {
+        "contractVersion": "1.0",
+        "runId": "11111111-1111-4111-8111-111111111111",
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "status": "SUCCEEDED",
+        "eventSequence": 5,
+        "acceptedAt": "2026-11-02T04:00:00Z",
+        "updatedAt": "2026-11-02T04:00:10Z",
+        "deadlineAt": "2026-11-02T04:01:00Z",
+        "usageRevision": 2,
+        "usage": {
+          "modelAttempts": 2,
+          "toolCalls": 2,
+          "inputTokens": 1200,
+          "outputTokens": 150,
+          "accountingStatus": "FINAL",
+          "models": [
+            {
+              "routeId": "text-route-demo",
+              "requestedModel": "configured-model-demo",
+              "actualModel": "actual-model-demo",
+              "attempts": 2,
+              "inputTokens": 1200,
+              "outputTokens": 150,
+              "providerRequestId": null
+            }
+          ]
+        },
+        "result": null,
+        "error": null,
+        "traceId": "22222222222222222222222222222222"
+      }
+    },
+    {
+      "name": "正式回复没有候选",
+      "schema": "RunSnapshot",
+      "valid": false,
+      "check": "schema",
+      "value": {
+        "contractVersion": "1.0",
+        "runId": "11111111-1111-4111-8111-111111111111",
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "status": "SUCCEEDED",
+        "eventSequence": 5,
+        "acceptedAt": "2026-11-02T04:00:00Z",
+        "updatedAt": "2026-11-02T04:00:10Z",
+        "deadlineAt": "2026-11-02T04:01:00Z",
+        "usageRevision": 2,
+        "usage": {
+          "modelAttempts": 2,
+          "toolCalls": 2,
+          "inputTokens": 1200,
+          "outputTokens": 150,
+          "accountingStatus": "FINAL",
+          "models": [
+            {
+              "routeId": "text-route-demo",
+              "requestedModel": "configured-model-demo",
+              "actualModel": "actual-model-demo",
+              "attempts": 2,
+              "inputTokens": 1200,
+              "outputTokens": 150,
+              "providerRequestId": null
+            }
+          ]
+        },
+        "result": {
+          "disposition": "PROPOSE_REPLY",
+          "issues": [
+            {
+              "issueId": "issue-1",
+              "caseId": null,
+              "summary": "请教一项课程操作的下一步"
+            }
+          ],
+          "candidates": [],
+          "evidence": [
+            {
+              "evidenceId": "evidence-1",
+              "kind": "ASSET",
+              "sourceRef": "asset-ref-demo",
+              "assetId": "procedure-demo",
+              "assetVersion": "v1",
+              "observedAt": "2026-11-02T04:00:00Z",
+              "excerpt": "合成样例：先完成指定操作，再观察执行结果。"
+            }
+          ],
+          "versions": {
+            "inputRevision": "input-v7",
+            "ownerVersion": "owner-v2",
+            "policyVersion": "policy-v3",
+            "assetReleaseId": "assets-v5",
+            "workflowVersion": "teacher-reply-v1",
+            "runtimeVersion": "demo-sha",
+            "promptVersion": "prompt-v1",
+            "skillVersions": [
+              "teacher-tone:v1"
+            ],
+            "modelPolicyId": "scrm-text-policy-v1"
+          },
+          "warnings": [],
+          "reason": null
+        },
+        "error": null,
+        "traceId": "22222222222222222222222222222222"
+      }
+    },
+    {
+      "name": "正文超长",
+      "schema": "RunSnapshot",
+      "valid": false,
+      "check": "schema",
+      "value": {
+        "contractVersion": "1.0",
+        "runId": "11111111-1111-4111-8111-111111111111",
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "status": "SUCCEEDED",
+        "eventSequence": 5,
+        "acceptedAt": "2026-11-02T04:00:00Z",
+        "updatedAt": "2026-11-02T04:00:10Z",
+        "deadlineAt": "2026-11-02T04:01:00Z",
+        "usageRevision": 2,
+        "usage": {
+          "modelAttempts": 2,
+          "toolCalls": 2,
+          "inputTokens": 1200,
+          "outputTokens": 150,
+          "accountingStatus": "FINAL",
+          "models": [
+            {
+              "routeId": "text-route-demo",
+              "requestedModel": "configured-model-demo",
+              "actualModel": "actual-model-demo",
+              "attempts": 2,
+              "inputTokens": 1200,
+              "outputTokens": 150,
+              "providerRequestId": null
+            }
+          ]
+        },
+        "result": {
+          "disposition": "PROPOSE_REPLY",
+          "issues": [
+            {
+              "issueId": "issue-1",
+              "caseId": null,
+              "summary": "请教一项课程操作的下一步"
+            }
+          ],
+          "candidates": [
+            {
+              "candidateId": "candidate-1",
+              "replyMessages": [
+                {
+                  "messageId": "reply-1",
+                  "order": 1,
+                  "text": "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字",
+                  "resourceRefs": [],
+                  "evidenceIds": [
+                    "evidence-1"
+                  ]
+                }
+              ],
+              "coverage": [
+                {
+                  "issueId": "issue-1",
+                  "status": "ANSWERED",
+                  "replyMessageIds": [
+                    "reply-1"
+                  ],
+                  "reason": null
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "evidenceId": "evidence-1",
+              "kind": "ASSET",
+              "sourceRef": "asset-ref-demo",
+              "assetId": "procedure-demo",
+              "assetVersion": "v1",
+              "observedAt": "2026-11-02T04:00:00Z",
+              "excerpt": "合成样例：先完成指定操作，再观察执行结果。"
+            }
+          ],
+          "versions": {
+            "inputRevision": "input-v7",
+            "ownerVersion": "owner-v2",
+            "policyVersion": "policy-v3",
+            "assetReleaseId": "assets-v5",
+            "workflowVersion": "teacher-reply-v1",
+            "runtimeVersion": "demo-sha",
+            "promptVersion": "prompt-v1",
+            "skillVersions": [
+              "teacher-tone:v1"
+            ],
+            "modelPolicyId": "scrm-text-policy-v1"
+          },
+          "warnings": [],
+          "reason": null
+        },
+        "error": null,
+        "traceId": "22222222222222222222222222222222"
+      }
+    },
+    {
+      "name": "引用别的候选消息",
+      "schema": "RunSnapshot",
+      "valid": false,
+      "check": "semantic",
+      "value": {
+        "contractVersion": "1.0",
+        "runId": "11111111-1111-4111-8111-111111111111",
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "status": "SUCCEEDED",
+        "eventSequence": 5,
+        "acceptedAt": "2026-11-02T04:00:00Z",
+        "updatedAt": "2026-11-02T04:00:10Z",
+        "deadlineAt": "2026-11-02T04:01:00Z",
+        "usageRevision": 2,
+        "usage": {
+          "modelAttempts": 2,
+          "toolCalls": 2,
+          "inputTokens": 1200,
+          "outputTokens": 150,
+          "accountingStatus": "FINAL",
+          "models": [
+            {
+              "routeId": "text-route-demo",
+              "requestedModel": "configured-model-demo",
+              "actualModel": "actual-model-demo",
+              "attempts": 2,
+              "inputTokens": 1200,
+              "outputTokens": 150,
+              "providerRequestId": null
+            }
+          ]
+        },
+        "result": {
+          "disposition": "PROPOSE_REPLY",
+          "issues": [
+            {
+              "issueId": "issue-1",
+              "caseId": null,
+              "summary": "请教一项课程操作的下一步"
+            }
+          ],
+          "candidates": [
+            {
+              "candidateId": "candidate-1",
+              "replyMessages": [
+                {
+                  "messageId": "reply-1",
+                  "order": 1,
+                  "text": "可以先按课程中的这一步操作，再把执行结果发来，我们继续确认。",
+                  "resourceRefs": [],
+                  "evidenceIds": [
+                    "evidence-1"
+                  ]
+                }
+              ],
+              "coverage": [
+                {
+                  "issueId": "issue-1",
+                  "status": "ANSWERED",
+                  "replyMessageIds": [
+                    "other-message"
+                  ],
+                  "reason": null
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "evidenceId": "evidence-1",
+              "kind": "ASSET",
+              "sourceRef": "asset-ref-demo",
+              "assetId": "procedure-demo",
+              "assetVersion": "v1",
+              "observedAt": "2026-11-02T04:00:00Z",
+              "excerpt": "合成样例：先完成指定操作，再观察执行结果。"
+            }
+          ],
+          "versions": {
+            "inputRevision": "input-v7",
+            "ownerVersion": "owner-v2",
+            "policyVersion": "policy-v3",
+            "assetReleaseId": "assets-v5",
+            "workflowVersion": "teacher-reply-v1",
+            "runtimeVersion": "demo-sha",
+            "promptVersion": "prompt-v1",
+            "skillVersions": [
+              "teacher-tone:v1"
+            ],
+            "modelPolicyId": "scrm-text-policy-v1"
+          },
+          "warnings": [],
+          "reason": null
+        },
+        "error": null,
+        "traceId": "22222222222222222222222222222222"
+      }
+    },
+    {
+      "name": "引用不存在证据",
+      "schema": "RunSnapshot",
+      "valid": false,
+      "check": "semantic",
+      "value": {
+        "contractVersion": "1.0",
+        "runId": "11111111-1111-4111-8111-111111111111",
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "status": "SUCCEEDED",
+        "eventSequence": 5,
+        "acceptedAt": "2026-11-02T04:00:00Z",
+        "updatedAt": "2026-11-02T04:00:10Z",
+        "deadlineAt": "2026-11-02T04:01:00Z",
+        "usageRevision": 2,
+        "usage": {
+          "modelAttempts": 2,
+          "toolCalls": 2,
+          "inputTokens": 1200,
+          "outputTokens": 150,
+          "accountingStatus": "FINAL",
+          "models": [
+            {
+              "routeId": "text-route-demo",
+              "requestedModel": "configured-model-demo",
+              "actualModel": "actual-model-demo",
+              "attempts": 2,
+              "inputTokens": 1200,
+              "outputTokens": 150,
+              "providerRequestId": null
+            }
+          ]
+        },
+        "result": {
+          "disposition": "PROPOSE_REPLY",
+          "issues": [
+            {
+              "issueId": "issue-1",
+              "caseId": null,
+              "summary": "请教一项课程操作的下一步"
+            }
+          ],
+          "candidates": [
+            {
+              "candidateId": "candidate-1",
+              "replyMessages": [
+                {
+                  "messageId": "reply-1",
+                  "order": 1,
+                  "text": "可以先按课程中的这一步操作，再把执行结果发来，我们继续确认。",
+                  "resourceRefs": [],
+                  "evidenceIds": [
+                    "other-evidence"
+                  ]
+                }
+              ],
+              "coverage": [
+                {
+                  "issueId": "issue-1",
+                  "status": "ANSWERED",
+                  "replyMessageIds": [
+                    "reply-1"
+                  ],
+                  "reason": null
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "evidenceId": "evidence-1",
+              "kind": "ASSET",
+              "sourceRef": "asset-ref-demo",
+              "assetId": "procedure-demo",
+              "assetVersion": "v1",
+              "observedAt": "2026-11-02T04:00:00Z",
+              "excerpt": "合成样例：先完成指定操作，再观察执行结果。"
+            }
+          ],
+          "versions": {
+            "inputRevision": "input-v7",
+            "ownerVersion": "owner-v2",
+            "policyVersion": "policy-v3",
+            "assetReleaseId": "assets-v5",
+            "workflowVersion": "teacher-reply-v1",
+            "runtimeVersion": "demo-sha",
+            "promptVersion": "prompt-v1",
+            "skillVersions": [
+              "teacher-tone:v1"
+            ],
+            "modelPolicyId": "scrm-text-policy-v1"
+          },
+          "warnings": [],
+          "reason": null
+        },
+        "error": null,
+        "traceId": "22222222222222222222222222222222"
+      }
+    },
+    {
+      "name": "漏覆盖问题",
+      "schema": "RunSnapshot",
+      "valid": false,
+      "check": "semantic",
+      "value": {
+        "contractVersion": "1.0",
+        "runId": "11111111-1111-4111-8111-111111111111",
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "status": "SUCCEEDED",
+        "eventSequence": 5,
+        "acceptedAt": "2026-11-02T04:00:00Z",
+        "updatedAt": "2026-11-02T04:00:10Z",
+        "deadlineAt": "2026-11-02T04:01:00Z",
+        "usageRevision": 2,
+        "usage": {
+          "modelAttempts": 2,
+          "toolCalls": 2,
+          "inputTokens": 1200,
+          "outputTokens": 150,
+          "accountingStatus": "FINAL",
+          "models": [
+            {
+              "routeId": "text-route-demo",
+              "requestedModel": "configured-model-demo",
+              "actualModel": "actual-model-demo",
+              "attempts": 2,
+              "inputTokens": 1200,
+              "outputTokens": 150,
+              "providerRequestId": null
+            }
+          ]
+        },
+        "result": {
+          "disposition": "PROPOSE_REPLY",
+          "issues": [
+            {
+              "issueId": "issue-1",
+              "caseId": null,
+              "summary": "请教一项课程操作的下一步"
+            },
+            {
+              "issueId": "issue-2",
+              "caseId": null,
+              "summary": "第二个未覆盖问题"
+            }
+          ],
+          "candidates": [
+            {
+              "candidateId": "candidate-1",
+              "replyMessages": [
+                {
+                  "messageId": "reply-1",
+                  "order": 1,
+                  "text": "可以先按课程中的这一步操作，再把执行结果发来，我们继续确认。",
+                  "resourceRefs": [],
+                  "evidenceIds": [
+                    "evidence-1"
+                  ]
+                }
+              ],
+              "coverage": [
+                {
+                  "issueId": "issue-1",
+                  "status": "ANSWERED",
+                  "replyMessageIds": [
+                    "reply-1"
+                  ],
+                  "reason": null
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "evidenceId": "evidence-1",
+              "kind": "ASSET",
+              "sourceRef": "asset-ref-demo",
+              "assetId": "procedure-demo",
+              "assetVersion": "v1",
+              "observedAt": "2026-11-02T04:00:00Z",
+              "excerpt": "合成样例：先完成指定操作，再观察执行结果。"
+            }
+          ],
+          "versions": {
+            "inputRevision": "input-v7",
+            "ownerVersion": "owner-v2",
+            "policyVersion": "policy-v3",
+            "assetReleaseId": "assets-v5",
+            "workflowVersion": "teacher-reply-v1",
+            "runtimeVersion": "demo-sha",
+            "promptVersion": "prompt-v1",
+            "skillVersions": [
+              "teacher-tone:v1"
+            ],
+            "modelPolicyId": "scrm-text-policy-v1"
+          },
+          "warnings": [],
+          "reason": null
+        },
+        "error": null,
+        "traceId": "22222222222222222222222222222222"
+      }
+    },
+    {
+      "name": "重复消息ID",
+      "schema": "RunSnapshot",
+      "valid": false,
+      "check": "semantic",
+      "value": {
+        "contractVersion": "1.0",
+        "runId": "11111111-1111-4111-8111-111111111111",
+        "taskId": "task-demo-001",
+        "generation": 1,
+        "status": "SUCCEEDED",
+        "eventSequence": 5,
+        "acceptedAt": "2026-11-02T04:00:00Z",
+        "updatedAt": "2026-11-02T04:00:10Z",
+        "deadlineAt": "2026-11-02T04:01:00Z",
+        "usageRevision": 2,
+        "usage": {
+          "modelAttempts": 2,
+          "toolCalls": 2,
+          "inputTokens": 1200,
+          "outputTokens": 150,
+          "accountingStatus": "FINAL",
+          "models": [
+            {
+              "routeId": "text-route-demo",
+              "requestedModel": "configured-model-demo",
+              "actualModel": "actual-model-demo",
+              "attempts": 2,
+              "inputTokens": 1200,
+              "outputTokens": 150,
+              "providerRequestId": null
+            }
+          ]
+        },
+        "result": {
+          "disposition": "PROPOSE_REPLY",
+          "issues": [
+            {
+              "issueId": "issue-1",
+              "caseId": null,
+              "summary": "请教一项课程操作的下一步"
+            }
+          ],
+          "candidates": [
+            {
+              "candidateId": "candidate-1",
+              "replyMessages": [
+                {
+                  "messageId": "reply-1",
+                  "order": 1,
+                  "text": "可以先按课程中的这一步操作，再把执行结果发来，我们继续确认。",
+                  "resourceRefs": [],
+                  "evidenceIds": [
+                    "evidence-1"
+                  ]
+                },
+                {
+                  "messageId": "reply-1",
+                  "order": 1,
+                  "text": "可以先按课程中的这一步操作，再把执行结果发来，我们继续确认。",
+                  "resourceRefs": [],
+                  "evidenceIds": [
+                    "evidence-1"
+                  ]
+                }
+              ],
+              "coverage": [
+                {
+                  "issueId": "issue-1",
+                  "status": "ANSWERED",
+                  "replyMessageIds": [
+                    "reply-1"
+                  ],
+                  "reason": null
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "evidenceId": "evidence-1",
+              "kind": "ASSET",
+              "sourceRef": "asset-ref-demo",
+              "assetId": "procedure-demo",
+              "assetVersion": "v1",
+              "observedAt": "2026-11-02T04:00:00Z",
+              "excerpt": "合成样例：先完成指定操作，再观察执行结果。"
+            }
+          ],
+          "versions": {
+            "inputRevision": "input-v7",
+            "ownerVersion": "owner-v2",
+            "policyVersion": "policy-v3",
+            "assetReleaseId": "assets-v5",
+            "workflowVersion": "teacher-reply-v1",
+            "runtimeVersion": "demo-sha",
+            "promptVersion": "prompt-v1",
+            "skillVersions": [
+              "teacher-tone:v1"
+            ],
+            "modelPolicyId": "scrm-text-policy-v1"
+          },
+          "warnings": [],
+          "reason": null
+        },
+        "error": null,
+        "traceId": "22222222222222222222222222222222"
+      }
+    }
+  ]
+}

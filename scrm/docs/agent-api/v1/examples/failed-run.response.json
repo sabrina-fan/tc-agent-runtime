@@ -1,0 +1,42 @@
+{
+  "runId": "run_assistant_demo",
+  "threadId": "thread_assistant_demo",
+  "agentId": "teacher-assistant",
+  "status": "failed",
+  "phase": "finished",
+  "context": {
+    "studentId": "stu_demo_001",
+    "courseId": "course_demo_01"
+  },
+  "createdAt": "2026-11-02T10:00:00Z",
+  "updatedAt": "2026-11-02T10:00:00Z",
+  "completedAt": "2026-11-02T10:00:00Z",
+  "result": null,
+  "error": {
+    "code": "MODEL_UNAVAILABLE",
+    "message": "当前生成暂不可用",
+    "retryable": true
+  },
+  "meta": {
+    "traceId": "trace_demo_01",
+    "workflowVersion": "agent_workflow_v1_design",
+    "inputRevision": "input_demo_01",
+    "modelCalls": [
+      {
+        "purpose": "generate",
+        "requestedRouteId": "bailian-qwen-max",
+        "actualRouteId": "bailian-qwen-max",
+        "requestedModel": "qwen3.8-max",
+        "reportedModel": null,
+        "promptVersion": "teacher_assistant_v1_design"
+      }
+    ],
+    "usage": {
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null
+    },
+    "elapsedMs": 0,
+    "warnings": []
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "runId": "run_twin_demo",
+  "threadId": "thread_twin_demo",
+  "agentId": "teacher-twin",
+  "status": "queued",
+  "requestId": "req_demo_01",
+  "links": {
+    "snapshot": "/api/ai/v1/runs/run_twin_demo",
+    "events": "/api/ai/v1/runs/run_twin_demo/events"
+  }
+}

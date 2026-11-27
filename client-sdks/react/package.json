@@ -1,0 +1,127 @@
+{
+  "name": "@mastra/react",
+  "version": "1.14.1-alpha.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mastra-ai/mastra.git",
+    "directory": "client-sdks/react"
+  },
+  "bugs": {
+    "url": "https://github.com/mastra-ai/mastra/issues"
+  },
+  "homepage": "https://mastra.ai",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./ui": {
+      "import": {
+        "types": "./dist/ui/index.d.ts",
+        "default": "./dist/ui/index.js"
+      },
+      "require": {
+        "types": "./dist/ui/index.d.ts",
+        "default": "./dist/ui/index.cjs"
+      }
+    },
+    "./chat": {
+      "import": {
+        "types": "./dist/chat/index.d.ts",
+        "default": "./dist/chat/index.js"
+      },
+      "require": {
+        "types": "./dist/chat/index.d.ts",
+        "default": "./dist/chat/index.cjs"
+      }
+    },
+    "./hooks/shared": null,
+    "./hooks/*": {
+      "import": {
+        "types": "./dist/hooks/*/index.d.ts",
+        "default": "./dist/hooks/*/index.js"
+      },
+      "require": {
+        "types": "./dist/hooks/*/index.d.ts",
+        "default": "./dist/hooks/*/index.cjs"
+      }
+    },
+    "./styles.css": "./dist/react.css"
+  },
+  "scripts": {
+    "lint": "oxlint --type-aware .",
+    "lint:fix": "oxlint --type-aware --fix .",
+    "build": "echo 'Use turbo to run build'",
+    "build:js": "tsdown --config tsdown.config.ts",
+    "build:css": "tailwindcss -i src/ui/index.css -o dist/react.css",
+    "dev": "tsdown --config tsdown.config.ts --watch",
+    "test": "vitest",
+    "test:unit": "vitest run",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@lukeed/uuid": "^2.0.1",
+    "@mastra/client-js": "workspace:*",
+    "@radix-ui/react-tooltip": "^1.4.1",
+    "hast-util-to-jsx-runtime": "^2.3.6",
+    "lucide-react": "catalog:",
+    "shiki": "^1.29.2",
+    "tailwind-merge": "^3.7.0"
+  },
+  "peerDependencies": {
+    "@mastra/core": ">=1.67.0-0 <2.0.0-0",
+    "@tanstack/react-query": "^5.90.21",
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0",
+    "zod": "^3.25.0 || ^4.0.0"
+  },
+  "devDependencies": {
+    "@internal/lint": "workspace:*",
+    "@internal/types-builder": "workspace:*",
+    "@mastra/core": "workspace:*",
+    "@storybook/react-vite": "^9.1.21",
+    "@tailwindcss/cli": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "@tanstack/react-query": "^5.104.5",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "@vitest/coverage-v8": "catalog:",
+    "@vitest/ui": "catalog:",
+    "jsdom": "^30.1.3",
+    "msw": "^2.15.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "storybook": "^9.1.21",
+    "tailwindcss": "^4.3.3",
+    "tsdown": "0.23.1",
+    "typescript": "catalog:",
+    "vite": "^8.3.5",
+    "vitest": "catalog:",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "peerDependenciesMeta": {
+    "@tanstack/react-query": {
+      "optional": true
+    }
+  }
+}

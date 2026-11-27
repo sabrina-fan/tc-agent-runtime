@@ -1,0 +1,12 @@
+[Unit]
+Description=Talk matching ingress socket for ai.tongchongpet.cn
+
+[Socket]
+ListenStream=/etc/nginx/ssl/ai.tongchongpet.cn/talk-match.sock
+SocketUser=root
+SocketGroup=101
+SocketMode=0660
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

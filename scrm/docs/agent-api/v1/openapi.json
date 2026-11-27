@@ -1,0 +1,4935 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "同宠 AI 中台 Runtime",
+    "version": "1.0.0-design",
+    "description": "新AI接口设计真源。AI服务拥有接口与编排，Java提供底层业务工具；独立于旧Java AI体系。当前尚未实现或部署。"
+  },
+  "servers": [
+    {
+      "url": "https://ai.example.invalid",
+      "description": "设计占位，尚未部署"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "ai-platform-first-release",
+      "description": "2-1 检索与三个 Agent 的首批服务间同步接口，待实现。"
+    },
+    {
+      "name": "teacher-twin"
+    },
+    {
+      "name": "teacher-assistant"
+    }
+  ],
+  "paths": {
+    "/api/ai/v1/knowledge/2-1/search": {
+      "post": {
+        "operationId": "search_2_1_knowledge",
+        "tags": [
+          "ai-platform-first-release"
+        ],
+        "summary": "检索 2-1 历史案例",
+        "description": "同步返回历史证据片段，按相关性排序。没有可返回的片段时 results 为空数组。只检索服务端为该能力固定的知识版本。",
+        "security": [
+          {
+            "serviceTokenAuth": []
+          }
+        ],
+        "x-required-scope": "rag:2-1:search",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlatformSearchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "请求成功。",
+            "headers": {
+              "X-Request-Id": {
+                "description": "服务端生成的请求 ID，用于查询日志和 Trace。",
+                "schema": {
+                  "$ref": "#/components/schemas/Id"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformSearchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/PlatformError400"
+          },
+          "401": {
+            "$ref": "#/components/responses/PlatformError401"
+          },
+          "403": {
+            "$ref": "#/components/responses/PlatformError403"
+          },
+          "413": {
+            "$ref": "#/components/responses/PlatformError413"
+          },
+          "415": {
+            "$ref": "#/components/responses/PlatformError415"
+          },
+          "429": {
+            "$ref": "#/components/responses/PlatformError429"
+          },
+          "500": {
+            "$ref": "#/components/responses/PlatformError500"
+          },
+          "502": {
+            "$ref": "#/components/responses/PlatformError502"
+          },
+          "503": {
+            "$ref": "#/components/responses/PlatformError503"
+          },
+          "504": {
+            "$ref": "#/components/responses/PlatformError504"
+          }
+        }
+      }
+    },
+    "/api/ai/v1/agents/{agentId}/answer": {
+      "post": {
+        "operationId": "generate_platform_agent_answer",
+        "tags": [
+          "ai-platform-first-release"
+        ],
+        "summary": "生成首批 Agent 的同步文本答复",
+        "description": "数字分身生成学员草稿，老师助手与2-1返回老师可见建议。保留legacy；本地显式统一核心下两个老师角色可传完整turn或conversation.structuredTurn=true，ai-2-1不支持。turn.agentId须匹配路径，context可经可信宿主解析后组合并严格核验身份。结构化失败使用固定PlatformError，不暴露raw。未提交未部署，现server仍9ec，生产门禁不变，不新增票据；同步返回不发送。",
+        "security": [
+          {
+            "serviceTokenAuth": []
+          }
+        ],
+        "x-required-scope": "agent:{agentId}:answer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlatformAnswerRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "请求成功。",
+            "headers": {
+              "X-Request-Id": {
+                "description": "服务端生成的请求 ID，用于查询日志和 Trace。",
+                "schema": {
+                  "$ref": "#/components/schemas/Id"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    { "$ref": "#/components/schemas/PlatformAnswerResponse" },
+                    { "$ref": "#/components/schemas/PlatformTurnAnswerResponse" }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/PlatformError400"
+          },
+          "401": {
+            "$ref": "#/components/responses/PlatformError401"
+          },
+          "403": {
+            "$ref": "#/components/responses/PlatformError403"
+          },
+          "404": {
+            "description": "Agent 不在首批允许列表内（AGENT_NOT_FOUND）。",
+            "headers": {
+              "X-Request-Id": {
+                "description": "服务端生成的请求 ID，用于查询日志和 Trace。",
+                "schema": {
+                  "$ref": "#/components/schemas/Id"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "$ref": "#/components/responses/PlatformError413"
+          },
+          "415": {
+            "$ref": "#/components/responses/PlatformError415"
+          },
+          "429": {
+            "$ref": "#/components/responses/PlatformError429"
+          },
+          "500": {
+            "$ref": "#/components/responses/PlatformError500"
+          },
+          "502": {
+            "$ref": "#/components/responses/PlatformError502"
+          },
+          "503": {
+            "$ref": "#/components/responses/PlatformError503"
+          },
+          "504": {
+            "$ref": "#/components/responses/PlatformError504"
+          }
+        },
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PlatformAgentId"
+            }
+          }
+        ]
+      }
+    },
+    "/api/ai/v1/agents/teacher-twin/runs": {
+      "post": {
+        "operationId": "teacher_twin_create_run",
+        "tags": [
+          "teacher-twin"
+        ],
+        "summary": "生成老师数字分身回复方案",
+        "description": "AI服务拥有入参/出参、工作流和状态。只创建生成/查询运行，不发送消息。调用者无需提供意图、QA、模型评分、Java AI任务ID或旧AI DTO。",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 128
+            },
+            "description": "同租户/调用者/操作内幂等；相同key不同业务载荷返回409。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TwinRunRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "幂等重放，返回原运行引用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunAck"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "新运行已接受",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunAck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入不符合协议",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "身份无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无操作权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "对象不存在或不可见",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等/版本/线程上下文冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "当前能力或引用不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "额度或并发限制",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "依赖暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/v1/agents/teacher-assistant/runs": {
+      "post": {
+        "operationId": "teacher_assistant_create_run",
+        "tags": [
+          "teacher-assistant"
+        ],
+        "summary": "向老师AI助手提问",
+        "description": "AI服务拥有入参/出参、工作流和状态。只创建生成/查询运行，不发送消息。调用者无需提供意图、QA、模型评分、Java AI任务ID或旧AI DTO。",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 128
+            },
+            "description": "同租户/调用者/操作内幂等；相同key不同业务载荷返回409。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssistantRunRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "幂等重放，返回原运行引用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunAck"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "新运行已接受",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunAck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入不符合协议",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "身份无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无操作权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "对象不存在或不可见",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等/版本/线程上下文冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "当前能力或引用不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "额度或并发限制",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "依赖暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/v1/runs/{runId}": {
+      "get": {
+        "operationId": "get_run",
+        "summary": "读取运行及最终结构化结果",
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "权威快照；运行失败也可成功读取，见status/error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunSnapshot"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入不符合协议",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "身份无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无操作权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "对象不存在或不可见",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等/版本/线程上下文冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "当前能力或引用不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "额度或并发限制",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "依赖暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/v1/runs/{runId}/events": {
+      "get": {
+        "operationId": "stream_run_events",
+        "summary": "订阅AI服务自己的SSE事件",
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "name": "Last-Event-ID",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "按sequence有序；终态读取GET快照。数据结构见RunEvent，不暴露Mastra原生chunk。",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入不符合协议",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "身份无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无操作权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "对象不存在或不可见",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等/版本/线程上下文冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "游标已过期，重新读取快照",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "当前能力或引用不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "额度或并发限制",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "依赖暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/v1/runs/{runId}/cancel": {
+      "post": {
+        "operationId": "cancel_run",
+        "summary": "取消生成/查询运行；不撤回已经发生的业务发送",
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "当前权威快照；终态取消为幂等操作",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunSnapshot"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入不符合协议",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "身份无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无操作权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "对象不存在或不可见",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等/版本/线程上下文冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "当前能力或引用不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "额度或并发限制",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "依赖暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/v1/runs/{runId}/candidates/{candidateId}/revisions": {
+      "post": {
+        "operationId": "revise_twin_candidate",
+        "summary": "老师编辑数字分身方案并产生新版本",
+        "description": "仅teacher-twin运行可用。原run生成结果不可变，新版本由候选账本保留；任何编辑重新校验。",
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "name": "candidateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 128
+            },
+            "description": "同租户/调用者/操作内幂等；相同key不同业务载荷返回409。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CandidateRevisionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "已产生并检查的新版本",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplyCandidate"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入不符合协议",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "身份无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无操作权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "对象不存在或不可见",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等/版本/线程上下文冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "当前能力或引用不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "额度或并发限制",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "依赖暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/v1/runs/{runId}/deliveries": {
+      "post": {
+        "operationId": "deliver_twin_candidate",
+        "summary": "发送选定方案，AI服务编排调用Java业务能力",
+        "description": "仅teacher-twin。默认需老师明确操作；自动发送只能由已配置且获授权的AI服务策略发起。不能通过Prompt或请求布尔值扩大发送权限。",
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 128
+            },
+            "description": "同租户/调用者/操作内幂等；相同key不同业务载荷返回409。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeliveryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "幂等重放",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliverySnapshot"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "发送任务已接受，不等于送达",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliverySnapshot"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入不符合协议",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "身份无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无操作权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "对象不存在或不可见",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等/版本/线程上下文冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "当前能力或引用不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "额度或并发限制",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "依赖暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/v1/deliveries/{deliveryId}": {
+      "get": {
+        "operationId": "get_delivery",
+        "summary": "读取逐消息发送事实",
+        "parameters": [
+          {
+            "name": "deliveryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "发送记录",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliverySnapshot"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入不符合协议",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "身份无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无操作权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "对象不存在或不可见",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等/版本/线程上下文冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "当前能力或引用不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "额度或并发限制",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "依赖暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/v1/deliveries/{deliveryId}/cancel": {
+      "post": {
+        "operationId": "cancel_delivery",
+        "summary": "请求停止未发送部分；不能撤回已发送或在途请求",
+        "parameters": [
+          {
+            "name": "deliveryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "当前发送记录；在途结果仍需对账",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliverySnapshot"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入不符合协议",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "身份无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无操作权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "对象不存在或不可见",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等/版本/线程上下文冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "当前能力或引用不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "额度或并发限制",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "依赖暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/v1/runs/{runId}/resources/{resourceId}/preview": {
+      "post": {
+        "operationId": "preview_run_resource",
+        "summary": "为当前调用者解析本轮资源的临时预览",
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "name": "resourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "授权UI临时预览",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入不符合协议",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "身份无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无操作权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "对象不存在或不可见",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等/版本/线程上下文冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "当前能力或引用不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "额度或并发限制",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "依赖暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/v1/agents/teacher-assistant/runs/lookup": {
+      "post": {
+        "operationId": "teacher_assistant_lookup_run",
+        "tags": [
+          "teacher-assistant"
+        ],
+        "summary": "按原幂等键只读找回已创建运行",
+        "description": "不创建运行、不调度模型。当前身份下未找到返回404；不得据此自动重新生成。请求不含正文。返回的运行仍需重新校验当前对象权限。",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 128
+            },
+            "description": "同租户/调用者/操作内幂等；相同key不同业务载荷返回409。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "当前身份可访问的原运行引用，不调度执行",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunAck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入不符合协议",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "身份无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无操作权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "对象不存在或不可见",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等/版本/线程上下文冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "当前能力或引用不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "额度或并发限制",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "依赖暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/v1/replay-runs": {
+      "post": {
+        "operationId": "replayLearnerTurn",
+        "tags": [
+          "teacher-twin"
+        ],
+        "summary": "按原消息顺序生成单轮学员回复草稿",
+        "description": "本地四源回放同步入口。相同幂等键和输入在同一服务进程复用运行。输入校验失败不会创建运行。",
+        "servers": [
+          {
+            "url": "http://127.0.0.1:12089"
+          }
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "name": "X-SCRM-LIVE",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplayTurnInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "草稿生成成功。status 为 completed 或 prohibited_word，后者仅供老师审核。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayTurnCompleted"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "已受理运行失败返回 failed、runId 和诊断。请求被拒绝返回 rejected。两者均提供 traceId 和 error。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ReplayTurnFailed"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ReplayTurnRejected"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "serviceTokenAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "首批内网服务间固定 Token。令牌对应服务身份和固定权限，后端使用 Authorization 头传入。"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "复用可信登录/服务身份；服务端解析tenant/actor并校验上下文引用，不能信任body/header中自报身份。"
+      }
+    },
+    "responses": {
+      "PlatformError400": {
+        "description": "无效 JSON 或参数（INVALID_REQUEST）。",
+        "headers": {
+          "X-Request-Id": {
+            "description": "服务端生成的请求 ID，用于查询日志和 Trace。",
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PlatformError401": {
+        "description": "缺少或无效的固定服务令牌（UNAUTHENTICATED）。",
+        "headers": {
+          "X-Request-Id": {
+            "description": "服务端生成的请求 ID，用于查询日志和 Trace。",
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          "WWW-Authenticate": {
+            "schema": {
+              "type": "string",
+              "const": "Bearer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PlatformError403": {
+        "description": "服务令牌没有该能力的权限（FORBIDDEN）。",
+        "headers": {
+          "X-Request-Id": {
+            "description": "服务端生成的请求 ID，用于查询日志和 Trace。",
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PlatformError413": {
+        "description": "请求体超过路由大小限制（BODY_TOO_LARGE）。",
+        "headers": {
+          "X-Request-Id": {
+            "description": "服务端生成的请求 ID，用于查询日志和 Trace。",
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PlatformError415": {
+        "description": "请求须为 application/json（UNSUPPORTED_MEDIA_TYPE）。",
+        "headers": {
+          "X-Request-Id": {
+            "description": "服务端生成的请求 ID，用于查询日志和 Trace。",
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PlatformError429": {
+        "description": "容量或速率限制（RATE_LIMITED）。",
+        "headers": {
+          "X-Request-Id": {
+            "description": "服务端生成的请求 ID，用于查询日志和 Trace。",
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          "Retry-After": {
+            "description": "服务端建议等待的秒数。",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PlatformError500": {
+        "description": "中台内部错误（INTERNAL_ERROR）。",
+        "headers": {
+          "X-Request-Id": {
+            "description": "服务端生成的请求 ID，用于查询日志和 Trace。",
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PlatformError502": {
+        "description": "上游模型或检索服务失败（UPSTREAM_ERROR）。",
+        "headers": {
+          "X-Request-Id": {
+            "description": "服务端生成的请求 ID，用于查询日志和 Trace。",
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PlatformError503": {
+        "description": "所请求能力或知识版本未就绪（NOT_READY）。",
+        "headers": {
+          "X-Request-Id": {
+            "description": "服务端生成的请求 ID，用于查询日志和 Trace。",
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PlatformError504": {
+        "description": "本次调用超过服务端截止时间（DEADLINE_EXCEEDED）。",
+        "headers": {
+          "X-Request-Id": {
+            "description": "服务端生成的请求 ID，用于查询日志和 Trace。",
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "PlatformSearchRequest": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "pattern": "\\S",
+            "description": "首尾空白去除后须非空。"
+          },
+          "topK": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "additionalProperties": false
+      },
+      "PlatformSourceRef": {
+        "type": "object",
+        "properties": {
+          "knowledgeVersion": {
+            "$ref": "#/components/schemas/Id",
+            "description": "服务端部署的知识快照版本。"
+          },
+          "caseId": {
+            "$ref": "#/components/schemas/Id",
+            "description": "中台来源定位 ID。"
+          },
+          "fragmentId": {
+            "$ref": "#/components/schemas/Id",
+            "description": "对应知识版本内的片段 ID。"
+          }
+        },
+        "required": [
+          "knowledgeVersion",
+          "caseId",
+          "fragmentId"
+        ],
+        "additionalProperties": false
+      },
+      "PlatformSearchHit": {
+        "type": "object",
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "excerpt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "pattern": "\\S",
+            "description": "脱敏的历史文字片段。"
+          },
+          "sourceRef": {
+            "$ref": "#/components/schemas/PlatformSourceRef"
+          }
+        },
+        "required": [
+          "rank",
+          "excerpt",
+          "sourceRef"
+        ],
+        "additionalProperties": false
+      },
+      "PlatformSearchResponse": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "knowledgeVersion": {
+            "$ref": "#/components/schemas/Id",
+            "description": "服务端部署的知识快照版本。"
+          },
+          "retrievalVersion": {
+            "$ref": "#/components/schemas/Id",
+            "description": "本次检索使用的服务端策略版本。"
+          },
+          "results": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "$ref": "#/components/schemas/PlatformSearchHit"
+            }
+          }
+        },
+        "required": [
+          "requestId",
+          "knowledgeVersion",
+          "retrievalVersion",
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "PlatformAgentId": {
+        "type": "string",
+        "enum": [
+          "teacher-twin",
+          "teacher-assistant",
+          "ai-2-1"
+        ]
+      },
+      "PlatformHistoryMessage": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "role",
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "PlatformAnswerRequest": {
+        "description": "现有 /answer：legacy兼容；两个老师角色在显式本地统一核心开关下可传turn，或conversation.structuredTurn=true。新功能未提交未部署，生产门禁不变。turn不能与旧question/history/images/conversation/referenceText混用；agentId必须匹配路径。context仍须可信宿主解析授权。",
+        "oneOf": [
+          { "$ref": "#/components/schemas/PlatformLegacyAnswerRequest" },
+          { "$ref": "#/components/schemas/PlatformTurnAnswerRequest" },
+          { "$ref": "#/components/schemas/PlatformConversationAnswerRequest" }
+        ]
+      },
+      "PlatformHostContextReference": {
+        "type": "object",
+        "properties": {
+          "wmId": { "type": "string", "minLength": 1, "maxLength": 256 },
+          "staffUserid": { "type": "string", "minLength": 1, "maxLength": 256 },
+          "conversationId": { "type": "string", "minLength": 1, "maxLength": 256 }
+        },
+        "required": ["wmId", "staffUserid", "conversationId"],
+        "additionalProperties": false,
+        "description": "仅为可信宿主解析引用，不是已鉴权身份或正文事实。与turn组合时分别匹配student.id/teacher.id/conversation.id。"
+      },
+      "PlatformLearnerTurnInput": {
+        "type": "object",
+        "properties": {
+          "agentId": { "type": "string", "enum": ["teacher-twin", "teacher-assistant"], "default": "teacher-twin" },
+          "businessLine": { "$ref": "#/components/schemas/ReplayTurnInput/properties/businessLine" },
+          "currentTime": { "$ref": "#/components/schemas/ReplayTurnInput/properties/currentTime" },
+          "context": { "$ref": "#/components/schemas/ReplayTurnInput/properties/context" },
+          "history": { "$ref": "#/components/schemas/ReplayTurnInput/properties/history" },
+          "question": { "$ref": "#/components/schemas/ReplayTurnInput/properties/question" }
+        },
+        "required": ["currentTime", "context", "question"],
+        "additionalProperties": false,
+        "description": "完整learnerTurn，不是平台ReplayTurn路由。agentId须匹配路径；消息ID唯一、按时间有序且不晚于currentTime，末条本轮时间须匹配currentTime，本轮显示文字合计最多4000字符，历史不二次裁成6条/850字符。"
+      },
+      "PlatformTurnAnswerRequest": {
+        "type": "object",
+        "properties": {
+          "turn": { "$ref": "#/components/schemas/PlatformLearnerTurnInput" },
+          "context": { "$ref": "#/components/schemas/PlatformHostContextReference" }
+        },
+        "required": ["turn"],
+        "additionalProperties": false
+      },
+      "PlatformConversationAnswerRequest": {
+        "type": "object",
+        "properties": {
+          "question": { "type": "string", "minLength": 1, "maxLength": 4000, "pattern": "\\S" },
+          "context": { "$ref": "#/components/schemas/PlatformHostContextReference" },
+          "conversation": {
+            "type": "object",
+            "properties": {
+              "binding": {
+                "oneOf": [
+                  { "type": "object", "properties": { "chatType": { "const": "single" }, "staffUserid": { "type": "string", "minLength": 1, "maxLength": 256 }, "externalUserid": { "type": "string", "minLength": 1, "maxLength": 256 } }, "required": ["chatType", "staffUserid", "externalUserid"], "additionalProperties": false },
+                  { "type": "object", "properties": { "chatType": { "const": "group" }, "staffUserid": { "type": "string", "minLength": 1, "maxLength": 256 }, "chatId": { "type": "string", "minLength": 1, "maxLength": 256 } }, "required": ["chatType", "staffUserid", "chatId"], "additionalProperties": false }
+                ]
+              },
+              "businessLine": { "type": "string", "enum": ["2-1", "3-1", "4-1"] },
+              "anchorMsgId": { "type": "string", "minLength": 1, "maxLength": 256 },
+              "targetCustomerUserid": { "type": "string", "minLength": 1, "maxLength": 256 },
+              "structuredTurn": { "type": "boolean", "default": false },
+              "mode": { "type": "string", "enum": ["manual", "latest_customer"], "default": "manual" }
+            },
+            "required": ["binding", "businessLine"],
+            "additionalProperties": false,
+            "description": "manual要求外层question；latest_customer要求anchorMsgId并省略question。context可组合：单聊wmId=externalUserid、staff一致（双方不同）；群聊显式targetCustomerUserid=context.wmId，conversationId=chatId、staff一致，并复验实际读取目标。只读授权40条锚点窗口，非全量。mediaUrl+mediaStatus READY+COS白名单才桥接图片/视频；replyToMessageId同名透传。三个存档字段仅候选、未经tc-cloud实证；ASR仅复用现成成功结果。"
+          }
+        },
+        "required": ["conversation"],
+        "additionalProperties": false,
+        "allOf": [{
+          "if": { "properties": { "conversation": { "properties": { "mode": { "const": "latest_customer" } }, "required": ["mode"] } } },
+          "then": { "not": { "required": ["question"] }, "properties": { "conversation": { "required": ["anchorMsgId"] } } },
+          "else": { "required": ["question"] }
+        }]
+      },
+      "PlatformLegacyAnswerRequest": {
+        "type": "object",
+        "properties": {
+          "context": { "$ref": "#/components/schemas/PlatformHostContextReference" },
+          "images": {
+            "type": "array", "maxItems": 4,
+            "items": {
+              "type": "object",
+              "properties": {
+                "mediaType": { "type": "string", "enum": ["image/png", "image/jpeg", "image/webp"] },
+                "data": { "type": "string", "contentEncoding": "base64", "description": "严格Base64，每张解码后最多2MiB。" }
+              },
+              "required": ["mediaType", "data"], "additionalProperties": false
+            }
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "pattern": "\\S"
+          },
+          "referenceText": {
+            "type": "string",
+            "maxLength": 12000,
+            "description": "调用方从已授权的当前上下文提供，问题、参考资料和历史正文合计最多 24000 字符。"
+          },
+          "history": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "$ref": "#/components/schemas/PlatformHistoryMessage"
+            }
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "additionalProperties": false
+      },
+      "PlatformTurnAnswerResponse": {
+        "type": "object",
+        "properties": {
+          "requestId": { "$ref": "#/components/schemas/Id" },
+          "agentId": { "type": "string", "enum": ["teacher-twin", "teacher-assistant"] },
+          "audience": { "type": "string", "enum": ["learner", "teacher"] },
+          "status": { "$ref": "#/components/schemas/ReplayTurnCompleted/properties/status" },
+          "reply": { "$ref": "#/components/schemas/ReplayDraftReply" },
+          "selfCheck": { "$ref": "#/components/schemas/ReplayTurnCompleted/properties/selfCheck" },
+          "longTermMemory": { "$ref": "#/components/schemas/ReplayTurnCompleted/properties/longTermMemory" },
+          "reviewDisposition": { "$ref": "#/components/schemas/ReplayReviewDisposition" },
+          "automaticSendAllowed": { "const": false, "type": "boolean" },
+          "runId": { "$ref": "#/components/schemas/ReplayTurnCompleted/properties/runId" },
+          "questionId": { "$ref": "#/components/schemas/ReplayTurnCompleted/properties/questionId" },
+          "traceId": { "$ref": "#/components/schemas/ReplayTurnCompleted/properties/traceId" },
+          "answer": { "type": "string", "description": "教练审核展示，不可冒充候选正文。" },
+          "candidateText": { "type": "string", "description": "reply.messages文本以双换行连接，允许无候选时为空。" },
+          "replyMessages": { "type": "array", "maxItems": 4, "items": { "type": "string", "minLength": 1, "maxLength": 16000 } },
+          "sources": { "type": "array", "maxItems": 0 },
+          "model": { "type": "string" },
+          "promptVersion": { "type": "string" },
+          "conversation": {
+            "type": "object",
+            "description": "仅安全会话元数据，不返回原生参与者ID或聊天正文；archiveWindow为授权窗口而非全量。",
+            "properties": {
+              "chatType": { "type": "string", "enum": ["single", "group"] },
+              "anchorMsgId": { "type": "string", "minLength": 1, "maxLength": 256 },
+              "messageCount": { "type": "integer", "minimum": 1, "maximum": 40 },
+              "warnings": { "type": "array", "maxItems": 5, "items": { "type": "string", "enum": ["VOICE_CONTENT_UNAVAILABLE", "MESSAGE_INCOMPLETE", "MEDIA_NOT_UNDERSTOOD", "MESSAGE_TEXT_MISSING", "MEDIA_ASSET_UNAVAILABLE"] } },
+              "mediaUnderstanding": { "type": "string", "enum": ["text-and-existing-transcription-only", "text-transcription-and-available-media"] },
+              "archiveWindow": {
+                "type": "object",
+                "properties": { "pageSize": { "const": 40 }, "scope": { "const": "authorized-anchor-window" }, "completeArchive": { "const": false } },
+                "required": ["pageSize", "scope", "completeArchive"], "additionalProperties": false
+              }
+            }
+          }
+        },
+        "required": ["requestId", "agentId", "audience", "status", "reply", "selfCheck", "longTermMemory", "reviewDisposition", "automaticSendAllowed", "runId", "traceId", "answer", "candidateText", "replyMessages", "sources", "model", "promptVersion"],
+        "additionalProperties": false,
+        "allOf": [{ "if": { "properties": { "agentId": { "const": "teacher-twin" } } }, "then": { "properties": { "audience": { "const": "learner" } } }, "else": { "properties": { "audience": { "const": "teacher" } } } }],
+        "description": "本地未提交未部署的结构化平台成功响应，两个角色均可有候选。completed/prohibited_word均须人工审核，不自动发送；失败使用原PlatformError而非ReplayTurnFailed/Rejected，不回显raw诊断。真实metadata可能仍有legacy text-only值，待修，不据此宣称真实媒体已验收。"
+      },
+      "PlatformAnswerResponse": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "agentId": {
+            "$ref": "#/components/schemas/PlatformAgentId"
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "learner",
+              "teacher"
+            ]
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "answered",
+              "insufficient_evidence"
+            ]
+          },
+          "answer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24000,
+            "pattern": "\\S",
+            "description": "本轮答复文本，证据不足时为可读说明。"
+          },
+          "replyMessages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24000,
+              "pattern": "\\S"
+            },
+            "description": "数字分身的有序文本草稿，其他 Agent 返回空数组。"
+          },
+          "sources": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "$ref": "#/components/schemas/PlatformSourceRef"
+            },
+            "description": "2-1 问答中实际引用的检索来源，其他 Agent 返回空数组。"
+          },
+          "promptVersion": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "model": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "requestId",
+          "agentId",
+          "audience",
+          "outcome",
+          "answer",
+          "replyMessages",
+          "sources",
+          "promptVersion",
+          "model"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "agentId": {
+                  "const": "teacher-twin"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "audience": {
+                  "const": "learner"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "audience": {
+                  "const": "teacher"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "agentId": {
+                  "const": "teacher-twin"
+                },
+                "outcome": {
+                  "const": "answered"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "replyMessages": {
+                  "minItems": 1
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "replyMessages": {
+                  "maxItems": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "agentId": {
+                  "const": "ai-2-1"
+                },
+                "outcome": {
+                  "const": "answered"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "sources": {
+                  "minItems": 1
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "sources": {
+                  "maxItems": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+      },
+      "Timestamp": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "AgentId": {
+        "type": "string",
+        "enum": [
+          "teacher-twin",
+          "teacher-assistant"
+        ]
+      },
+      "RunStatus": {
+        "type": "string",
+        "enum": [
+          "queued",
+          "running",
+          "cancel_requested",
+          "succeeded",
+          "failed",
+          "cancelled",
+          "superseded",
+          "expired"
+        ]
+      },
+      "ResourceRef": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "version": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "resourceId",
+          "version"
+        ],
+        "additionalProperties": false,
+        "description": "已登记资源引用；不接受任意URL、Base64或通道media_id。入站附件与出站素材由资源目录记录不同来源与权限。"
+      },
+      "InputText": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "text"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "type",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "InputMedia": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video",
+              "audio",
+              "file"
+            ]
+          },
+          "resourceRef": {
+            "$ref": "#/components/schemas/ResourceRef"
+          }
+        },
+        "required": [
+          "type",
+          "resourceRef"
+        ],
+        "additionalProperties": false
+      },
+      "InputPart": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/InputText"
+          },
+          {
+            "$ref": "#/components/schemas/InputMedia"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type"
+        }
+      },
+      "ProvidedMessage": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "message"
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InputPart"
+            },
+            "minItems": 1,
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "type",
+          "parts"
+        ],
+        "additionalProperties": false,
+        "description": "老师提供的本轮问题/附件，仅作为会话观察，不作为已核实业务事实。"
+      },
+      "ConversationMessages": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "conversation_messages"
+          },
+          "messageIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "minItems": 1,
+            "maxItems": 50,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "type",
+          "messageIds"
+        ],
+        "additionalProperties": false,
+        "description": "读取指定业务会话中的真实消息；不允许引用其他会话/学员消息。"
+      },
+      "AgentInput": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ProvidedMessage"
+          },
+          {
+            "$ref": "#/components/schemas/ConversationMessages"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type"
+        }
+      },
+      "ConversationRef": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "pattern": "\\S"
+          },
+          "conversationId": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "channel",
+          "conversationId"
+        ],
+        "additionalProperties": false
+      },
+      "TwinContext": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "courseId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "enrollmentId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "conversationRef": {
+            "$ref": "#/components/schemas/ConversationRef"
+          }
+        },
+        "required": [
+          "studentId"
+        ],
+        "additionalProperties": false
+      },
+      "AssistantContext": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "courseId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "enrollmentId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "conversationRef": {
+            "$ref": "#/components/schemas/ConversationRef"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "Locale": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string",
+            "enum": [
+              "zh-CN"
+            ],
+            "default": "zh-CN"
+          },
+          "timeZone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "\\S",
+            "default": "Asia/Shanghai"
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "description": "时区必须是服务端支持的IANA名称；当前时间由服务端给出，不能由调用方伪造业务时点。"
+      },
+      "TwinOptions": {
+        "type": "object",
+        "properties": {
+          "candidateCount": {
+            "type": "integer",
+            "enum": [
+              1,
+              3
+            ],
+            "default": 1
+          },
+          "allowedMessageTypes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "text",
+                "image",
+                "video",
+                "file",
+                "link"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 5,
+            "uniqueItems": true
+          },
+          "modelRouteId": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "description": "modelRouteId仅选择已配置且获授权的路由；默认由AI服务策略决定，不支持自传key/baseURL/系统Prompt。"
+      },
+      "AssistantOptions": {
+        "type": "object",
+        "properties": {
+          "verbosity": {
+            "type": "string",
+            "enum": [
+              "concise",
+              "detailed"
+            ]
+          },
+          "modelRouteId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "draftReply": {
+            "type": "object",
+            "properties": {
+              "candidateCount": {
+                "type": "integer",
+                "enum": [
+                  1,
+                  3
+                ],
+                "default": 1
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "description": "draftReply表示老师明确请求额外的学员话术；不提供时仍可理解自然语言中的明确代拟请求，默认1套。永不因此发送。"
+      },
+      "TwinRunRequest": {
+        "type": "object",
+        "properties": {
+          "threadId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "context": {
+            "$ref": "#/components/schemas/TwinContext"
+          },
+          "input": {
+            "$ref": "#/components/schemas/AgentInput"
+          },
+          "options": {
+            "$ref": "#/components/schemas/TwinOptions"
+          },
+          "locale": {
+            "$ref": "#/components/schemas/Locale"
+          }
+        },
+        "required": [
+          "context",
+          "input"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "input": {
+                  "properties": {
+                    "type": {
+                      "const": "conversation_messages"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            },
+            "then": {
+              "required": [
+                "context"
+              ],
+              "properties": {
+                "context": {
+                  "required": [
+                    "conversationRef"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AssistantRunRequest": {
+        "type": "object",
+        "properties": {
+          "threadId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "context": {
+            "$ref": "#/components/schemas/AssistantContext"
+          },
+          "input": {
+            "$ref": "#/components/schemas/AgentInput"
+          },
+          "options": {
+            "$ref": "#/components/schemas/AssistantOptions"
+          },
+          "locale": {
+            "$ref": "#/components/schemas/Locale"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "input": {
+                  "properties": {
+                    "type": {
+                      "const": "conversation_messages"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            },
+            "then": {
+              "required": [
+                "context"
+              ],
+              "properties": {
+                "context": {
+                  "required": [
+                    "conversationRef"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "\\S"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "fieldErrors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300,
+                  "pattern": "\\S"
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "path",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 30
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "retryable"
+        ],
+        "additionalProperties": false
+      },
+      "RunAck": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "threadId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "agentId": {
+            "$ref": "#/components/schemas/AgentId"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RunStatus"
+          },
+          "requestId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "snapshot": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500,
+                "pattern": "\\S"
+              },
+              "events": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "snapshot",
+              "events"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "runId",
+          "threadId",
+          "agentId",
+          "status",
+          "requestId",
+          "links"
+        ],
+        "additionalProperties": false
+      },
+      "Evidence": {
+        "type": "object",
+        "properties": {
+          "sourceId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "business_fact",
+              "knowledge",
+              "conversation",
+              "media_observation"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "referenceId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asOf": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "excerpt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "sourceId",
+          "kind",
+          "title",
+          "referenceId",
+          "version",
+          "asOf"
+        ],
+        "additionalProperties": false,
+        "description": "仅返回当前调用者可见的来源；不包含内部SQL、模型思维链或签名URL。引用存在不等于语义有据。"
+      },
+      "ResourceDescriptor": {
+        "type": "object",
+        "properties": {
+          "resourceRef": {
+            "$ref": "#/components/schemas/ResourceRef"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video",
+              "file",
+              "link",
+              "audio"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "previewSupported": {
+            "type": "boolean"
+          },
+          "deliveryModes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "native",
+                "controlled_link"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "durationSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400
+          }
+        },
+        "required": [
+          "resourceRef",
+          "type",
+          "title",
+          "previewSupported",
+          "deliveryModes"
+        ],
+        "additionalProperties": false,
+        "description": "元数据由资源工具提供。允许预览不等于允许把原文件外发；交付时仍复核学员权益。"
+      },
+      "TextMessage": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "type": {
+            "const": "text"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "minItems": 0,
+            "maxItems": 30,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "messageId",
+          "type",
+          "text",
+          "evidenceIds"
+        ],
+        "additionalProperties": false
+      },
+      "ResourceMessage": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video",
+              "file",
+              "link"
+            ]
+          },
+          "resourceRef": {
+            "$ref": "#/components/schemas/ResourceRef"
+          },
+          "deliveryMode": {
+            "type": "string",
+            "enum": [
+              "native",
+              "controlled_link"
+            ]
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "minItems": 1,
+            "maxItems": 30,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "messageId",
+          "type",
+          "resourceRef",
+          "deliveryMode",
+          "evidenceIds"
+        ],
+        "additionalProperties": false
+      },
+      "ReplyMessage": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/TextMessage"
+          },
+          {
+            "$ref": "#/components/schemas/ResourceMessage"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type"
+        }
+      },
+      "Issue": {
+        "type": "object",
+        "properties": {
+          "issueId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "issueId",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "Coverage": {
+        "type": "object",
+        "properties": {
+          "issueId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "handling": {
+            "type": "string",
+            "enum": [
+              "answered",
+              "clarification",
+              "deferred",
+              "handoff"
+            ]
+          },
+          "messageIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "minItems": 0,
+            "maxItems": 6,
+            "uniqueItems": true
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "issueId",
+          "handling",
+          "messageIds",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "ReviewFinding": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "\\S"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "warning",
+              "blocker"
+            ]
+          },
+          "messageIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "minItems": 0,
+            "maxItems": 6,
+            "uniqueItems": true
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "minItems": 0,
+            "maxItems": 30,
+            "uniqueItems": true
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "code",
+          "severity",
+          "messageIds",
+          "sourceIds",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "CandidateReview": {
+        "type": "object",
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "passed",
+              "teacher_review_required"
+            ]
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewFinding"
+            },
+            "minItems": 0,
+            "maxItems": 20
+          }
+        },
+        "required": [
+          "verdict",
+          "findings"
+        ],
+        "additionalProperties": false,
+        "description": "仅呈现保留候选的检查结论，不是发送授权；blocker候选不进入公开候选列表。"
+      },
+      "ReplyCandidate": {
+        "type": "object",
+        "properties": {
+          "candidateId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "planRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "planHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReplyMessage"
+            },
+            "minItems": 1,
+            "maxItems": 6
+          },
+          "coverage": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Coverage"
+            },
+            "minItems": 1,
+            "maxItems": 20
+          },
+          "review": {
+            "$ref": "#/components/schemas/CandidateReview"
+          }
+        },
+        "required": [
+          "candidateId",
+          "planRevision",
+          "planHash",
+          "messages",
+          "coverage",
+          "review"
+        ],
+        "additionalProperties": false,
+        "description": "ID、版本和hash由AI服务产生；messages数组顺序即消息顺序。facts/素材引用必须属于本轮授权集合。"
+      },
+      "CandidateCounts": {
+        "type": "object",
+        "properties": {
+          "requested": {
+            "type": "integer",
+            "enum": [
+              1,
+              3
+            ]
+          },
+          "generated": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              3
+            ]
+          },
+          "returned": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          }
+        },
+        "required": [
+          "requested",
+          "generated",
+          "returned"
+        ],
+        "additionalProperties": false
+      },
+      "MissingInformation": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "\\S"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "\\S"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "description",
+          "question"
+        ],
+        "additionalProperties": false
+      },
+      "HandoffSuggestion": {
+        "type": "object",
+        "properties": {
+          "reasonCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "\\S"
+          },
+          "teacherSummary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "reasonCode",
+          "teacherSummary"
+        ],
+        "additionalProperties": false,
+        "description": "转老师处理建议，不表示已通知、已转交或已完成任何业务动作。"
+      },
+      "TwinResult": {
+        "type": "object",
+        "properties": {
+          "audience": {
+            "const": "student"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "reply",
+              "clarification",
+              "partial",
+              "human_required",
+              "no_reply"
+            ]
+          },
+          "candidateCounts": {
+            "$ref": "#/components/schemas/CandidateCounts"
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Issue"
+            },
+            "minItems": 0,
+            "maxItems": 20
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReplyCandidate"
+            },
+            "minItems": 0,
+            "maxItems": 3
+          },
+          "missingInformation": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MissingInformation"
+            },
+            "minItems": 0,
+            "maxItems": 20
+          },
+          "handoffSuggestion": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HandoffSuggestion"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResourceDescriptor"
+            },
+            "minItems": 0,
+            "maxItems": 30
+          }
+        },
+        "required": [
+          "audience",
+          "outcome",
+          "candidateCounts",
+          "issues",
+          "candidates",
+          "missingInformation",
+          "handoffSuggestion",
+          "sources",
+          "resources"
+        ],
+        "additionalProperties": false,
+        "description": "reply/clarification正常返回完整候选数；无法提供全部合格方案用partial显式标识。human_required/no_reply不伪造候选。仅messages可进入学员消息序列，其余均为老师/服务端数据。"
+      },
+      "Fact": {
+        "type": "object",
+        "properties": {
+          "factId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "\\S"
+          },
+          "value": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 30,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "factId",
+          "label",
+          "value",
+          "unit",
+          "sourceIds"
+        ],
+        "additionalProperties": false,
+        "description": "必须来自业务事实/已发布知识；自述及媒体观察放observations。缺失事实放unknowns，不用猜测值或伪造0。"
+      },
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "uniqueItems": true
+          },
+          "certainty": {
+            "const": "tentative"
+          }
+        },
+        "required": [
+          "text",
+          "sourceIds",
+          "certainty"
+        ],
+        "additionalProperties": false,
+        "description": "有依据的谨慎观察，不是人格/健康/能力定性，不自动写成长期画像。"
+      },
+      "Recommendation": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "minItems": 0,
+            "maxItems": 20,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "text",
+          "sourceIds"
+        ],
+        "additionalProperties": false,
+        "description": "老师可考虑的建议，未执行的业务动作。"
+      },
+      "StudentReplyDraftRef": {
+        "type": "object",
+        "properties": {
+          "twinRunId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "candidateIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "minItems": 1,
+            "maxItems": 3,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "twinRunId",
+          "candidateIds"
+        ],
+        "additionalProperties": false,
+        "description": "使用相同的数字分身候选协议。调用者读取对应TwinRun；不复制第二套话术数据，也不自动发送。"
+      },
+      "AssistantAnswer": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1500,
+            "pattern": "\\S"
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Fact"
+            },
+            "minItems": 0,
+            "maxItems": 30
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "minItems": 0,
+            "maxItems": 10
+          },
+          "unknowns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MissingInformation"
+            },
+            "minItems": 0,
+            "maxItems": 20
+          },
+          "recommendations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Recommendation"
+            },
+            "minItems": 0,
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "summary",
+          "facts",
+          "observations",
+          "unknowns",
+          "recommendations"
+        ],
+        "additionalProperties": false
+      },
+      "AssistantResult": {
+        "type": "object",
+        "properties": {
+          "audience": {
+            "const": "teacher"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "answered",
+              "partial",
+              "clarification",
+              "human_required"
+            ]
+          },
+          "answer": {
+            "$ref": "#/components/schemas/AssistantAnswer"
+          },
+          "studentReplyDraft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StudentReplyDraftRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResourceDescriptor"
+            },
+            "minItems": 0,
+            "maxItems": 30
+          }
+        },
+        "required": [
+          "audience",
+          "outcome",
+          "answer",
+          "studentReplyDraft",
+          "sources",
+          "resources"
+        ],
+        "additionalProperties": false
+      },
+      "ModelCallSummary": {
+        "type": "object",
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "understand",
+              "generate",
+              "review",
+              "media_understanding"
+            ]
+          },
+          "requestedRouteId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "actualRouteId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "requestedModel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150,
+            "pattern": "\\S"
+          },
+          "reportedModel": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "promptVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "purpose",
+          "requestedRouteId",
+          "actualRouteId",
+          "requestedModel",
+          "reportedModel",
+          "promptVersion"
+        ],
+        "additionalProperties": false,
+        "description": "选择与实际执行路由分开；不回传凭据、完整Prompt或内部推理。"
+      },
+      "RunMeta": {
+        "type": "object",
+        "properties": {
+          "traceId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "workflowVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "\\S"
+          },
+          "inputRevision": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "modelCalls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModelCallSummary"
+            },
+            "minItems": 0,
+            "maxItems": 30
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "inputTokens": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outputTokens": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "totalTokens": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "inputTokens",
+              "outputTokens",
+              "totalTokens"
+            ],
+            "additionalProperties": false
+          },
+          "elapsedMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "\\S"
+            },
+            "minItems": 0,
+            "maxItems": 30
+          }
+        },
+        "required": [
+          "traceId",
+          "workflowVersion",
+          "inputRevision",
+          "modelCalls",
+          "usage",
+          "elapsedMs",
+          "warnings"
+        ],
+        "additionalProperties": false
+      },
+      "RunSnapshot": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "threadId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "agentId": {
+            "$ref": "#/components/schemas/AgentId"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RunStatus"
+          },
+          "context": {
+            "$ref": "#/components/schemas/AssistantContext"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "resolving_context",
+              "retrieving",
+              "understanding",
+              "generating",
+              "checking",
+              "finished"
+            ]
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "updatedAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "completedAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TwinResult"
+              },
+              {
+                "$ref": "#/components/schemas/AssistantResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Error"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meta": {
+            "$ref": "#/components/schemas/RunMeta"
+          }
+        },
+        "required": [
+          "runId",
+          "threadId",
+          "agentId",
+          "status",
+          "context",
+          "phase",
+          "createdAt",
+          "updatedAt",
+          "completedAt",
+          "result",
+          "error",
+          "meta"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "agentId": {
+                  "const": "teacher-twin"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "result": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/TwinResult"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "context": {
+                  "$ref": "#/components/schemas/TwinContext"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "agentId": {
+                  "const": "teacher-assistant"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "result": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AssistantResult"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "succeeded"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "result": {
+                  "not": {
+                    "type": "null"
+                  }
+                },
+                "error": {
+                  "type": "null"
+                },
+                "completedAt": {
+                  "$ref": "#/components/schemas/Timestamp"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "queued",
+                    "running",
+                    "cancel_requested"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "result": {
+                  "type": "null"
+                },
+                "error": {
+                  "type": "null"
+                },
+                "completedAt": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "failed",
+                    "expired",
+                    "superseded"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "result": {
+                  "type": "null"
+                },
+                "error": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "completedAt": {
+                  "$ref": "#/components/schemas/Timestamp"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "cancelled"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "result": {
+                  "type": "null"
+                },
+                "completedAt": {
+                  "$ref": "#/components/schemas/Timestamp"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "RunEvent": {
+        "type": "object",
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "runId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "run.created",
+              "run.started",
+              "context.ready",
+              "retrieval.completed",
+              "answer.delta",
+              "run.completed",
+              "run.failed",
+              "run.cancelled",
+              "run.superseded"
+            ]
+          },
+          "occurredAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "phase": {
+                "type": "string",
+                "enum": [
+                  "accepted",
+                  "resolving_context",
+                  "retrieving",
+                  "understanding",
+                  "generating",
+                  "checking",
+                  "finished"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 3000,
+                "pattern": "\\S"
+              },
+              "provisional": {
+                "type": "boolean"
+              },
+              "snapshotUrl": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500,
+                "pattern": "\\S"
+              },
+              "code": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "sequence",
+          "runId",
+          "type",
+          "occurredAt",
+          "data"
+        ],
+        "additionalProperties": false,
+        "description": "SSE id为sequence；answer.delta仅老师助手可用，provisional必须为true，最终结果以GET快照为准。"
+      },
+      "CandidateRevisionRequest": {
+        "type": "object",
+        "properties": {
+          "basePlanRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "basePlanHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReplyMessage"
+            },
+            "minItems": 1,
+            "maxItems": 6
+          }
+        },
+        "required": [
+          "basePlanRevision",
+          "basePlanHash",
+          "messages"
+        ],
+        "additionalProperties": false,
+        "description": "编辑生成新版本并重新检查；不得改变接收学员、越权添加资源或沿用旧审核。"
+      },
+      "DeliveryRequest": {
+        "type": "object",
+        "properties": {
+          "candidateId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "planRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "planHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "expectedInputRevision": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "candidateId",
+          "planRevision",
+          "planHash",
+          "expectedInputRevision"
+        ],
+        "additionalProperties": false,
+        "description": "仅引用当前run的方案，接收人从受控run解析。不能传任意targetId/文本/URL。此操作由当前身份及AI执行策略校验后才调用业务发送工具。"
+      },
+      "DeliveryMessageState": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_sent",
+              "sending",
+              "accepted",
+              "delivered",
+              "failed",
+              "unknown",
+              "cancelled"
+            ]
+          },
+          "businessSendId": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reasonCode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "messageId",
+          "status",
+          "businessSendId",
+          "reasonCode"
+        ],
+        "additionalProperties": false
+      },
+      "DeliverySnapshot": {
+        "type": "object",
+        "properties": {
+          "deliveryId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "runId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "candidateId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "planRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "preparing",
+              "sending",
+              "cancel_requested",
+              "accepted",
+              "delivered",
+              "partially_sent",
+              "failed",
+              "unknown",
+              "cancelled"
+            ]
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeliveryMessageState"
+            },
+            "minItems": 1,
+            "maxItems": 6
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "updatedAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          }
+        },
+        "required": [
+          "deliveryId",
+          "runId",
+          "candidateId",
+          "planRevision",
+          "status",
+          "messages",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false,
+        "description": "accepted不是delivered；只有逐消息全部有送达证据才能返回delivered。unknown/失败时不把已发部分回滚或盲目重发。"
+      },
+      "PreviewRequest": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "PreviewResponse": {
+        "type": "object",
+        "properties": {
+          "resourceRef": {
+            "$ref": "#/components/schemas/ResourceRef"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video_page",
+              "document_page",
+              "link_page"
+            ]
+          },
+          "previewUrl": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "expiresAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          }
+        },
+        "required": [
+          "resourceRef",
+          "mode",
+          "previewUrl",
+          "expiresAt"
+        ],
+        "additionalProperties": false,
+        "description": "仅给获授权UI临时预览，链接由工具解析，不写入模型Prompt或候选hash；预览资格不替代发送资格。"
+      },
+      "ReplayMessageContent": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "text"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "type",
+              "text"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "image"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "公司 COS HTTPS 原件地址，运行时核对域名。"
+              }
+            },
+            "required": [
+              "type",
+              "url"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "video"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "公司 COS HTTPS 原件地址，运行时核对域名。"
+              }
+            },
+            "required": [
+              "type",
+              "url"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "voice"
+              },
+              "transcript": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "type",
+              "transcript"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "link"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "title"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "file"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "type",
+              "name"
+            ]
+          }
+        ]
+      },
+      "ReplayCurrentMessage": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ReplayMessageContent"
+          }
+        ],
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "sentAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "replyToMessageId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "ReplayHistoryMessage": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ReplayMessageContent"
+          }
+        ],
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "sentAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "replyToMessageId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "student",
+              "teacher",
+              "other"
+            ]
+          },
+          "senderId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "role"
+        ],
+        "unevaluatedProperties": false
+      },
+      "ReplayParticipant": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "ReplayTurnInput": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "default": "teacher-twin",
+            "type": "string",
+            "const": "teacher-twin"
+          },
+          "businessLine": {
+            "default": "3-1",
+            "type": "string",
+            "enum": [
+              "2-1",
+              "3-1",
+              "4-1"
+            ]
+          },
+          "currentTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "context": {
+            "type": "object",
+            "properties": {
+              "conversation": {
+                "$ref": "#/components/schemas/ReplayParticipant"
+              },
+              "student": {
+                "$ref": "#/components/schemas/ReplayParticipant"
+              },
+              "teacher": {
+                "$ref": "#/components/schemas/ReplayParticipant"
+              }
+            },
+            "required": [
+              "conversation",
+              "student",
+              "teacher"
+            ],
+            "additionalProperties": false
+          },
+          "history": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReplayHistoryMessage"
+            }
+          },
+          "question": {
+            "type": "object",
+            "properties": {
+              "questionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "messages": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ReplayCurrentMessage"
+                }
+              }
+            },
+            "required": [
+              "messages"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "currentTime",
+          "context",
+          "question"
+        ],
+        "additionalProperties": false,
+        "description": "消息按时间顺序，ID 唯一，currentTime 与有时间戳的最后一条本轮消息相等。本轮各条显示文字用换行连接后最多 4000 字符。"
+      },
+      "ReplayTurnFailed": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "questionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "traceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "const": "failed"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ReplayTurnError"
+          }
+        },
+        "required": [
+          "runId",
+          "traceId",
+          "status",
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "ReplayTurnError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "request",
+              "run",
+              "route",
+              "recall",
+              "rerank",
+              "generate",
+              "validate"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "policyViolation": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "ruleIds": {
+                "minItems": 1,
+                "maxItems": 1000,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                }
+              },
+              "stage": {
+                "type": "string",
+                "enum": [
+                  "model_output",
+                  "generated_reply",
+                  "final_reply",
+                  "safe_notice"
+                ]
+              },
+              "field": {
+                "type": "string",
+                "enum": [
+                  "reply.messages",
+                  "reply.reason",
+                  "selfCheck"
+                ]
+              }
+            },
+            "required": [
+              "version",
+              "ruleIds",
+              "stage"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "stage",
+          "retryable"
+        ],
+        "additionalProperties": false
+      },
+      "ReplayTurnRejected": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "rejected"
+          },
+          "traceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "error": {
+            "$ref": "#/components/schemas/ReplayTurnError"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "text": {
+            "type": "null"
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 0,
+            "items": {},
+            "maxItems": 0
+          },
+          "elapsedMs": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "traceId",
+          "error",
+          "code",
+          "message",
+          "text",
+          "sources",
+          "elapsedMs"
+        ],
+        "additionalProperties": false
+      },
+      "ReplayDraftReply": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "reply",
+              "clarification",
+              "partial",
+              "human_required",
+              "no_reply"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "messages": {
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "text"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16000
+                }
+              },
+              "required": [
+                "type",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "outcome",
+          "reason",
+          "messages"
+        ],
+        "additionalProperties": false,
+        "description": "仅供老师审核的候选草稿。clarification 恰好 1 条，reply/partial 为 1–4 条；human_required/no_reply 允许 0–4 条，不强制清空候选。",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    "clarification"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "messages": {
+                  "minItems": 1,
+                  "maxItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    "reply",
+                    "partial"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "messages": {
+                  "minItems": 1,
+                  "maxItems": 4
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ReplayReviewDisposition": {
+        "type": "object",
+        "properties": {
+          "mode": { "type": "string", "const": "coach_review" },
+          "status": { "type": "string", "const": "pending" },
+          "automaticSendAllowed": { "type": "boolean", "const": false },
+          "candidateAvailable": { "type": "boolean" },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "POLICY_BLOCKED",
+                "NO_EVIDENCE",
+                "MISSING_CITATION",
+                "INVALID_CITATION",
+                "MODEL_REQUESTS_HUMAN",
+                "MODEL_REQUESTS_NO_REPLY",
+                "PRIVACY_REDACTED"
+              ]
+            }
+          },
+          "evidenceStatus": {
+            "type": "string",
+            "enum": ["supported", "insufficient", "not_required"]
+          },
+          "policyViolations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "version": { "type": "string", "minLength": 1, "maxLength": 100 },
+                "ruleIds": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1000,
+                  "items": { "type": "string", "minLength": 1, "maxLength": 100 }
+                },
+                "stage": {
+                  "type": "string",
+                  "enum": ["model_output", "generated_reply", "final_reply", "safe_notice"]
+                }
+              },
+              "required": ["version", "ruleIds", "stage"],
+              "additionalProperties": false
+            }
+          },
+          "redacted": { "type": "boolean" }
+        },
+        "required": [
+          "mode", "status", "automaticSendAllowed", "candidateAvailable",
+          "reasons", "evidenceStatus", "redacted"
+        ],
+        "additionalProperties": false,
+        "description": "宿主老师审核协议；policyViolations 可省略，其条目不允许 field 等额外属性。"
+      },
+      "ReplayTurnCompleted": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "$ref": "#/components/schemas/ReplayDraftReply"
+          },
+          "selfCheck": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800
+          },
+          "longTermMemory": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "仅为长期记忆建议，本次回放不持久化。"
+          },
+          "reviewDisposition": {
+            "$ref": "#/components/schemas/ReplayReviewDisposition"
+          },
+          "automaticSendAllowed": {
+            "type": "boolean",
+            "const": false
+          },
+          "runId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "questionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "traceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "prohibited_word"
+            ]
+          }
+        },
+        "required": [
+          "reply",
+          "selfCheck",
+          "longTermMemory",
+          "reviewDisposition",
+          "automaticSendAllowed",
+          "runId",
+          "traceId",
+          "status"
+        ],
+        "additionalProperties": false,
+        "description": "Runtime 用 status 标识生成完成或禁词命中，两种状态均从 reply.messages 读取候选草稿并必须进入老师审核。completed 不是发送许可；顶层及 reviewDisposition.automaticSendAllowed 恒为 false。dispatch 对任何有候选的结果返回 teacher_review；只有无候选且 outcome=no_reply 时返回 no_reply，其余仍交老师审核，永不调用 sender。"
+      }
+    }
+  }
+}

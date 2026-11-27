@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设计系统 · 企业 AI 工作台</title>
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .specimens { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+    .specimen {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+    }
+    .swatch {
+      display: inline-block;
+      width: 1.5rem;
+      aspect-ratio: 1;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-control);
+    }
+    .specimen-control {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.5rem;
+      padding-inline: var(--space-3);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-control);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+    }
+    .specimen-primary { background: var(--ink); color: var(--surface); text-decoration: none; }
+    .specimen-secondary { text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__content container">
+      <span class="brand"><span class="brand__mark" aria-hidden="true"></span>企业 AI 工作台</span>
+      <a href="./">返回首页</a>
+    </div>
+  </header>
+  <main class="workbench container">
+    <h1 class="page-title">设计系统</h1>
+    <section class="app-section" aria-labelledby="specimen-cards">
+      <h2 class="section-title" id="specimen-cards">应用卡片</h2>
+      <ul class="app-grid" role="list">
+        <li>
+          <article class="app-card">
+            <div class="app-cover" aria-hidden="true">
+              <span class="app-cover__sheet app-cover__sheet--back"></span>
+              <span class="app-cover__sheet app-cover__sheet--front"></span>
+              <span class="app-cover__search"></span>
+            </div>
+            <div class="app-card__body">
+              <div class="app-card__heading">
+                <h3 class="app-card__title">应用名称</h3>
+                <span class="app-card__status">待接入</span>
+              </div>
+              <p class="app-card__description">一句话说明这个应用能做什么。</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+    <section class="app-section" aria-labelledby="specimen-empty">
+      <h2 class="section-title" id="specimen-empty">空分类</h2>
+      <p class="empty-state">暂无应用</p>
+    </section>
+    <section class="app-section" aria-labelledby="specimen-tokens">
+      <h2 class="section-title" id="specimen-tokens">颜色与控件</h2>
+      <div class="specimens">
+        <span class="specimen"><span class="swatch" style="background: var(--canvas)"></span>背景</span>
+        <span class="specimen"><span class="swatch" style="background: var(--surface)"></span>卡片</span>
+        <span class="specimen"><span class="swatch" style="background: var(--ink)"></span>主文字</span>
+        <span class="specimen"><span class="swatch" style="background: var(--muted)"></span>辅助文字</span>
+        <span class="specimen"><span class="swatch" style="background: var(--accent)"></span>强调色</span>
+      </div>
+      <p class="empty-state" style="margin-block: var(--space-4)">字号、间距、圆角和焦点样式以 styles.css 为准。</p>
+      <div class="specimens">
+        <label class="specimen">应用名称 <input class="specimen-control" placeholder="输入名称"></label>
+        <a class="specimen-control specimen-primary" href="./">打开首页</a>
+        <a class="specimen-control specimen-secondary" href="#specimen-cards">查看卡片</a>
+        <button class="specimen-control" type="button" disabled>不可用</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

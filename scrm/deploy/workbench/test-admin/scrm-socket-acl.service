@@ -1,0 +1,6 @@
+[Unit]
+Description=Restore nginx access ACLs on SCRM test ingress sockets
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/scrm-socket-acl

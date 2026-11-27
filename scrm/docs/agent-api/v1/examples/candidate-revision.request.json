@@ -1,0 +1,44 @@
+{
+  "basePlanRevision": 1,
+  "basePlanHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "messages": [
+    {
+      "messageId": "c1_m1",
+      "type": "text",
+      "text": "做了几次还卡住，咱们先把这一步拆小一点。",
+      "evidenceIds": []
+    },
+    {
+      "messageId": "c1_m2",
+      "type": "image",
+      "resourceRef": {
+        "resourceId": "asset_card_image",
+        "version": "2"
+      },
+      "deliveryMode": "native",
+      "evidenceIds": [
+        "src_image"
+      ]
+    },
+    {
+      "messageId": "c1_m3",
+      "type": "video",
+      "resourceRef": {
+        "resourceId": "asset_card_video",
+        "version": "3"
+      },
+      "deliveryMode": "native",
+      "evidenceIds": [
+        "src_video"
+      ]
+    },
+    {
+      "messageId": "c1_m4",
+      "type": "text",
+      "text": "先写一句今天的生活观察，再配一张相关图片。你先把这一句写出来就好。",
+      "evidenceIds": [
+        "src_method"
+      ]
+    }
+  ]
+}

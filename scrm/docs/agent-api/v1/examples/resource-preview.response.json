@@ -1,0 +1,9 @@
+{
+  "resourceRef": {
+    "resourceId": "asset_card_video",
+    "version": "3"
+  },
+  "mode": "video_page",
+  "previewUrl": "https://preview.example.invalid/session_demo",
+  "expiresAt": "2026-11-02T10:10:00Z"
+}

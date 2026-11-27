@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-02",
+  "scope": "新AI接口设计静态验证；非运行/安全/业务验收",
+  "openapi": "3.1.0",
+  "pathCount": 10,
+  "schemaCount": 51,
+  "positiveExamples": 24,
+  "negativeExamplesRejected": 26,
+  "negativeCases": [
+    "forged-tenant",
+    "inline-api-key",
+    "inline-prompt",
+    "legacy-qa-items",
+    "candidate-count-string",
+    "candidate-count-unsupported",
+    "missing-student",
+    "message-refs-without-conversation",
+    "arbitrary-media-url",
+    "wrong-candidate-count",
+    "duplicate-message-id",
+    "unknown-evidence",
+    "unknown-resource-version",
+    "wrong-resource-type",
+    "unsafe-delivery-mode",
+    "wrong-audience",
+    "self-report-as-business-fact",
+    "empty-fact-value",
+    "response-switches-student",
+    "cross-candidate-coverage",
+    "delivery-arbitrary-target",
+    "delivery-stale-input",
+    "delivery-stale-hash",
+    "assistant-cannot-send",
+    "accepted-is-not-delivered",
+    "unknown-is-not-accepted"
+  ],
+  "crossFieldPairsChecked": 7,
+  "localMarkdownLinksChecked": 10,
+  "tools": {
+    "jsonschema": "4.26.0",
+    "openapi-spec-validator": "0.9.0"
+  },
+  "notVerified": [
+    "真实API实现、认证与租户/线程隔离",
+    "真实模型/检索/事实/语义质量",
+    "真实Java工具、素材授权、媒体预览与发送",
+    "持久化、并发、幂等、取消、SSE重连和实际回执"
+  ],
+  "modelCalls": 0,
+  "businessWritesOrSends": 0
+}

@@ -1,0 +1,24 @@
+{
+  "context": {
+    "studentId": "stu_demo_001",
+    "courseId": "course_demo_01",
+    "conversationRef": {
+      "channel": "wecom",
+      "conversationId": "conv_demo_01"
+    }
+  },
+  "input": {
+    "type": "message",
+    "parts": [
+      {
+        "type": "text",
+        "text": "请代拟三套可以发给这位学员的方法指导回复。"
+      }
+    ]
+  },
+  "options": {
+    "draftReply": {
+      "candidateCount": 3
+    }
+  }
+}

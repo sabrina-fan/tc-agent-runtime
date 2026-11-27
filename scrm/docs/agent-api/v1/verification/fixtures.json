@@ -1,0 +1,125 @@
+{
+  "synthetic": true,
+  "positive": [
+    {
+      "id": "teacher-twin.request",
+      "schema": "TwinRunRequest",
+      "file": "examples/teacher-twin.request.json"
+    },
+    {
+      "id": "teacher-twin.events.request",
+      "schema": "TwinRunRequest",
+      "file": "examples/teacher-twin.events.request.json"
+    },
+    {
+      "id": "teacher-twin.accepted",
+      "schema": "RunAck",
+      "file": "examples/teacher-twin.accepted.json"
+    },
+    {
+      "id": "teacher-twin.response",
+      "schema": "RunSnapshot",
+      "file": "examples/teacher-twin.response.json"
+    },
+    {
+      "id": "teacher-twin.three.request",
+      "schema": "TwinRunRequest",
+      "file": "examples/teacher-twin.three.request.json"
+    },
+    {
+      "id": "teacher-twin.three.response",
+      "schema": "RunSnapshot",
+      "file": "examples/teacher-twin.three.response.json"
+    },
+    {
+      "id": "teacher-twin.partial.response",
+      "schema": "RunSnapshot",
+      "file": "examples/teacher-twin.partial.response.json"
+    },
+    {
+      "id": "teacher-twin.clarification.request",
+      "schema": "TwinRunRequest",
+      "file": "examples/teacher-twin.clarification.request.json"
+    },
+    {
+      "id": "teacher-twin.clarification.response",
+      "schema": "RunSnapshot",
+      "file": "examples/teacher-twin.clarification.response.json"
+    },
+    {
+      "id": "teacher-assistant.request",
+      "schema": "AssistantRunRequest",
+      "file": "examples/teacher-assistant.request.json"
+    },
+    {
+      "id": "teacher-assistant.response",
+      "schema": "RunSnapshot",
+      "file": "examples/teacher-assistant.response.json"
+    },
+    {
+      "id": "teacher-assistant.general.request",
+      "schema": "AssistantRunRequest",
+      "file": "examples/teacher-assistant.general.request.json"
+    },
+    {
+      "id": "teacher-assistant.general.response",
+      "schema": "RunSnapshot",
+      "file": "examples/teacher-assistant.general.response.json"
+    },
+    {
+      "id": "teacher-assistant.draft.request",
+      "schema": "AssistantRunRequest",
+      "file": "examples/teacher-assistant.draft.request.json"
+    },
+    {
+      "id": "teacher-assistant.draft.response",
+      "schema": "RunSnapshot",
+      "file": "examples/teacher-assistant.draft.response.json"
+    },
+    {
+      "id": "candidate-revision.request",
+      "schema": "CandidateRevisionRequest",
+      "file": "examples/candidate-revision.request.json"
+    },
+    {
+      "id": "candidate-revision.response",
+      "schema": "ReplyCandidate",
+      "file": "examples/candidate-revision.response.json"
+    },
+    {
+      "id": "delivery.request",
+      "schema": "DeliveryRequest",
+      "file": "examples/delivery.request.json"
+    },
+    {
+      "id": "delivery.accepted",
+      "schema": "DeliverySnapshot",
+      "file": "examples/delivery.accepted.json"
+    },
+    {
+      "id": "delivery.unknown",
+      "schema": "DeliverySnapshot",
+      "file": "examples/delivery.unknown.json"
+    },
+    {
+      "id": "resource-preview.request",
+      "schema": "PreviewRequest",
+      "file": "examples/resource-preview.request.json"
+    },
+    {
+      "id": "resource-preview.response",
+      "schema": "PreviewResponse",
+      "file": "examples/resource-preview.response.json"
+    },
+    {
+      "id": "assistant.delta.event",
+      "schema": "RunEvent",
+      "file": "examples/assistant.delta.event.json"
+    },
+    {
+      "id": "failed-run.response",
+      "schema": "RunSnapshot",
+      "file": "examples/failed-run.response.json"
+    }
+  ]
+}

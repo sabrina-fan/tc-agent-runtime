@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四源智能回复测试</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#17202e;background:#f8fafc;font-size:16px}*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:36px 24px}h1{font-size:26px;margin:0 0 8px;text-wrap:balance}h2{font-size:18px;margin:0 0 16px}p{line-height:1.65;text-wrap:pretty}.muted{color:#526174;font-size:14px}.layout{display:grid;grid-template-columns:minmax(300px,1fr) minmax(300px,1.2fr);gap:28px;margin-top:28px}section{min-width:0;background:white;border:1px solid #dbe2ea;border-radius:10px;padding:24px}label{display:block;font-size:14px;font-weight:600;margin:20px 0 8px}textarea,select,button{font:inherit}textarea,select{border:1px solid #9aa8b9;border-radius:6px;background:white;color:inherit;padding:10px;max-width:100%}textarea{width:100%;min-height:160px;resize:vertical;line-height:1.6}select{min-width:120px}button{border:1px solid #aab5c3;border-radius:6px;padding:9px 14px;background:white;color:#17202e;cursor:pointer}button[type=submit]{background:#1d4ed8;color:white;border-color:#1d4ed8}button:disabled{opacity:.45;cursor:not-allowed}:focus-visible{outline:3px solid #2563eb;outline-offset:3px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.6}.consent input{margin-top:5px;flex:none}#answer{white-space:pre-wrap;line-height:1.85;overflow-wrap:anywhere;min-height:110px}#error{color:#b42318;line-height:1.6;white-space:pre-wrap}#source-status{font-size:13px;line-height:1.8;padding-left:20px;font-variant-numeric:tabular-nums}#citations{font-size:14px;line-height:1.8;overflow-wrap:anywhere;padding-left:20px}pre{font-family:ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.7;font-variant-numeric:tabular-nums}summary{cursor:pointer;color:#526174;font-size:14px}#route{margin-top:22px;border-top:1px solid #e2e8f0;padding-top:14px}header>p{margin:0}@media(max-width:760px){main{padding:24px 16px}.layout{grid-template-columns:1fr;gap:18px}section{padding:20px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>四源智能回复测试</h1><p class="muted">模拟学员提问 → AI老师／教练直接回复 · 仅限本机测试，不会自动发送至真实学员</p></header>
+<div class="layout">
+<section aria-labelledby="input-title">
+<h2 id="input-title">输入与索引状态</h2>
+<p id="status" class="muted" role="status">正在读取本地状态，不调用模型。</p>
+<button id="refresh" type="button">手动刷新状态</button>
+<ul id="source-status" aria-label="四个来源的实际索引统计"></ul>
+<p id="config" class="muted"></p>
+<details><summary>资料边界</summary><p class="muted">指南命中后可直接提供对应原始教程链接；无需等待正文，不能据标题编造具体步骤或声称已读链接内容。案例是脱敏后的历史沟通候选，未验证定向回复，不代表现行政策。3-1文档为文本还原件，部分原始完整性未确认。待核QA不参与本轮索引。</p></details>
+<form id="form">
+<label for="business">业务线（仅本地测试选择）</label>
+<select id="business"><option value="3-1">3-1</option><option value="2-1">2-1</option><option value="4-1">4-1</option></select>
+<label for="question">你的问题（模拟学员）</label>
+<textarea id="question" maxlength="4000" required placeholder="例如：老师，我还没有宠物，能学习宠物带货吗？请勿输入真实个人信息或未脱敏聊天。"></textarea>
+<label class="consent" for="consent"><input id="consent" type="checkbox"><span>我确认调用收费模型，并同意将问题及命中的已脱敏资料片段发送至百炼，用于选源、embedding、重排与生成。</span></label>
+<div class="actions"><button id="submit" type="submit" disabled>生成回复</button><button id="cancel" type="button" disabled>取消本轮</button><button id="new-conversation" type="button">新对话</button></div>
+<p id="error" role="alert"></p>
+<p class="muted">默认并行检索业务QA，由模型判断补充来源。不会自动重试；取消前已发出的模型请求仍可能计费。确认调用时也会发送下方近期会话。</p>
+<details id="history-panel"><summary id="history-summary">近期会话（0/6条，仅页面内存）</summary><p class="muted">只保留最近3轮正常完成的问答，每条最多1000个UTF-16单元且不拆分Unicode码点；发送时还会按20KB请求预算移除最早整轮。受限回复、错误和取消不计入。切换业务线或新对话会清空，刷新页面不保留。</p><ol id="history" aria-label="近期学员与老师会话" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8"></ol></details>
+</form>
+</section>
+<section aria-labelledby="output-title">
+<h2 id="output-title">本轮回复</h2>
+<div id="answer" role="status">四源索引全部激活后，确认收费并提交问题。</div>
+<p id="route" class="muted">尚未发起请求。</p>
+<ul id="citations" aria-label="引用证据"></ul>
+<details><summary>本轮诊断：状态、耗时与实际调用次数</summary><pre id="diagnostics">暂无诊断信息。</pre></details>
+<p class="muted">引用仅展示证据ID、来源、标题与版本，不展示原始候选、聊天片段或完整引文。用量仅包含生成阶段，不代表全链费用。</p>
+</section>
+</div>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const names = {'business-qa':'业务QA','coach-cases':'教练案例','operation-guides':'操作指南','business-docs':'业务文档'};
+const keys = Object.keys(names);
+const safeErrors = {
+  LOCAL_ONLY:'仅允许本机同源访问。', LOCAL_CONFIRMATION_REQUIRED:'本地请求确认失败，请刷新页面。',
+  INVALID_REQUEST:'请求格式不正确，请检查问题、业务线和近期消息。', BODY_TOO_LARGE:'输入超过20KB，请缩短后重新提交。',
+  JSON_REQUIRED:'请求格式不正确，请刷新页面。', INDEX_NOT_READY:'四源索引尚未全部激活，本次未调用模型。请手动刷新状态。',
+  IDEMPOTENCY_CONFLICT:'请求编号发生冲突，请重新提交。', SESSION_LIMIT:'本次服务请求限额已用尽，请联系主负责人。',
+  BUSY:'已有请求正在处理，请等待完成，不会自动重试。', REPLY_POLICY_BLOCKED:'回复未通过策略检查，内容已拦截。',
+  REQUEST_ABORTED:'本轮请求已取消，不会自动重试。', REQUEST_TIMEOUT:'本轮处理超时，不会自动重试。',
+  EVIDENCE_CHANGED:'原答复依据已变更，旧内容不会再次展示，请新建请求。',
+  MODEL_FAILED:'模型或检索处理失败，不会自动重试。', SERVICE_UNAVAILABLE:'本地服务暂不可用，请手动刷新。'
+};
+const historyLimit = 6;
+const messageLimit = 1000;
+const bodyLimit = 20 * 1024;
+const encoder = new TextEncoder();
+let historyMessages = [];
+let businessLine = byId('business').value;
+let sourceReady = false;
+let refreshing = false;
+let maxCalls = null;
+let controller = null;
+function updateSubmit() {
+  const busy = Boolean(controller);
+  const question = byId('question').value.trim();
+  byId('submit').disabled = !sourceReady || refreshing || !byId('consent').checked || !question || question.length > 4000 || busy;
+  byId('cancel').disabled = !busy || controller.signal.aborted;
+  for (const id of ['business', 'question', 'consent', 'new-conversation']) byId(id).disabled = busy;
+  byId('refresh').disabled = busy || refreshing;
+}
+function capMessage(text) {
+  let capped = '';
+  // schema 按 UTF-16 长度校验；逐码点截断，避免拆开代理对。
+  for (const point of text.trim()) {
+    if (capped.length + point.length > messageLimit) break;
+    capped += point;
+  }
+  return capped.trim();
+}
+function renderHistory() {
+  byId('history').replaceChildren();
+  byId('history-summary').textContent = '近期会话（' + historyMessages.length + '/' + historyLimit + '条，仅页面内存）';
+  for (const message of historyMessages) {
+    const item = document.createElement('li');
+    const role = document.createElement('strong');
+    const text = document.createElement('span');
+    role.textContent = message.role === 'user' ? '学员：' : '老师：';
+    text.textContent = message.text;
+    item.append(role, text); byId('history').append(item);
+  }
+}
+function clearConversation() {
+  if (controller) return;
+  historyMessages = []; renderHistory(); byId('history-panel').open = false;
+  byId('error').textContent = '';
+  byId('answer').textContent = '新对话已就绪，确认收费后可提交问题。';
+  byId('route').textContent = '尚未发起请求。';
+  byId('citations').replaceChildren();
+  byId('diagnostics').textContent = '暂无诊断信息。';
+  updateSubmit();
+}
+function captureRequest() {
+  const request = {question:byId('question').value.trim(),businessLine,
+    history:historyMessages.map(message => ({...message})),confirmModelCall:true};
+  // JSON 转义及 UTF-8 字节数都计入预算，不截断当前问题；只移除最早整轮。
+  while (encoder.encode(JSON.stringify(request)).byteLength > bodyLimit && request.history.length) request.history.splice(0, 2);
+  return request;
+}
+function safeDetail(detail) {
+  if (!detail || !['route','recall','rerank','generate','validate'].includes(detail.stage)
+    || !['provider_auth','rate_limit','unavailable','provider_request','network','timeout','aborted','invalid_json','invalid_schema','tool_call','response_too_large','truncated','unknown'].includes(detail.reason)
+    || typeof detail.retryable !== 'boolean'
+    || (detail.httpStatus !== undefined && (!Number.isInteger(detail.httpStatus) || detail.httpStatus < 100 || detail.httpStatus > 599))) return undefined;
+  const fields=['needsKnowledge','supplements','qaQuery','intentQueries','reason','reasonCodes','response'];
+  const kinds=['type','size','value','unknown_field','constraint'];
+  const types=['array','object','string','boolean','number','null','undefined','unknown'];
+  const validationIssues=Array.isArray(detail.validationIssues)?detail.validationIssues.slice(0,8).filter(x=>x&&fields.includes(x.field)&&kinds.includes(x.kind)).map(x=>({
+    field:x.field,kind:x.kind,
+    ...(typeof x.path==='string'&&/^(?:needsKnowledge|supplements|qaQuery|intentQueries|reason|reasonCodes|response)(?:\.(?:\d{1,2}|source|query)){0,2}$/.test(x.path)?{path:x.path}:{}),
+    ...(types.includes(x.expected)?{expected:x.expected}:{}),...(types.includes(x.actual)?{actual:x.actual}:{}),
+  })):undefined;
+  return {stage:detail.stage,reason:detail.reason,retryable:detail.retryable,
+    ...(detail.httpStatus !== undefined ? {httpStatus:detail.httpStatus} : {}),...(validationIssues?{validationIssues}:{})};
+}
+function safePolicyViolation(value) {
+  if(!value||typeof value.version!=='string'||value.version.length>100||!['model_output','generated_reply','final_reply','safe_notice'].includes(value.stage)||!Array.isArray(value.ruleIds)||!value.ruleIds.length||value.ruleIds.length>1000||value.ruleIds.some(id=>typeof id!=='string'||!id.length||id.length>100))return undefined;
+  return {version:value.version,ruleIds:value.ruleIds,stage:value.stage};
+}
+async function refresh() {
+  if (controller || refreshing) return;
+  refreshing = true; sourceReady = false; updateSubmit();
+  byId('status').textContent = '正在读取本地状态，不调用模型。';
+  byId('source-status').replaceChildren(); byId('config').textContent = '';
+  try {
+    const response = await fetch('/api/status', {cache:'no-store', signal:AbortSignal.timeout(10000)});
+    const status = await response.json();
+    if (!response.ok) throw new Error('STATUS_UNAVAILABLE');
+    maxCalls = status.maxCalls;
+    sourceReady = status.ready === true && status.models.configured === true && !status.active && status.acceptedCalls < status.maxCalls;
+    byId('status').textContent = status.ready ? (status.active ? '四源已就绪，服务正在处理上一轮请求，请完成后手动刷新。'
+      : status.acceptedCalls >= status.maxCalls ? '本次服务请求限额已用尽（' + status.maxCalls + '次）。' : '四源索引已激活。')
+      : '索引尚未就绪：' + status.index.status + '。此时不能发起收费调用。';
+    for (const key of keys) {
+      const count = status.index.perSource[key];
+      const item = document.createElement('li');
+      item.textContent = names[key] + '：' + count.documents + '份文档 / ' + count.chunks + '块 / ' + count.vectors + '向量';
+      byId('source-status').append(item);
+    }
+    byId('config').textContent = '回复策略 ' + status.policy.version + ' · ' + (status.policy.ruleCount ?? '未提供') + '条规则\n'
+      + '选源/生成：' + status.models.routing + '；embedding：' + status.models.embedding + '；重排：' + status.models.rerank
+      + '。上次读取状态时已接收 ' + status.acceptedCalls + '/' + status.maxCalls + ' 次请求（不会自动刷新）。'
+      + (status.models.configured ? '' : ' 模型凭据未就绪。');
+  } catch {
+    sourceReady = false; byId('status').textContent = '无法读取本地状态，请确认入口已启动，然后手动刷新。';
+  } finally { refreshing = false; updateSubmit(); }
+}
+byId('refresh').addEventListener('click', refresh);
+byId('consent').addEventListener('change', updateSubmit);
+byId('question').addEventListener('input', updateSubmit);
+byId('new-conversation').addEventListener('click', clearConversation);
+byId('business').addEventListener('change', () => {
+  if (controller) { byId('business').value = businessLine; return; }
+  if (businessLine !== byId('business').value) {
+    businessLine = byId('business').value; clearConversation();
+  }
+});
+byId('cancel').addEventListener('click', () => { if (controller) { controller.abort(); updateSubmit(); } });
+byId('form').addEventListener('submit', async event => {
+  event.preventDefault(); updateSubmit(); if (byId('submit').disabled) return;
+  const request = captureRequest();
+  const body = JSON.stringify(request);
+  if (encoder.encode(body).byteLength > bodyLimit) {
+    byId('error').textContent = safeErrors.BODY_TOO_LARGE; return;
+  }
+  controller = new AbortController(); const current = controller;
+  const timer = setTimeout(() => current.abort(), 90000);
+  updateSubmit(); byId('error').textContent = ''; byId('answer').textContent = '正在检索与生成…';
+  byId('citations').replaceChildren(); byId('route').textContent = '本轮处理中，不会自动重试。';
+  byId('diagnostics').textContent = '';
+  try {
+    const response = await fetch('/api/answer', { method:'POST', signal:current.signal,
+      headers:{'Content-Type':'application/json','X-SCRM-LIVE':'1','Idempotency-Key':crypto.randomUUID()}, body });
+    current.signal.throwIfAborted();
+    const data = await response.json();
+    current.signal.throwIfAborted();
+    if (controller !== current) return;
+    const diagnostic = {code:data.code,httpStatus:response.status,outcome:data.outcome,detail:safeDetail(data.detail),policyViolation:safePolicyViolation(data.policyViolation),
+      traceId:data.traceId,elapsedMs:data.elapsedMs,observed:data.observed,timings:data.timings,
+      sourceStatuses:data.tools,selection:data.selection,trace:data.trace,retrieval:data.retrieval,generationUsage:data.generationUsage,usageScope:data.usageScope};
+    byId('diagnostics').textContent = JSON.stringify(diagnostic,null,2);
+    if (!response.ok) {
+      byId('error').textContent = data.code === 'SESSION_LIMIT'
+        ? '本次服务请求限额已用尽' + (maxCalls === null ? '' : '（' + maxCalls + '次）') + '，请联系主负责人。'
+        : safeErrors[data.code] || '本轮处理失败，请检查状态，不会自动重试。';
+      byId('answer').textContent = data.code === 'REPLY_POLICY_BLOCKED' && typeof data.safeReply === 'string' && data.safeReply.trim()
+        ? '受限回复（未通过策略，非正常答题）\n' + data.safeReply : '本轮没有可展示的答复。';
+      byId('route').textContent = '本轮未成功完成。';
+      if (data.code === 'INDEX_NOT_READY' || data.code === 'SESSION_LIMIT') sourceReady = false;
+      return;
+    }
+    if (typeof data.text !== 'string' || !data.text.trim()) {
+      byId('answer').textContent = '本轮没有可展示的答复。';
+      byId('error').textContent = '本轮未返回有效回复，不计入近期会话。';
+      byId('route').textContent = '本轮未成功完成。'; return;
+    }
+    byId('answer').textContent = data.text;
+    byId('route').textContent = data.outcome === 'conversational' ? '老师自然回复 · 无需知识检索 · 无引用'
+      : '模型选择来源：' + data.selection.sources.map(key => names[key] || key).join('、') + ' · ' + data.outcome;
+    for (const link of data.answerLinks || []) {
+      try {
+        const url=new URL(link.url);
+        if(url.protocol!=='https:'||url.username||url.password||url.port||!(url.hostname==='drive.weixin.qq.com'||/^[a-z0-9-]+\.feishu\.cn$/i.test(url.hostname)))continue;
+        if(!data.sources.some(source=>source.sourceKey==='operation-guides'&&source.evidenceId===link.evidenceId))continue;
+        const item=document.createElement('li');const anchor=document.createElement('a');
+        anchor.href=link.url;anchor.target='_blank';anchor.rel='noopener noreferrer';anchor.textContent=link.title+'（打开指南）';item.append(anchor);byId('citations').append(item);
+      }catch{}
+    }
+    for (const source of data.sources) {
+      const item = document.createElement('li');
+      item.textContent = '[' + source.sourceId + '] ' + (names[source.sourceKey] || source.sourceKey) + ' · ' + source.title
+        + ' · 版本 ' + source.version + ' · 证据 ' + source.evidenceId;
+      byId('citations').append(item);
+    }
+    if (['answered','partial','conversational','no_evidence'].includes(data.outcome)) {
+      historyMessages = [...request.history, {role:'user',text:capMessage(request.question)},
+        {role:'assistant',text:capMessage(data.text)}].slice(-historyLimit);
+      renderHistory();
+    }
+  } catch {
+    if (controller !== current) return;
+    byId('citations').replaceChildren();
+    byId('answer').textContent = '本轮没有可展示的答复。';
+    byId('error').textContent = current.signal.aborted ? '本轮已取消或等待超时；不会自动重试，已发出的调用仍可能计费。' : '本地连接中断；不会自动重试，请先检查服务状态。';
+    byId('route').textContent = '本轮未完成。';
+  } finally {
+    clearTimeout(timer);
+    if (controller === current) { controller = null; updateSubmit(); }
+  }
+});
+void refresh();
+</script>
+</body>
+</html>

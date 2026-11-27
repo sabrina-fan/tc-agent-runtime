@@ -1,0 +1,187 @@
+[
+  {
+    "id": "one-candidate-three-messages",
+    "synthetic": true,
+    "requestedCandidateCount": 1,
+    "eligibleAssets": [
+      {
+        "assetId": "demo-card-video",
+        "version": "3",
+        "type": "video"
+      }
+    ],
+    "evidenceIds": [
+      "e-video",
+      "e-method"
+    ],
+    "issueIds": [
+      "issue-method"
+    ],
+    "result": {
+      "schemaVersion": "reply-plan.v0.2-draft",
+      "candidates": [
+        {
+          "candidateId": "c1",
+          "messages": [
+            {
+              "messageId": "c1-m1",
+              "type": "text",
+              "text": "做了几次还卡住，咱们先把这一步拆小一点。",
+              "evidenceIds": []
+            },
+            {
+              "messageId": "c1-m2",
+              "type": "video",
+              "assetRef": {
+                "assetId": "demo-card-video",
+                "version": "3"
+              },
+              "evidenceIds": [
+                "e-video"
+              ]
+            },
+            {
+              "messageId": "c1-m3",
+              "type": "text",
+              "text": "先写一句今天的生活观察，再配一张相关图片。你先把这一句写出来就好。",
+              "evidenceIds": [
+                "e-method"
+              ]
+            }
+          ],
+          "coverage": [
+            {
+              "issueId": "issue-method",
+              "status": "answered",
+              "messageIds": [
+                "c1-m2",
+                "c1-m3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "question": "文字卡片法我不会，做了几次有点想放弃。"
+  },
+  {
+    "id": "three-alternatives",
+    "synthetic": true,
+    "requestedCandidateCount": 3,
+    "eligibleAssets": [],
+    "evidenceIds": [
+      "e-method"
+    ],
+    "issueIds": [
+      "issue-method"
+    ],
+    "result": {
+      "schemaVersion": "reply-plan.v0.2-draft",
+      "candidates": [
+        {
+          "candidateId": "c1",
+          "messages": [
+            {
+              "messageId": "c1-m1",
+              "type": "text",
+              "text": "方法是先写一句生活观察，再配一张相关图片，先把这两步完成就好。",
+              "evidenceIds": [
+                "e-method"
+              ]
+            }
+          ],
+          "coverage": [
+            {
+              "issueId": "issue-method",
+              "status": "answered",
+              "messageIds": [
+                "c1-m1"
+              ]
+            }
+          ]
+        },
+        {
+          "candidateId": "c2",
+          "messages": [
+            {
+              "messageId": "c2-m1",
+              "type": "text",
+              "text": "先写一句生活观察，再配相关图片。你现在主要卡在写观察，还是选图片？",
+              "evidenceIds": [
+                "e-method"
+              ]
+            }
+          ],
+          "coverage": [
+            {
+              "issueId": "issue-method",
+              "status": "answered",
+              "messageIds": [
+                "c2-m1"
+              ]
+            }
+          ]
+        },
+        {
+          "candidateId": "c3",
+          "messages": [
+            {
+              "messageId": "c3-m1",
+              "type": "text",
+              "text": "咱们把这一步拆小一点：方法是写一句生活观察再配图，这次先完成第一句，配图放到下一步。你愿意先写一句给我看看吗？",
+              "evidenceIds": [
+                "e-method"
+              ]
+            }
+          ],
+          "coverage": [
+            {
+              "issueId": "issue-method",
+              "status": "answered",
+              "messageIds": [
+                "c3-m1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "question": "文字卡片法我不会，做了几次有点想放弃。"
+  },
+  {
+    "id": "clarify-without-evidence",
+    "synthetic": true,
+    "requestedCandidateCount": 1,
+    "eligibleAssets": [],
+    "evidenceIds": [],
+    "issueIds": [
+      "issue-schedule"
+    ],
+    "result": {
+      "schemaVersion": "reply-plan.v0.2-draft",
+      "candidates": [
+        {
+          "candidateId": "c1",
+          "messages": [
+            {
+              "messageId": "c1-m1",
+              "type": "text",
+              "text": "你现在学的是哪个班呀？确认班级后才能对应到明天的课表。",
+              "evidenceIds": []
+            }
+          ],
+          "coverage": [
+            {
+              "issueId": "issue-schedule",
+              "status": "clarified",
+              "messageIds": [
+                "c1-m1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "question": "老师，明天上什么课？"
+  }
+]

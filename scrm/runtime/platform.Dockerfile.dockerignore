@@ -1,0 +1,13 @@
+.git
+.workbuddy
+**/.workbuddy
+output
+**/output
+.local
+**/.local
+**/node_modules
+**/dist
+**/.turbo
+**/.env
+**/.env.*
+**/.DS_Store

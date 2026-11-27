@@ -1,0 +1,36 @@
+{
+  "context": {
+    "studentId": "stu_demo_001",
+    "courseId": "course_demo_01",
+    "conversationRef": {
+      "channel": "wecom",
+      "conversationId": "conv_demo_01"
+    }
+  },
+  "input": {
+    "type": "message",
+    "parts": [
+      {
+        "type": "text",
+        "text": "文字卡片法我还是不会，试了几次有点想放弃。"
+      },
+      {
+        "type": "image",
+        "resourceRef": {
+          "resourceId": "incoming_screen_01",
+          "version": "1"
+        }
+      }
+    ]
+  },
+  "options": {
+    "candidateCount": 3,
+    "allowedMessageTypes": [
+      "text",
+      "image",
+      "video",
+      "link"
+    ],
+    "modelRouteId": "bailian-qwen-max"
+  }
+}

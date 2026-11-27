@@ -1,0 +1,159 @@
+{
+  "date": "2026-11-02",
+  "timezone": "Asia/Shanghai",
+  "scope": "只读源码审查与设计；未核对线上Prompt/部署/开关，未调用业务或模型、未启动后端或发送",
+  "fetchCompleted": true,
+  "prodCommit": "d3b61c112d28486aba575ec9b23675656f720c68",
+  "scrm3Commit": "2a3fa96377c91e59d58662ab9541b6f8b9bd03cb",
+  "mainUnchanged": "49f0dd4dca2cb6d88acf8f880691ead3c602e16f",
+  "reviewTree": "<workspaces>/tongchong/.reviews/tc-cloud-reply-redesign-20261102",
+  "reviewTreeHead": "d3b61c112d28486aba575ec9b23675656f720c68",
+  "files": [
+    {
+      "path": "tongchong-module-ai/tongchong-module-ai-server/src/main/java/cn/iocoder/tongchong/module/ai/service/customerservice/AiCustomerServiceInferenceServiceImpl.java",
+      "prodBlob": "98577d4ecd09bd403c32b1c46bbb9f3703322275",
+      "scrm3Blob": "98577d4ecd09bd403c32b1c46bbb9f3703322275",
+      "sameBetweenProdAndScrm3": true,
+      "existingScrm3ReviewBlob": "98577d4ecd09bd403c32b1c46bbb9f3703322275",
+      "existingReviewMatchesLatestScrm3": true
+    },
+    {
+      "path": "tongchong-module-ai/tongchong-module-ai-server/src/main/java/cn/iocoder/tongchong/module/ai/service/customerservice/AiCustomerServiceStructuredOutputParser.java",
+      "prodBlob": "1d9245a7cf7fd44931adb1ab49af27c1c006128a",
+      "scrm3Blob": "1d9245a7cf7fd44931adb1ab49af27c1c006128a",
+      "sameBetweenProdAndScrm3": true,
+      "existingScrm3ReviewBlob": "1d9245a7cf7fd44931adb1ab49af27c1c006128a",
+      "existingReviewMatchesLatestScrm3": true
+    },
+    {
+      "path": "tongchong-module-ai/tongchong-module-ai-server/src/main/java/cn/iocoder/tongchong/module/ai/service/customerservice/AiCustomerServiceModelInvokerImpl.java",
+      "prodBlob": "1f611b0e2602eac6dc8622c32d43d9ab575d0aa2",
+      "scrm3Blob": "1f611b0e2602eac6dc8622c32d43d9ab575d0aa2",
+      "sameBetweenProdAndScrm3": true,
+      "existingScrm3ReviewBlob": "1f611b0e2602eac6dc8622c32d43d9ab575d0aa2",
+      "existingReviewMatchesLatestScrm3": true
+    },
+    {
+      "path": "tongchong-module-ai/tongchong-module-ai-server/src/main/java/cn/iocoder/tongchong/module/ai/dal/mysql/rag/qa/AiRagQaMapper.java",
+      "prodBlob": "bee93fab47424c5b63e879121dfae380656491bb",
+      "scrm3Blob": "bee93fab47424c5b63e879121dfae380656491bb",
+      "sameBetweenProdAndScrm3": true,
+      "existingScrm3ReviewBlob": "bee93fab47424c5b63e879121dfae380656491bb",
+      "existingReviewMatchesLatestScrm3": true
+    },
+    {
+      "path": "tongchong-module-ai/tongchong-module-ai-server/src/main/java/cn/iocoder/tongchong/module/ai/mq/consumer/AiWecomAutoSendWorker.java",
+      "prodBlob": "dbd2b8952ac7f6bdc095f164fe90c3ebbc38e796",
+      "scrm3Blob": "dbd2b8952ac7f6bdc095f164fe90c3ebbc38e796",
+      "sameBetweenProdAndScrm3": true,
+      "existingScrm3ReviewBlob": "dbd2b8952ac7f6bdc095f164fe90c3ebbc38e796",
+      "existingReviewMatchesLatestScrm3": true
+    },
+    {
+      "path": "tongchong-module-ai/tongchong-module-ai-server/src/main/java/cn/iocoder/tongchong/module/ai/service/manualquestion/AiManualQuestionService.java",
+      "prodBlob": "532c4aaf79cfc2d69ad5025bbba7b4bf29b6a6b1",
+      "scrm3Blob": "532c4aaf79cfc2d69ad5025bbba7b4bf29b6a6b1",
+      "sameBetweenProdAndScrm3": true,
+      "existingScrm3ReviewBlob": "532c4aaf79cfc2d69ad5025bbba7b4bf29b6a6b1",
+      "existingReviewMatchesLatestScrm3": true
+    },
+    {
+      "path": "tongchong-module-wecom/tongchong-module-wecom-server/src/main/java/cn/iocoder/tongchong/module/wecom/service/wecom/ai/event/WecomAiMessageSupport.java",
+      "prodBlob": "5f285362922bd3f2e9f7c727174aefbeba7aaa93",
+      "scrm3Blob": "5f285362922bd3f2e9f7c727174aefbeba7aaa93",
+      "sameBetweenProdAndScrm3": true,
+      "existingScrm3ReviewBlob": "5f285362922bd3f2e9f7c727174aefbeba7aaa93",
+      "existingReviewMatchesLatestScrm3": true
+    },
+    {
+      "path": "tongchong-module-wecom/tongchong-module-wecom-server/src/main/java/cn/iocoder/tongchong/module/wecom/service/wecom/ai/context/WecomAiConversationContextService.java",
+      "prodBlob": "d2f9602cc0f042b57b3b77e69b8d30843b11c6ad",
+      "scrm3Blob": "d2f9602cc0f042b57b3b77e69b8d30843b11c6ad",
+      "sameBetweenProdAndScrm3": true,
+      "existingScrm3ReviewBlob": "d2f9602cc0f042b57b3b77e69b8d30843b11c6ad",
+      "existingReviewMatchesLatestScrm3": true
+    },
+    {
+      "path": "tongchong-module-wecom/tongchong-module-wecom-server/src/main/java/cn/iocoder/tongchong/module/wecom/service/wecom/ai/runtime/WecomAiFreshnessGuard.java",
+      "prodBlob": "401f807e039a889988e04f2b1883bf70623dda22",
+      "scrm3Blob": "401f807e039a889988e04f2b1883bf70623dda22",
+      "sameBetweenProdAndScrm3": true,
+      "existingScrm3ReviewBlob": "401f807e039a889988e04f2b1883bf70623dda22",
+      "existingReviewMatchesLatestScrm3": true
+    },
+    {
+      "path": "tongchong-module-wecom/tongchong-module-wecom-server/src/main/java/cn/iocoder/tongchong/module/wecom/service/wecom/ai/runtime/WecomAiContentPolicy.java",
+      "prodBlob": "81eb1afe0404ca1adc1e387a3138a176bbcdaa7d",
+      "scrm3Blob": "81eb1afe0404ca1adc1e387a3138a176bbcdaa7d",
+      "sameBetweenProdAndScrm3": true,
+      "existingScrm3ReviewBlob": "81eb1afe0404ca1adc1e387a3138a176bbcdaa7d",
+      "existingReviewMatchesLatestScrm3": true
+    },
+    {
+      "path": "tongchong-module-wecom/tongchong-module-wecom-server/src/main/java/cn/iocoder/tongchong/module/wecom/service/wecom/ai/sidebar/WecomAiSidebarService.java",
+      "prodBlob": "a38d7484a5b2217aab9f1706fd277a9d5c6970be",
+      "scrm3Blob": "a38d7484a5b2217aab9f1706fd277a9d5c6970be",
+      "sameBetweenProdAndScrm3": true,
+      "existingScrm3ReviewBlob": "a38d7484a5b2217aab9f1706fd277a9d5c6970be",
+      "existingReviewMatchesLatestScrm3": true
+    },
+    {
+      "path": "tongchong-framework/tongchong-spring-boot-starter-biz-qiweibao/src/main/java/cn/iocoder/tongchong/framework/qiweibao/model/message/QiweibaoMessage.java",
+      "prodBlob": "0b21f5c935c617e5829e0af10740f948c6b6f117",
+      "scrm3Blob": "0b21f5c935c617e5829e0af10740f948c6b6f117",
+      "sameBetweenProdAndScrm3": true,
+      "existingScrm3ReviewBlob": "0b21f5c935c617e5829e0af10740f948c6b6f117",
+      "existingReviewMatchesLatestScrm3": true
+    },
+    {
+      "path": "tongchong-module-user/tongchong-module-user-server/src/main/java/cn/iocoder/tongchong/module/user/dal/dataobject/scrm/contentmaterial/ContentMaterialDO.java",
+      "prodBlob": null,
+      "scrm3Blob": "8bd0c8fe6a1c775ae1313ac4525a8c6caf1eb249",
+      "sameBetweenProdAndScrm3": false,
+      "existingScrm3ReviewBlob": "8bd0c8fe6a1c775ae1313ac4525a8c6caf1eb249",
+      "existingReviewMatchesLatestScrm3": true
+    },
+    {
+      "path": "tongchong-module-user/tongchong-module-user-server/src/main/java/cn/iocoder/tongchong/module/user/service/scrm/contentmaterial/ContentMaterialAccessService.java",
+      "prodBlob": null,
+      "scrm3Blob": "e694c8a1e69a8fd19a15f51be335e25679fdc598",
+      "sameBetweenProdAndScrm3": false,
+      "existingScrm3ReviewBlob": "e694c8a1e69a8fd19a15f51be335e25679fdc598",
+      "existingReviewMatchesLatestScrm3": true
+    },
+    {
+      "path": "tongchong-module-user/tongchong-module-user-server/src/main/java/cn/iocoder/tongchong/module/user/service/scrm/contentmaterial/StudentMaterialPreviewAccess.java",
+      "prodBlob": null,
+      "scrm3Blob": "806003b23b639736400b7bc3da8af38cccd16867",
+      "sameBetweenProdAndScrm3": false,
+      "existingScrm3ReviewBlob": "806003b23b639736400b7bc3da8af38cccd16867",
+      "existingReviewMatchesLatestScrm3": true
+    },
+    {
+      "path": "tongchong-module-user/tongchong-module-user-server/src/main/java/cn/iocoder/tongchong/module/user/service/scrm/contentmaterial/StudentMaterialDeliveryPort.java",
+      "prodBlob": null,
+      "scrm3Blob": "7b2960ff1960d661265083ea25f3ba1b8090437a",
+      "sameBetweenProdAndScrm3": false,
+      "existingScrm3ReviewBlob": "7b2960ff1960d661265083ea25f3ba1b8090437a",
+      "existingReviewMatchesLatestScrm3": true
+    },
+    {
+      "path": "tongchong-module-user/tongchong-module-user-server/src/main/java/cn/iocoder/tongchong/module/user/service/scrm/contentmaterial/StudentMaterialLearningBridge.java",
+      "prodBlob": null,
+      "scrm3Blob": "05633360395390166af65818dca63494aaaf47fd",
+      "sameBetweenProdAndScrm3": false,
+      "existingScrm3ReviewBlob": "05633360395390166af65818dca63494aaaf47fd",
+      "existingReviewMatchesLatestScrm3": true
+    },
+    {
+      "path": "tongchong-module-ai/tongchong-module-ai-server/src/main/java/cn/iocoder/tongchong/module/ai/dal/dataobject/coursetemplate/AiCourseTemplateWeek.java",
+      "prodBlob": "555d2e2736dbc74cfbe6dca6cd548996ee41ae4c",
+      "scrm3Blob": null,
+      "sameBetweenProdAndScrm3": false,
+      "existingScrm3ReviewBlob": null,
+      "existingReviewMatchesLatestScrm3": false
+    }
+  ],
+  "rtkAvailable": false,
+  "frontendDeploymentNotLocated": true
+}

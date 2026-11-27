@@ -1,0 +1,90 @@
+{
+  "runId": "run_twin_clarify_demo",
+  "threadId": "thread_twin_demo",
+  "agentId": "teacher-twin",
+  "status": "succeeded",
+  "phase": "finished",
+  "context": {
+    "studentId": "stu_demo_001"
+  },
+  "createdAt": "2026-11-02T10:00:00Z",
+  "updatedAt": "2026-11-02T10:00:00Z",
+  "completedAt": "2026-11-02T10:00:00Z",
+  "result": {
+    "audience": "student",
+    "outcome": "clarification",
+    "candidateCounts": {
+      "requested": 1,
+      "generated": 1,
+      "returned": 1
+    },
+    "issues": [
+      {
+        "issueId": "issue_schedule",
+        "summary": "需要确认明天课表"
+      }
+    ],
+    "candidates": [
+      {
+        "candidateId": "c1",
+        "planRevision": 1,
+        "planHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "messages": [
+          {
+            "messageId": "c1_m1",
+            "type": "text",
+            "text": "你问的是哪门课、哪个班的安排呀？",
+            "evidenceIds": []
+          }
+        ],
+        "coverage": [
+          {
+            "issueId": "issue_schedule",
+            "handling": "clarification",
+            "messageIds": [
+              "c1_m1"
+            ],
+            "reason": "缺少可确认的课程安排"
+          }
+        ],
+        "review": {
+          "verdict": "passed",
+          "findings": []
+        }
+      }
+    ],
+    "missingInformation": [
+      {
+        "code": "COURSE_UNDETERMINED",
+        "description": "无法唯一确定所问课程/营期",
+        "question": "你问的是哪门课、哪个班的安排呀？"
+      }
+    ],
+    "handoffSuggestion": null,
+    "sources": [],
+    "resources": []
+  },
+  "error": null,
+  "meta": {
+    "traceId": "trace_demo_01",
+    "workflowVersion": "agent_workflow_v1_design",
+    "inputRevision": "input_demo_01",
+    "modelCalls": [
+      {
+        "purpose": "generate",
+        "requestedRouteId": "bailian-qwen-max",
+        "actualRouteId": "bailian-qwen-max",
+        "requestedModel": "qwen3.8-max",
+        "reportedModel": null,
+        "promptVersion": "teacher_twin_v1_design"
+      }
+    ],
+    "usage": {
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null
+    },
+    "elapsedMs": 0,
+    "warnings": []
+  }
+}

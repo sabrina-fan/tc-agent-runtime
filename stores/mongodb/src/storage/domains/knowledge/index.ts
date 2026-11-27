@@ -1,0 +1,219 @@
+import { createKnowledgePagesCoreLoader, KNOWLEDGE_PAGES_SCHEMA_VERSION } from '@internal/core/knowledge-compat';
+import { coreFeatures } from '@mastra/core/features';
+import { KnowledgeStorage } from '@mastra/core/storage';
+import type { KnowledgePageStore } from '@mastra/core/storage';
+
+import type { MongoDBConnector } from '../../connectors/MongoDBConnector';
+import { resolveMongoDBConfig } from '../../db';
+import type { MongoDBDomainConfig } from '../../types';
+import { MONGO_KNOWLEDGE_PAGES_COLLECTIONS, MongoKnowledgePages } from './pages';
+
+const loadKnowledgePagesCore = createKnowledgePagesCoreLoader(coreFeatures, () => import('@mastra/core/storage'));
+
+/** @experimental Knowledge APIs are experimental and may change without notice. */
+export class KnowledgeMongoDB extends KnowledgeStorage {
+  static readonly MANAGED_COLLECTIONS = Object.values(MONGO_KNOWLEDGE_PAGES_COLLECTIONS);
+
+  readonly #connector: MongoDBConnector;
+  readonly #pages: MongoKnowledgePages;
+
+  constructor(config: MongoDBDomainConfig) {
+    super();
+    this.#connector = resolveMongoDBConfig(config);
+    this.#pages = new MongoKnowledgePages({
+      connector: this.#connector,
+      bounds: async () => {
+        const core = await loadKnowledgePagesCore();
+        return {
+          assertKnowledgePageDescriptionWithinBound: core.assertKnowledgePageDescriptionWithinBound,
+          assertKnowledgeNoteTextWithinBound: core.assertKnowledgeNoteTextWithinBound,
+        };
+      },
+    });
+  }
+
+  override getCapabilities() {
+    return {
+      ...super.getCapabilities(),
+      schemaVersion: KNOWLEDGE_PAGES_SCHEMA_VERSION,
+      supportsSchemaInspection: true,
+      supportsExplicitReset: true,
+    } as const;
+  }
+
+  async init(): Promise<void> {
+    await this.#pages.init();
+  }
+
+  override async inspectSchema() {
+    return this.#pages.inspectSchema();
+  }
+
+  override async dangerouslyReset(): Promise<void> {
+    await this.#pages.reset();
+  }
+
+  async dangerouslyClearAll(): Promise<void> {
+    await this.#pages.clearAll();
+  }
+
+  override materializeScope(
+    input: Parameters<KnowledgePageStore['materializeScope']>[0],
+  ): ReturnType<KnowledgePageStore['materializeScope']> {
+    return this.#pages.materializeScope(input);
+  }
+
+  override getScopesByAddress(
+    input: Parameters<KnowledgePageStore['getScopesByAddress']>[0],
+  ): ReturnType<KnowledgePageStore['getScopesByAddress']> {
+    return this.#pages.getScopesByAddress(input);
+  }
+
+  override listScopeDeclarations(): ReturnType<KnowledgePageStore['listScopeDeclarations']> {
+    return this.#pages.listScopeDeclarations();
+  }
+
+  override renameScopeDeclaration(
+    input: Parameters<KnowledgePageStore['renameScopeDeclaration']>[0],
+  ): ReturnType<KnowledgePageStore['renameScopeDeclaration']> {
+    return this.#pages.renameScopeDeclaration(input);
+  }
+
+  override listChildScopes(
+    input: Parameters<KnowledgePageStore['listChildScopes']>[0],
+  ): ReturnType<KnowledgePageStore['listChildScopes']> {
+    return this.#pages.listChildScopes(input);
+  }
+
+  override getPages(input: Parameters<KnowledgePageStore['getPages']>[0]): ReturnType<KnowledgePageStore['getPages']> {
+    return this.#pages.getPages(input);
+  }
+
+  override getPage(input: Parameters<KnowledgePageStore['getPage']>[0]): ReturnType<KnowledgePageStore['getPage']> {
+    return this.#pages.getPage(input);
+  }
+
+  override getPageByPath(
+    input: Parameters<KnowledgePageStore['getPageByPath']>[0],
+  ): ReturnType<KnowledgePageStore['getPageByPath']> {
+    return this.#pages.getPageByPath(input);
+  }
+
+  override findPagesByName(
+    input: Parameters<KnowledgePageStore['findPagesByName']>[0],
+  ): ReturnType<KnowledgePageStore['findPagesByName']> {
+    return this.#pages.findPagesByName(input);
+  }
+
+  override listChildPages(
+    input: Parameters<KnowledgePageStore['listChildPages']>[0],
+  ): ReturnType<KnowledgePageStore['listChildPages']> {
+    return this.#pages.listChildPages(input);
+  }
+
+  override listPages(
+    input: Parameters<KnowledgePageStore['listPages']>[0],
+  ): ReturnType<KnowledgePageStore['listPages']> {
+    return this.#pages.listPages(input);
+  }
+
+  override createPage(
+    input: Parameters<KnowledgePageStore['createPage']>[0],
+  ): ReturnType<KnowledgePageStore['createPage']> {
+    return this.#pages.createPage(input);
+  }
+
+  override updatePage(
+    input: Parameters<KnowledgePageStore['updatePage']>[0],
+  ): ReturnType<KnowledgePageStore['updatePage']> {
+    return this.#pages.updatePage(input);
+  }
+
+  override movePage(input: Parameters<KnowledgePageStore['movePage']>[0]): ReturnType<KnowledgePageStore['movePage']> {
+    return this.#pages.movePage(input);
+  }
+
+  override mergePages(
+    input: Parameters<KnowledgePageStore['mergePages']>[0],
+  ): ReturnType<KnowledgePageStore['mergePages']> {
+    return this.#pages.mergePages(input);
+  }
+
+  override deletePage(
+    input: Parameters<KnowledgePageStore['deletePage']>[0],
+  ): ReturnType<KnowledgePageStore['deletePage']> {
+    return this.#pages.deletePage(input);
+  }
+
+  override getNote(input: Parameters<KnowledgePageStore['getNote']>[0]): ReturnType<KnowledgePageStore['getNote']> {
+    return this.#pages.getNote(input);
+  }
+
+  override listNotes(
+    input: Parameters<KnowledgePageStore['listNotes']>[0],
+  ): ReturnType<KnowledgePageStore['listNotes']> {
+    return this.#pages.listNotes(input);
+  }
+
+  override countNotes(
+    input: Parameters<KnowledgePageStore['countNotes']>[0],
+  ): ReturnType<KnowledgePageStore['countNotes']> {
+    return this.#pages.countNotes(input);
+  }
+
+  override listNotesMentioning(
+    input: Parameters<KnowledgePageStore['listNotesMentioning']>[0],
+  ): ReturnType<KnowledgePageStore['listNotesMentioning']> {
+    return this.#pages.listNotesMentioning(input);
+  }
+
+  override addNote(input: Parameters<KnowledgePageStore['addNote']>[0]): ReturnType<KnowledgePageStore['addNote']> {
+    return this.#pages.addNote(input);
+  }
+
+  override restampNote(
+    input: Parameters<KnowledgePageStore['restampNote']>[0],
+  ): ReturnType<KnowledgePageStore['restampNote']> {
+    return this.#pages.restampNote(input);
+  }
+
+  override removeNote(
+    input: Parameters<KnowledgePageStore['removeNote']>[0],
+  ): ReturnType<KnowledgePageStore['removeNote']> {
+    return this.#pages.removeNote(input);
+  }
+
+  override restoreNote(
+    input: Parameters<KnowledgePageStore['restoreNote']>[0],
+  ): ReturnType<KnowledgePageStore['restoreNote']> {
+    return this.#pages.restoreNote(input);
+  }
+
+  override searchPages(
+    input: Parameters<KnowledgePageStore['searchPages']>[0],
+  ): ReturnType<KnowledgePageStore['searchPages']> {
+    return this.#pages.searchPages(input);
+  }
+
+  override listPageActivity(
+    input: Parameters<KnowledgePageStore['listPageActivity']>[0],
+  ): ReturnType<KnowledgePageStore['listPageActivity']> {
+    return this.#pages.listPageActivity(input);
+  }
+
+  override addPinAudience(
+    input: Parameters<KnowledgePageStore['addPinAudience']>[0],
+  ): ReturnType<KnowledgePageStore['addPinAudience']> {
+    return this.#pages.addPinAudience(input);
+  }
+
+  override removePinAudience(
+    input: Parameters<KnowledgePageStore['removePinAudience']>[0],
+  ): ReturnType<KnowledgePageStore['removePinAudience']> {
+    return this.#pages.removePinAudience(input);
+  }
+
+  override listPins(input: Parameters<KnowledgePageStore['listPins']>[0]): ReturnType<KnowledgePageStore['listPins']> {
+    return this.#pages.listPins(input);
+  }
+}

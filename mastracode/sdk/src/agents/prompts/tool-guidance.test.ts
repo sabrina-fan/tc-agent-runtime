@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest';
+
+import { buildToolGuidance } from './tool-guidance.js';
+
+describe('buildToolGuidance task tools', () => {
+  it('does not reference denied task patch tools from task_write guidance', () => {
+    const guidance = buildToolGuidance('build', {
+      deniedTools: new Set(['task_update', 'task_complete', 'task_check']),
+    });
+
+    expect(guidance).toContain('Use task_write with the full task list');
+    expect(guidance).not.toContain('task_update');
+    expect(guidance).not.toContain('task_complete');
+    expect(guidance).not.toContain('task_check');
+  });
+
+  it('does not reference task_write when only patch tools are available', () => {
+    const guidance = buildToolGuidance('build', {
+      deniedTools: new Set(['task_write']),
+    });
+
+    expect(guidance).toContain('task_update');
+    expect(guidance).toContain('task_complete');
+    expect(guidance).not.toContain('task_write');
+  });
+
+  it('uses the supplied plan directory in plan-mode guidance', () => {
+    const guidance = buildToolGuidance('plan', { plansDir: '.artifacts/plans' });
+
+    expect(guidance).toContain('.artifacts/plans/');
+    expect(guidance).not.toContain('.mastracode/plans/');
+  });
+
+  it('uses .mastracode/plans/ by default in plan-mode guidance', () => {
+    const guidance = buildToolGuidance('plan');
+
+    expect(guidance).toContain('.mastracode/plans/');
+    expect(guidance).not.toContain('.artifacts/plans/');
+  });
+});
+
+describe('buildToolGuidance knowledge tools', () => {
+  it('does not advertise Subconscious or ask_memory guidance', () => {
+    const guidance = buildToolGuidance('build');
+
+    expect(guidance).not.toContain('Subconscious');
+    expect(guidance).not.toContain('ask_memory');
+    expect(guidance).not.toContain('knowledge_search');
+  });
+});

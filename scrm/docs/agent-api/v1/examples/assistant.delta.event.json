@@ -1,0 +1,10 @@
+{
+  "sequence": 1,
+  "runId": "run_assistant_demo",
+  "type": "answer.delta",
+  "occurredAt": "2026-11-02T10:00:00Z",
+  "data": {
+    "text": "记录显示已观看2节。",
+    "provisional": true
+  }
+}

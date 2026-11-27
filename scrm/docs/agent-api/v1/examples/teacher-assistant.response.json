@@ -1,0 +1,124 @@
+{
+  "runId": "run_assistant_demo",
+  "threadId": "thread_assistant_demo",
+  "agentId": "teacher-assistant",
+  "status": "succeeded",
+  "phase": "finished",
+  "context": {
+    "studentId": "stu_demo_001",
+    "courseId": "course_demo_01"
+  },
+  "createdAt": "2026-11-02T10:00:00Z",
+  "updatedAt": "2026-11-02T10:00:00Z",
+  "completedAt": "2026-11-02T10:00:00Z",
+  "result": {
+    "audience": "teacher",
+    "outcome": "answered",
+    "answer": {
+      "summary": "记录显示购买8节、观看2节，第2节作业未提交；是否掌握和未交原因目前未知。",
+      "facts": [
+        {
+          "factId": "fact_purchase",
+          "label": "购买课程数量",
+          "value": 8,
+          "unit": "节",
+          "sourceIds": [
+            "src_learning"
+          ]
+        },
+        {
+          "factId": "fact_watched",
+          "label": "已观看课数",
+          "value": 2,
+          "unit": "节",
+          "sourceIds": [
+            "src_learning"
+          ]
+        },
+        {
+          "factId": "fact_homework",
+          "label": "第2节作业状态",
+          "value": "未提交",
+          "unit": null,
+          "sourceIds": [
+            "src_learning"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "text": "学员自述多次尝试仍卡住，可能正有挫败感。",
+          "sourceIds": [
+            "src_chat"
+          ],
+          "certainty": "tentative"
+        }
+      ],
+      "unknowns": [
+        {
+          "code": "MASTERY_UNKNOWN",
+          "description": "没有是否掌握的证据",
+          "question": null
+        },
+        {
+          "code": "HOMEWORK_REASON_UNKNOWN",
+          "description": "没有作业未提交原因",
+          "question": null
+        }
+      ],
+      "recommendations": [
+        {
+          "text": "先请学员展示具体操作，定位卡点，再选适用的方法和示范素材。",
+          "sourceIds": [
+            "src_chat"
+          ]
+        }
+      ]
+    },
+    "studentReplyDraft": null,
+    "sources": [
+      {
+        "sourceId": "src_learning",
+        "kind": "business_fact",
+        "title": "构造学习记录",
+        "referenceId": "learning_demo_01",
+        "version": "1",
+        "asOf": "2026-11-02T10:00:00Z",
+        "excerpt": "购买8节，记录观看2节，第2节作业未提交；无掌握情况和未交原因。"
+      },
+      {
+        "sourceId": "src_chat",
+        "kind": "conversation",
+        "title": "构造学员原话",
+        "referenceId": "msg_demo_81",
+        "version": "1",
+        "asOf": "2026-11-02T10:00:00Z",
+        "excerpt": "文字卡片法试了几次还是不会，有点泄气。"
+      }
+    ],
+    "resources": []
+  },
+  "error": null,
+  "meta": {
+    "traceId": "trace_demo_01",
+    "workflowVersion": "agent_workflow_v1_design",
+    "inputRevision": "input_demo_01",
+    "modelCalls": [
+      {
+        "purpose": "generate",
+        "requestedRouteId": "bailian-qwen-max",
+        "actualRouteId": "bailian-qwen-max",
+        "requestedModel": "qwen3.8-max",
+        "reportedModel": null,
+        "promptVersion": "teacher_assistant_v1_design"
+      }
+    ],
+    "usage": {
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null
+    },
+    "elapsedMs": 0,
+    "warnings": []
+  }
+}

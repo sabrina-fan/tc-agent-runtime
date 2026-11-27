@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-02",
+  "scope": "设计静态核对；非运行或业务验收",
+  "checks": {
+    "jsonParsed": [
+      "source-review.json",
+      "examples.json"
+    ],
+    "examples": 3,
+    "candidateCounts": [
+      1,
+      3,
+      1
+    ],
+    "messageTypeAndEvidenceReferences": "PASSED for synthetic examples",
+    "localMarkdownLinksChecked": 11,
+    "exampleSemanticQuality": "NOT_EVALUATED",
+    "formalJsonSchema": "NOT_DEFINED pending contract review",
+    "liveResourcesOrModelCalls": "NOT_RUN",
+    "runtimeOrJavaImplementation": "NOT_CHANGED",
+    "businessAcceptance": "NOT_DONE"
+  },
+  "artifactSha256": {
+    "01-code-review.md": "20d10915ce1b97efa591e27a872a34aaeca64489b05fe3c39e4f322a91a22de3",
+    "02-contract.md": "a29ef8269abf312fb8b00b12b189844ce8495fc4abfc01ffe4dfc48b71b4e40e",
+    "03-prompt-modules.md": "d06d908085af416e29354ba4a477247c45c6961980328513f3639e09ccc82952",
+    "04-evaluation-and-migration.md": "c61c97806462c80efe68ca6586ec834cd4c0eb78ef46ae4ccc92e771af89ec93",
+    "README.md": "e31a1cf4f78bb157c50f9f594e9c35a312fed24ae033831c6171be158a9b701e",
+    "drafts/README.md": "3c5d406737e0a4f8beafcc127152d12d4d3d4eb6cdbd91066264d6ae59e44c94",
+    "drafts/reply-generator.text-compat-draft.md": "1d0ef2ff9fe2db6663ca7be3e748ca72d817979717e75d47c31e60ecf3eede61",
+    "drafts/reply-reviewer.text-compat-draft.md": "ff98137a32f88923fe6889625bedf9a332e1b431b9428a4e41701e507cd4f7ec",
+    "examples.json": "405ab1802e533154c608ffbd0dba52b13127b498b8e6b55172c6fb6b0c3a270f",
+    "source-review.json": "6030cef824d43e7edd0dd9ca9805db50a3e7a125f8075254e107a02c999f4dad"
+  }
+}

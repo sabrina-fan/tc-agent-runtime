@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/mastra-dark-tile.svg" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>历史搜索 · 设计系统</title>
+    <link rel="stylesheet" href="/history/assets/tokens.css" />
+    <link rel="stylesheet" href="/history/assets/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/history">同宠 · 历史对话搜索</a><a href="/history">返回搜索</a>
+    </header>
+    <main class="shell">
+      <header class="page-heading">
+        <h1>历史搜索 · 设计系统</h1>
+        <p>沿用 Studio 的颜色、字体、间距、圆角及反馈变量。</p>
+      </header>
+      <div class="ds-grid">
+        <section class="ds-example">
+          <h2>正文与层级</h2>
+          <p>页面标题、区块标题、对话正文、来源时间分别承担层级。</p>
+          <p class="meta">时间与来源采用 caption 字体；完整原文使用 body 字体及 1.75 行高。</p>
+        </section>
+        <section class="ds-example">
+          <h2>操作状态</h2>
+          <button class="button primary">搜索历史对话</button><button class="button">查看原会话</button
+          ><button class="button" disabled>搜索中…</button>
+        </section>
+        <section class="ds-example">
+          <h2>输入</h2>
+          <label for="ds-query">输入学员问题</label><textarea id="ds-query" placeholder="输入需要查找的问题"></textarea>
+        </section>
+        <section class="ds-example">
+          <h2>表面与反馈</h2>
+          <div class="swatch"></div>
+          <p class="error-copy">搜索暂时失败，问题和上次结果已保留。</p>
+          <p class="matched-label">命中片段的原始消息</p>
+        </section>
+        <section class="ds-example">
+          <h2>空结果</h2>
+          <div class="empty">
+            <h2>没有检索到片段</h2>
+            <p>可以调整问题后再次搜索。</p>
+          </div>
+        </section>
+        <section class="ds-example">
+          <h2>加载</h2>
+          <div class="skeleton" aria-label="正在检索"><span></span><span></span><span></span></div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

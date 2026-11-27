@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson": "01",
+  "resources": [
+    {
+      "key": "lesson01-source-ppt",
+      "kind": "presentation",
+      "title": "定位定江山：账号搭建前的行动指南",
+      "source_filename": "第1课 定位定江山.pptx",
+      "source_sha256": "452359fa081c8ad7f57d6aa4f3f486c41faaf7b902dd00d5fadf28c01b20096f",
+      "page_count": 22,
+      "content_state": "source_provided",
+      "delivery_state": "not_connected",
+      "asset_id": null,
+      "url": null,
+      "relevant_pages": [
+        17,
+        22
+      ]
+    }
+  ],
+  "videos": [],
+  "materials": [],
+  "gaps": [
+    {
+      "kind": "tutorial_video",
+      "purpose": "账号四件套设置演示",
+      "state": "not_provided",
+      "asset_id": null,
+      "segments": []
+    },
+    {
+      "kind": "example_material",
+      "purpose": "已获授权的头像、背景或账号示例",
+      "state": "not_provided",
+      "asset_id": null
+    }
+  ],
+  "access_note": "资料键用于本包索引，不是SCRM素材ID或访问授权。获得实际访问地址或向学员交付前，由宿主逐次确认资源权限与可用性。",
+  "platform": "douyin"
+}

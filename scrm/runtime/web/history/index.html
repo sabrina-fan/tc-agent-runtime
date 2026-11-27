@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/mastra-dark-tile.svg" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>历史对话搜索 · 同宠</title>
+    <link rel="stylesheet" href="/history/assets/tokens.css" />
+    <link rel="stylesheet" href="/history/assets/styles.css" />
+    <script src="/history/assets/app.js" type="module"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">同宠 <span>Agent Runtime</span></a>
+      <nav aria-label="应用导航">
+        <a href="/">Studio</a><a href="/quality">批量评测</a><a href="/history" aria-current="page">历史对话搜索</a>
+      </nav>
+    </header>
+    <main class="shell">
+      <header class="page-heading">
+        <h1>历史对话搜索</h1>
+        <p>查找老师与学员的真实交流，按原会话核对上下文。</p>
+        <p id="scope" class="meta">正在读取资料范围…</p>
+      </header>
+      <form id="search-form" class="search-form">
+        <label for="question">输入学员问题</label>
+        <div class="query-row">
+          <textarea
+            id="question"
+            name="question"
+            rows="2"
+            maxlength="4000"
+            placeholder="例如：我八点半才到家，赶不上直播，能补看回放吗？"
+            required
+          ></textarea>
+          <div class="search-actions">
+            <button id="search-button" class="button primary" type="submit" disabled>搜索历史对话</button
+            ><button id="cancel-search" class="button" type="button" hidden>取消等待</button>
+          </div>
+        </div>
+      </form>
+      <div id="status" role="status" aria-live="polite" class="status">输入问题后，最多返回 10 个相关片段。</div>
+      <div class="workspace">
+        <section id="results-section" aria-label="检索结果" aria-busy="false">
+          <header id="result-heading" class="result-heading" hidden>
+            <h2 id="result-title"></h2>
+            <p id="result-query" class="meta"></p>
+          </header>
+          <div id="results" class="results">
+            <div class="empty">
+              <h2>从一个学员问题开始</h2>
+              <p>检索结果会保留老师、学员和时间，展开即可阅读片段原文。</p>
+            </div>
+          </div>
+        </section>
+        <aside id="context-pane" aria-label="原会话上下文">
+          <div id="context-placeholder" class="context-placeholder">
+            <span class="eyebrow">原会话</span>
+            <h2>沿着对话核对前后文</h2>
+            <p>在结果中选择“查看原会话”，定位到片段所在的消息。</p>
+          </div>
+          <dialog id="context-dialog" class="context-dialog" aria-labelledby="context-title">
+            <header class="context-heading">
+              <div>
+                <span class="eyebrow">原会话上下文</span>
+                <h2 id="context-title"></h2>
+              </div>
+              <button id="close-context" class="button compact" type="button" aria-label="关闭原会话">关闭</button>
+            </header>
+            <div id="context-info" class="context-info"></div>
+            <div id="context-status" role="status" aria-live="polite"></div>
+            <div id="context-messages" class="context-messages"></div>
+            <footer id="context-footer" class="context-footer"></footer>
+          </dialog>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

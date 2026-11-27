@@ -1,0 +1,9 @@
+{
+  "manifestVersion": "1.0",
+  "sourceRoot": null,
+  "sourceVersion": null,
+  "targetRoot": "<workspaces>/scrm-agent-runtime",
+  "owner": null,
+  "status": "WAITING_FOR_INPUT",
+  "items": []
+}

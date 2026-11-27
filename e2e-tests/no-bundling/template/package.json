@@ -1,0 +1,35 @@
+{
+  "name": "template",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "mastra dev",
+    "build": "mastra build",
+    "start": "mastra start"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@11.3.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@mastra/core": "e2e-test",
+    "@mastra/evals": "e2e-test",
+    "@mastra/libsql": "e2e-test",
+    "@mastra/loggers": "e2e-test",
+    "@mastra/memory": "e2e-test",
+    "@mastra/observability": "e2e-test",
+    "ai": "^5.0.124",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.15",
+    "mastra": "e2e-test",
+    "typescript": "^5.9.3"
+  }
+}

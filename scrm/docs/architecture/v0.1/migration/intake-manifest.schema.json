@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "业务迁入登记清单",
+  "type": "object",
+  "properties": {
+    "manifestVersion": {
+      "const": "1.0"
+    },
+    "sourceRoot": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sourceVersion": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "targetRoot": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "owner": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "WAITING_FOR_INPUT",
+        "REGISTERED",
+        "MAPPING",
+        "STAGED",
+        "VERIFIED"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sourceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "contentHash": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "JAVA_CODE",
+              "FRONTEND_CODE",
+              "TASK_PROCEDURE",
+              "POSITIVE_CASE",
+              "COURSE_RESOURCE",
+              "TEACHING_GRAPH",
+              "FORBIDDEN_WORD",
+              "PROHIBITED_ACTION",
+              "PROMPT_SKILL",
+              "CONFIG_NAMES",
+              "EVAL_CASES",
+              "RUNTIME_DATA"
+            ]
+          },
+          "courseRef": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CourseRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "STUDENT",
+              "TEACHER",
+              "AI_ONLY",
+              "INTERNAL",
+              "UNKNOWN"
+            ]
+          },
+          "publicationStatus": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "REVIEWED",
+              "PUBLISHED",
+              "UNKNOWN"
+            ]
+          },
+          "dataClass": {
+            "type": "string",
+            "enum": [
+              "PUBLIC",
+              "INTERNAL",
+              "PERSONAL",
+              "SECRET",
+              "UNKNOWN"
+            ]
+          },
+          "owner": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "targetRef": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "sourceRef",
+          "contentHash",
+          "category",
+          "courseRef",
+          "audience",
+          "publicationStatus",
+          "dataClass",
+          "owner",
+          "targetRef",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 10000
+    }
+  },
+  "required": [
+    "manifestVersion",
+    "sourceRoot",
+    "sourceVersion",
+    "targetRoot",
+    "owner",
+    "status",
+    "items"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "CourseRef": {
+      "type": "object",
+      "properties": {
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "courseVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "courseId",
+        "courseVersion"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

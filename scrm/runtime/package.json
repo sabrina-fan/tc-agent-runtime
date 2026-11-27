@@ -1,0 +1,52 @@
+{
+  "name": "@tongchong/scrm-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "qa": "tsx src/cli.ts",
+    "qa:batch": "tsx src/unified-qa-batch.ts",
+    "compare": "tsx src/compare.ts",
+    "course:sync": "tsx src/sync-course.ts",
+    "course:evaluate": "tsx src/course-evaluate.ts",
+    "dev": "tsx src/server.ts",
+    "platform": "tsx src/platform-server.ts",
+    "platform:studio": "MASTRA_STUDIO_PATH=\"$PWD/../../packages/playground/dist\" tsx src/platform-studio.ts",
+    "history": "tsx src/history-server.ts",
+    "rag:import": "tsx src/raw-chat-import.ts",
+    "studio": "node src/studio-local.mjs studio",
+    "studio:pg": "node --env-file=../../.workbuddy/studio-local.env src/studio-local.mjs studio",
+    "studio:langfuse": "node src/studio-local.mjs studio:langfuse",
+    "langfuse:sync": "SCRM_LANGFUSE_ENABLED=1 tsx src/langfuse-sync.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node src/run-tests.mjs",
+    "v1-local": "node src/studio-local.mjs v1-local",
+    "v1-local:status": "node src/studio-local.mjs v1-local:status",
+    "lifecycle": "SCRM_LANGFUSE_ENABLED=1 MASTRA_TELEMETRY_DISABLED=1 MASTRA_OFFLINE=1 tsx src/lifecycle-cli.ts",
+    "lifecycle:viewer": "SCRM_LANGFUSE_ENABLED=1 MASTRA_TELEMETRY_DISABLED=1 MASTRA_OFFLINE=1 tsx src/lifecycle-viewer-cli.ts",
+    "test:lifecycle": "tsx --test src/lifecycle.test.ts src/lifecycle-viewer.test.ts src/student-mock.test.ts src/course-time.test.ts",
+    "test:lifecycle-viewer": "tsx --test src/lifecycle-viewer.test.ts",
+    "student:mock": "tsx src/student-mock-cli.ts",
+    "course:time-eval": "SCRM_LANGFUSE_ENABLED=1 MASTRA_TELEMETRY_DISABLED=1 MASTRA_OFFLINE=1 tsx src/course-time-evaluate.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "2.0.87",
+    "@mastra/core": "workspace:*",
+    "@mastra/deployer": "workspace:*",
+    "@mastra/duckdb": "workspace:*",
+    "@mastra/langfuse": "workspace:*",
+    "@mastra/libsql": "workspace:*",
+    "@mastra/memory": "workspace:*",
+    "@mastra/observability": "workspace:*",
+    "@mastra/pg": "workspace:*",
+    "pg": "8.16.3",
+    "tsx": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.15",
+    "ajv": "8.20.0",
+    "mastra": "workspace:*",
+    "typescript": "6.0.3"
+  }
+}

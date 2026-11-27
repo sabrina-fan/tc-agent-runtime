@@ -1,0 +1,35 @@
+{
+  "deliveryId": "delivery_demo_01",
+  "runId": "run_twin_demo",
+  "candidateId": "c1",
+  "planRevision": 1,
+  "status": "accepted",
+  "messages": [
+    {
+      "messageId": "c1_m1",
+      "status": "accepted",
+      "businessSendId": "send_demo_1",
+      "reasonCode": null
+    },
+    {
+      "messageId": "c1_m2",
+      "status": "accepted",
+      "businessSendId": "send_demo_2",
+      "reasonCode": null
+    },
+    {
+      "messageId": "c1_m3",
+      "status": "accepted",
+      "businessSendId": "send_demo_3",
+      "reasonCode": null
+    },
+    {
+      "messageId": "c1_m4",
+      "status": "accepted",
+      "businessSendId": "send_demo_4",
+      "reasonCode": null
+    }
+  ],
+  "createdAt": "2026-11-02T10:00:00Z",
+  "updatedAt": "2026-11-02T10:00:00Z"
+}

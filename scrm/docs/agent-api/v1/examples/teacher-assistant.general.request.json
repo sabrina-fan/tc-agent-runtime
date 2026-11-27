@@ -1,0 +1,11 @@
+{
+  "input": {
+    "type": "message",
+    "parts": [
+      {
+        "type": "text",
+        "text": "文字卡片法的教学目标是什么？"
+      }
+    ]
+  }
+}

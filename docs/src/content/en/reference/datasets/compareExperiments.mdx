@@ -1,0 +1,133 @@
+---
+title: "Reference: DatasetsManager.compareExperiments() | Datasets"
+description: "Compares two or more experiments, producing per-item and per-scorer comparisons. Requires at least two experiment IDs."
+packages:
+  - "@mastra/core"
+---
+
+# DatasetsManager.compareExperiments()
+
+**Added in:** `@mastra/core@1.4.0`
+
+Compares two or more experiments, producing per-item and per-scorer comparisons. Requires at least two experiment IDs.
+
+## Usage example
+
+```typescript
+import { Mastra } from '@mastra/core'
+
+const mastra = new Mastra({/* storage config */})
+
+const comparison = await mastra.datasets.compareExperiments({
+  experimentIds: ['exp-baseline', 'exp-prompt-v2', 'exp-new-model'],
+  baselineId: 'exp-baseline',
+})
+
+console.log(`Baseline: ${comparison.baselineId}`)
+
+for (const item of comparison.items) {
+  console.log(`Item ${item.itemId}:`)
+  console.log(`  Input: ${JSON.stringify(item.input)}`)
+
+  for (const [expId, result] of Object.entries(item.results)) {
+    if (!result) {
+      console.log(`  ${expId}: did not run this item`)
+      continue
+    }
+    console.log(
+      `  ${expId}: output=${JSON.stringify(result.output)}, scores=${JSON.stringify(result.scores)}`,
+    )
+  }
+}
+```
+
+## Parameters
+
+<PropertiesTable
+  content={[
+  {
+    name: 'experimentIds',
+    type: 'string[]',
+    description:
+      'Array of experiment IDs to compare. Duplicate IDs are removed before the 2-ID minimum is checked, so the list must contain at least 2 distinct IDs.',
+  },
+  {
+    name: 'baselineId',
+    type: 'string',
+    isOptional: true,
+    description:
+      'ID of the baseline experiment. Must be one of `experimentIds`. Defaults to the first ID in `experimentIds`.',
+  },
+]}
+/>
+
+## Returns
+
+Throws a `MastraError` with ID `COMPARE_INVALID_INPUT` when:
+
+- `experimentIds` contains fewer than 2 distinct IDs.
+- `baselineId` isn't one of `experimentIds`. Earlier versions silently ignored an unknown `baselineId`.
+
+<PropertiesTable
+  content={[
+  {
+    name: 'result',
+    type: 'Promise<object>',
+    description: 'Comparison results.',
+    properties: [
+      {
+        type: 'object',
+        parameters: [
+          {
+            name: 'baselineId',
+            type: 'string',
+            description: 'ID of the baseline experiment used for comparison.',
+          },
+          {
+            name: 'items',
+            type: 'Array<object>',
+            description: 'Per-item comparison data.',
+            properties: [
+              {
+                type: 'object',
+                parameters: [
+                  {
+                    name: 'itemId',
+                    type: 'string',
+                    description: 'ID of the dataset item.',
+                  },
+                  {
+                    name: 'input',
+                    type: 'unknown | null',
+                    description: 'Input data for the item.',
+                  },
+                  {
+                    name: 'groundTruth',
+                    type: 'unknown | null',
+                    description: 'Ground truth for the item.',
+                  },
+                  {
+                    name: 'results',
+                    type: 'Record<string, { output: unknown; scores: Record<string, number | null> } | null>',
+                    description:
+                      'Results keyed by experiment ID, with an entry for every experiment in `experimentIds`. Each entry contains the output and scorer results for that experiment, or `null` when that experiment did not run the item.',
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+]}
+/>
+
+## HTTP route
+
+`POST /api/datasets/:datasetId/compare` calls this method. The route accepts between 2 and 10 IDs in `experimentIds`. It also still accepts the deprecated `{ experimentIdA, experimentIdB }` body, which compares the two experiments with `experimentIdA` as the baseline.
+
+## Related
+
+- [dataset.startExperiment()](/reference/datasets/startExperiment)
+- [dataset.listExperiments()](/reference/datasets/listExperiments)

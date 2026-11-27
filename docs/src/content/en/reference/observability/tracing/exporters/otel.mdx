@@ -1,0 +1,471 @@
+---
+title: "Reference: OtelExporter | Observability"
+description: "Sends traces and logs to any OpenTelemetry-compatible observability platform. Traces use the standardized GenAI semantic conventions."
+packages:
+  - "@mastra/otel-exporter"
+---
+
+import PropertiesTable from "@site/src/components/PropertiesTable";
+
+# OtelExporter
+
+Sends traces and logs to any OpenTelemetry-compatible observability platform. Traces use the standardized GenAI semantic conventions. Logs carry their original severity and message body and are correlated to traces via both the OTEL log record's native trace context and `mastra.traceId` / `mastra.spanId` attributes.
+
+## Constructor
+
+```typescript oxfmt:false
+new OtelExporter(config: OtelExporterConfig)
+```
+
+## `OtelExporterConfig`
+
+```typescript
+interface OtelExporterConfig {
+  provider?: ProviderConfig
+  signals?: {
+    traces?: boolean
+    logs?: boolean
+  }
+  timeout?: number
+  batchSize?: number
+  logLevel?: 'debug' | 'info' | 'warn' | 'error'
+  metadataMapping?: Record<string, string>
+}
+```
+
+<PropertiesTable
+  content={[
+  {
+    name: 'provider',
+    type: 'ProviderConfig',
+    description: 'Provider-specific configuration (see below)',
+    isOptional: false,
+  },
+  {
+    name: 'signals',
+    type: '{ traces?: boolean; logs?: boolean }',
+    description:
+      'Per-signal toggle. Both default to true. Set a value to false to disable that signal. Log export also requires the matching `@opentelemetry/exporter-logs-otlp-*` package to be installed for the chosen protocol.',
+    isOptional: true,
+  },
+  {
+    name: 'timeout',
+    type: 'number',
+    description: 'Export timeout in milliseconds (default: 30000)',
+    isOptional: true,
+  },
+  {
+    name: 'batchSize',
+    type: 'number',
+    description: 'Number of spans/logs per batch (default: 512)',
+    isOptional: true,
+  },
+  {
+    name: 'logLevel',
+    type: "'debug' | 'info' | 'warn' | 'error'",
+    description: "Logger level (default: 'warn')",
+    isOptional: true,
+  },
+  {
+    name: 'metadataMapping',
+    type: 'Record<string, string>',
+    description:
+      'Maps metadata keys to top-level span attribute names, for example `{ userId: "user.id" }`. Disabled by default. Namespaced metadata is retained. See Metadata mapping below for value conversion and precedence.',
+    isOptional: true,
+  },
+  {
+    name: 'resourceAttributes',
+    type: 'DetectedResourceAttributes',
+    description: 'Optional OpenTelemetry Resource Attributes (values here override any defaults)',
+    isOptional: true,
+  },
+]}
+/>
+
+## Metadata mapping
+
+Use `metadataMapping` when your backend expects metadata such as `userId` under a specific span attribute name:
+
+```typescript
+import { OtelExporter } from '@mastra/otel-exporter'
+
+const exporter = new OtelExporter({
+  provider: {
+    custom: { endpoints: { traces: 'https://collector.example.com/v1/traces' } },
+  },
+  metadataMapping: { userId: 'user.id', tenantId: 'tenant.id' },
+})
+```
+
+A span with metadata `{ userId: 'user-123', tenantId: 'acme' }` exports both `user.id` and `tenant.id`, alongside the existing `mastra.metadata.userId` and `mastra.metadata.tenantId` attributes. Mappings apply to every span that contains the selected metadata keys, including child spans.
+
+Mapped values are strings. Objects and arrays are JSON-encoded. Missing keys, `null`, `undefined`, and empty strings are omitted. `0` and `false` become `"0"` and `"false"`. Keys are matched literally, so a key containing a dot doesn't select a nested property. Empty destination names are ignored.
+
+Explicit mappings overwrite existing attributes with the same destination name. If multiple metadata keys map to the same name, the last mapping with a non-empty value wins. Mapping doesn't affect log records or resource attributes.
+
+## Provider configurations
+
+### `Dash0Config`
+
+```typescript
+interface Dash0Config {
+  apiKey?: string
+  endpoint?: string
+  dataset?: string
+}
+```
+
+<PropertiesTable
+  content={[
+  {
+    name: 'apiKey',
+    type: 'string',
+    description: 'Dash0 API key. Falls back to DASH0_API_KEY env var.',
+    isOptional: true,
+  },
+  {
+    name: 'endpoint',
+    type: 'string',
+    description: 'Dash0 ingress endpoint. Falls back to DASH0_ENDPOINT env var.',
+    isOptional: true,
+  },
+  {
+    name: 'dataset',
+    type: 'string',
+    description: 'Dataset name. Falls back to DASH0_DATASET env var.',
+    isOptional: true,
+  },
+]}
+/>
+
+### `SignozConfig`
+
+```typescript
+interface SignozConfig {
+  apiKey?: string
+  region?: 'us' | 'eu' | 'in'
+  endpoint?: string
+}
+```
+
+<PropertiesTable
+  content={[
+  {
+    name: 'apiKey',
+    type: 'string',
+    description: 'SigNoz ingestion key. Falls back to SIGNOZ_API_KEY env var.',
+    isOptional: true,
+  },
+  {
+    name: 'region',
+    type: "'us' | 'eu' | 'in'",
+    description: "SigNoz cloud region. Falls back to SIGNOZ_REGION env var. (default: 'us')",
+    isOptional: true,
+  },
+  {
+    name: 'endpoint',
+    type: 'string',
+    description: 'Custom endpoint. Falls back to SIGNOZ_ENDPOINT env var.',
+    isOptional: true,
+  },
+]}
+/>
+
+### `NewRelicConfig`
+
+```typescript
+interface NewRelicConfig {
+  apiKey?: string
+  endpoint?: string
+}
+```
+
+<PropertiesTable
+  content={[
+  {
+    name: 'apiKey',
+    type: 'string',
+    description: 'New Relic license key. Falls back to NEW_RELIC_LICENSE_KEY env var.',
+    isOptional: true,
+  },
+  {
+    name: 'endpoint',
+    type: 'string',
+    description:
+      'Custom endpoint. Falls back to NEW_RELIC_ENDPOINT env var. (default: https://otlp.nr-data.net:443/v1/traces)',
+    isOptional: true,
+  },
+]}
+/>
+
+### `TraceloopConfig`
+
+```typescript
+interface TraceloopConfig {
+  apiKey?: string
+  destinationId?: string
+  endpoint?: string
+}
+```
+
+<PropertiesTable
+  content={[
+  {
+    name: 'apiKey',
+    type: 'string',
+    description: 'Traceloop API key. Falls back to TRACELOOP_API_KEY env var.',
+    isOptional: true,
+  },
+  {
+    name: 'destinationId',
+    type: 'string',
+    description: 'Destination identifier. Falls back to TRACELOOP_DESTINATION_ID env var.',
+    isOptional: true,
+  },
+  {
+    name: 'endpoint',
+    type: 'string',
+    description:
+      'Custom endpoint. Falls back to TRACELOOP_ENDPOINT env var. (default: https://api.traceloop.com/v1/traces)',
+    isOptional: true,
+  },
+]}
+/>
+
+### `LaminarConfig`
+
+```typescript
+interface LaminarConfig {
+  apiKey?: string
+  endpoint?: string
+}
+```
+
+<PropertiesTable
+  content={[
+  {
+    name: 'apiKey',
+    type: 'string',
+    description: 'Laminar project API key. Falls back to LMNR_PROJECT_API_KEY env var.',
+    isOptional: true,
+  },
+  {
+    name: 'endpoint',
+    type: 'string',
+    description: 'Custom endpoint. Falls back to LAMINAR_ENDPOINT env var. (default: https://api.lmnr.ai/v1/traces)',
+    isOptional: true,
+  },
+]}
+/>
+
+### `CustomConfig`
+
+```typescript
+type CustomConfig = {
+  protocol?: 'http/json' | 'http/protobuf' | 'grpc' | 'zipkin'
+  headers?: Record<string, string>
+} & (
+  | { endpoint?: string; endpoints?: never }
+  | {
+      endpoint?: never
+      endpoints:
+        | { traces: string | undefined; logs?: string | undefined }
+        | { traces?: string | undefined; logs: string | undefined }
+    }
+)
+```
+
+<PropertiesTable
+  content={[
+  {
+    name: 'endpoint',
+    type: 'string',
+    description:
+      'Legacy collector endpoint. Cannot be combined with endpoints. Uses the existing signal-path derivation for OTLP.',
+    isOptional: true,
+  },
+  {
+    name: 'endpoints',
+    type: '{ traces: string | undefined; logs?: string | undefined } | { traces?: string | undefined; logs: string | undefined }',
+    description:
+      'Exact per-signal URLs. Supply at least one endpoint. Omitted signals are not exported. Cannot be combined with endpoint.',
+    isOptional: true,
+  },
+  {
+    name: 'protocol',
+    type: "'http/json' | 'http/protobuf' | 'grpc' | 'zipkin'",
+    description: "Export protocol (default: 'http/json')",
+    isOptional: true,
+  },
+  {
+    name: 'headers',
+    type: 'Record<string, string>',
+    description: 'Custom headers for authentication',
+    isOptional: true,
+  },
+]}
+/>
+
+### Custom signal endpoints
+
+Supply either `endpoint` or `endpoints`, never both. TypeScript rejects configurations with both options. Runtime validation also rejects them and disables the exporter with an error message.
+
+Use `endpoints` to supply the exact URL for each signal. URLs are passed to the selected exporter without adding, removing, or replacing path segments. Trace and log endpoints can use different hosts and unrelated paths:
+
+```typescript
+import { OtelExporter } from '@mastra/otel-exporter'
+
+const exporter = new OtelExporter({
+  provider: {
+    custom: {
+      protocol: 'http/protobuf',
+      endpoints: {
+        traces: 'https://traces.example.com/api/ingest/?tenant=acme',
+        logs: 'https://logs.example.com/events',
+      },
+    },
+  },
+})
+```
+
+Supply at least one signal endpoint. Omit `logs` for trace-only export or `traces` for log-only export. The `signals` toggles can still disable a configured signal. Protocol and headers apply to both endpoints. The selected protocol must support the signal. A custom `exporter` instance overrides trace transport as before.
+
+You can pass environment-variable values explicitly:
+
+```typescript
+const exporter = new OtelExporter({
+  provider: {
+    custom: {
+      endpoints: {
+        traces: process.env.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT,
+        logs: process.env.OTEL_EXPORTER_OTLP_LOGS_ENDPOINT,
+      },
+    },
+  },
+})
+```
+
+The type requires at least one signal key and allows `undefined` values for environment-variable configuration. At runtime, at least one URL must be non-empty. A missing value disables that signal. Mastra doesn't load endpoint environment variables automatically.
+
+The singular `endpoint` option retains its existing behavior for compatibility: OTLP signal paths are derived from the collector URL, and Zipkin uses the configured URL directly. For custom paths, use `endpoints` instead.
+
+## Methods
+
+### `exportTracingEvent`
+
+```typescript oxfmt:false
+async exportTracingEvent(event: TracingEvent): Promise<void>
+```
+
+Exports a tracing event to the configured OTEL backend.
+
+### flush
+
+```typescript oxfmt:false
+async flush(): Promise<void>
+```
+
+Force flushes any buffered spans to the OTEL backend without shutting down the exporter. Useful in serverless environments where you need to ensure spans are exported before the runtime terminates.
+
+### shutdown
+
+```typescript oxfmt:false
+async shutdown(): Promise<void>
+```
+
+Flushes pending traces and shuts down the exporter.
+
+## Usage examples
+
+### Zero-Config (using environment variables)
+
+```typescript
+import { OtelExporter } from '@mastra/otel-exporter'
+
+// Set SIGNOZ_API_KEY, SIGNOZ_REGION environment variables
+const exporter = new OtelExporter({ provider: { signoz: {} } })
+
+// Or for other providers:
+// Set DASH0_API_KEY, DASH0_ENDPOINT for Dash0
+// Set NEW_RELIC_LICENSE_KEY for New Relic
+// Set TRACELOOP_API_KEY for Traceloop
+// Set LMNR_PROJECT_API_KEY for Laminar
+```
+
+### Explicit Configuration
+
+```typescript
+import { OtelExporter } from '@mastra/otel-exporter'
+
+const exporter = new OtelExporter({
+  provider: {
+    signoz: {
+      apiKey: process.env.SIGNOZ_API_KEY,
+      region: 'us',
+    },
+  },
+})
+```
+
+### With Custom Endpoint
+
+```typescript
+const exporter = new OtelExporter({
+  provider: {
+    custom: {
+      endpoint: 'https://my-collector.example.com/v1/traces',
+      protocol: 'http/protobuf',
+      headers: {
+        'x-api-key': process.env.API_KEY,
+      },
+    },
+  },
+  timeout: 60000,
+  logLevel: 'debug',
+})
+```
+
+## Protocol requirements
+
+Different providers require different OTEL exporter packages. Trace and log export are independent: install only the trace package if you only need traces, or install both the trace and log packages for the chosen protocol if you also want log export. Zipkin doesn't support OTLP logs.
+
+| Protocol | Trace package | Log package |
+| - | - | - |
+| gRPC | `@opentelemetry/exporter-trace-otlp-grpc` (+ `@grpc/grpc-js`) | `@opentelemetry/exporter-logs-otlp-grpc` (+ `@grpc/grpc-js`) |
+| HTTP/Protobuf | `@opentelemetry/exporter-trace-otlp-proto` | `@opentelemetry/exporter-logs-otlp-proto` |
+| HTTP/JSON | `@opentelemetry/exporter-trace-otlp-http` | `@opentelemetry/exporter-logs-otlp-http` |
+| Zipkin | `@opentelemetry/exporter-zipkin` | not supported |
+
+## Tags support
+
+The OtelExporter supports trace tagging for categorization and filtering. Tags are only applied to root spans and are stored as the `mastra.tags` attribute.
+
+### Usage
+
+```typescript
+const result = await agent.generate('Hello', {
+  tracingOptions: {
+    tags: ['production', 'experiment-v2', 'user-request'],
+  },
+})
+```
+
+### How Tags Are Stored
+
+Tags are stored as a JSON-stringified array in the `mastra.tags` span attribute for maximum backend compatibility:
+
+```json
+{
+  "mastra.tags": "[\"production\",\"experiment-v2\",\"user-request\"]"
+}
+```
+
+:::note
+While the OpenTelemetry specification supports native array attributes, many backends (Jaeger, Zipkin, Tempo) have limited array support. JSON strings ensure consistent behavior across all observability platforms.
+:::
+
+## Related
+
+- [OtelExporter Guide](/integrations/observability/opentelemetry#exporter): Setup guide with provider configurations
+- [OtelBridge](/integrations/observability/opentelemetry#bridge): For bidirectional OTEL context integration
+- [Tracing Overview](/docs/observability/tracing/overview): General tracing concepts

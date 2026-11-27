@@ -1,0 +1,181 @@
+{
+  "checkedOn": "2026-11-03",
+  "scope": "Design documents, local links, source references, initial dataset counts. No runtime/model/browser validation.",
+  "passed": true,
+  "checks": [
+    {
+      "check": "balanced_fences",
+      "file": "scrm/docs/quality/v0.1/README.md",
+      "passed": true
+    },
+    {
+      "check": "local_link",
+      "file": "scrm/docs/quality/v0.1/README.md",
+      "target": "./01-implementation.md",
+      "passed": true
+    },
+    {
+      "check": "local_link",
+      "file": "scrm/docs/quality/v0.1/README.md",
+      "target": "./02-acceptance.md",
+      "passed": true
+    },
+    {
+      "check": "no_template_placeholders",
+      "file": "scrm/docs/quality/v0.1/README.md",
+      "passed": true
+    },
+    {
+      "check": "balanced_fences",
+      "file": "scrm/docs/quality/v0.1/01-implementation.md",
+      "passed": true
+    },
+    {
+      "check": "no_template_placeholders",
+      "file": "scrm/docs/quality/v0.1/01-implementation.md",
+      "passed": true
+    },
+    {
+      "check": "balanced_fences",
+      "file": "scrm/docs/quality/v0.1/02-acceptance.md",
+      "passed": true
+    },
+    {
+      "check": "local_link",
+      "file": "scrm/docs/quality/v0.1/02-acceptance.md",
+      "target": "./README.md",
+      "passed": true
+    },
+    {
+      "check": "local_link",
+      "file": "scrm/docs/quality/v0.1/02-acceptance.md",
+      "target": "./01-implementation.md",
+      "passed": true
+    },
+    {
+      "check": "no_template_placeholders",
+      "file": "scrm/docs/quality/v0.1/02-acceptance.md",
+      "passed": true
+    },
+    {
+      "check": "balanced_fences",
+      "file": "PROJECT_STATUS.md",
+      "passed": true
+    },
+    {
+      "check": "local_link",
+      "file": "PROJECT_STATUS.md",
+      "target": "./scrm/docs/quality/v0.1/README.md",
+      "passed": true
+    },
+    {
+      "check": "local_link",
+      "file": "PROJECT_STATUS.md",
+      "target": "./scrm/docs/quality/v0.1/01-implementation.md",
+      "passed": true
+    },
+    {
+      "check": "local_link",
+      "file": "PROJECT_STATUS.md",
+      "target": "./scrm/docs/quality/v0.1/02-acceptance.md",
+      "passed": true
+    },
+    {
+      "check": "no_template_placeholders",
+      "file": "PROJECT_STATUS.md",
+      "passed": true
+    },
+    {
+      "check": "source_reference_exists",
+      "target": "<workspaces>/scrm-agent-runtime/scrm/runtime/src/mastra/index.ts",
+      "passed": true
+    },
+    {
+      "check": "source_reference_exists",
+      "target": "<workspaces>/scrm-agent-runtime/scrm/runtime/src/qa.ts",
+      "passed": true
+    },
+    {
+      "check": "source_reference_exists",
+      "target": "<workspaces>/scrm-agent-runtime/scrm/runtime/src/agent-profiles.ts",
+      "passed": true
+    },
+    {
+      "check": "source_reference_exists",
+      "target": "<workspaces>/scrm-agent-runtime/scrm/runtime/src/course-skills.ts",
+      "passed": true
+    },
+    {
+      "check": "source_reference_exists",
+      "target": "<workspaces>/scrm-agent-runtime/scrm/runtime/src/course-tools.ts",
+      "passed": true
+    },
+    {
+      "check": "source_reference_exists",
+      "target": "<workspaces>/scrm-agent-runtime/scrm/runtime/src/gateway.ts",
+      "passed": true
+    },
+    {
+      "check": "source_reference_exists",
+      "target": "<workspaces>/scrm-agent-runtime-eval/scrm/runtime/src/course-evaluate.ts",
+      "passed": true
+    },
+    {
+      "check": "source_reference_exists",
+      "target": "<workspaces>/scrm-agent-runtime-eval/scrm/runtime/src/trace.ts",
+      "passed": true
+    },
+    {
+      "check": "source_reference_exists",
+      "target": "<workspaces>/scrm-agent-runtime-eval/scrm/runtime/src/course-eval-core.ts",
+      "passed": true
+    },
+    {
+      "check": "source_reference_exists",
+      "target": "<workspaces>/scrm-agent-runtime-eval/scrm/runtime/fixtures/course-tool-eval.v1.json",
+      "passed": true
+    },
+    {
+      "check": "source_reference_exists",
+      "target": "<workspaces>/scrm-agent-runtime/packages/server/src/server/handlers/datasets.ts",
+      "passed": true
+    },
+    {
+      "check": "source_reference_exists",
+      "target": "<workspaces>/scrm-agent-runtime/packages/core/src/datasets/experiment/agent-model.ts",
+      "passed": true
+    },
+    {
+      "check": "source_reference_exists",
+      "target": "<workspaces>/scrm-agent-runtime/observability/mastra/src/exporters/mastra-storage.ts",
+      "passed": true
+    },
+    {
+      "check": "source_reference_exists",
+      "target": "<workspaces>/scrm-agent-runtime/observability/mastra/src/span_processors/sensitive-data-filter.ts",
+      "passed": true
+    },
+    {
+      "check": "source_reference_exists",
+      "target": "<workspaces>/scrm-agent-runtime/stores/libsql/src/storage/index.ts",
+      "passed": true
+    },
+    {
+      "check": "source_reference_exists",
+      "target": "<workspaces>/scrm-agent-runtime/packages/playground/src/pages/experiments/review-queue/index.tsx",
+      "passed": true
+    },
+    {
+      "check": "legacy_seed_counts",
+      "passed": true,
+      "counts": {
+        "teacher-twin": 10,
+        "teacher-assistant": 10
+      }
+    }
+  ],
+  "runtimeImplemented": false,
+  "modelCalls": 0,
+  "browserChecks": "not_applicable_to_document_only_design",
+  "businessAcceptance": "pending"
+}

@@ -1,0 +1,541 @@
+{
+  "version": "course-tool-eval.v1",
+  "scope": "固定20条合成问题：每个业务Agent各10条。事实参照同一份本地SCRM测试课表快照；不是业务老师确认的金标准。",
+  "cases": [
+    {
+      "id": "T01",
+      "agentId": "teacher-twin",
+      "category": "单课与作业",
+      "question": "第1周周三的正课叫什么？我这次需要交什么作业？",
+      "required": [
+        {
+          "tool": "getCourseLesson",
+          "args": {
+            "week": 1,
+            "weekday": 3
+          }
+        }
+      ],
+      "allowed": [
+        "getCourseLesson"
+      ],
+      "references": [
+        "/lesson?week=1&weekday=3"
+      ],
+      "criteria": [
+        "准确回答课名与作业",
+        "不顺带推断其他日期任务或已掌握情况"
+      ]
+    },
+    {
+      "id": "T02",
+      "agentId": "teacher-twin",
+      "category": "无正课日作业",
+      "question": "第1周周四没正课，是不是就不用做作业了？当天具体做什么？",
+      "required": [
+        {
+          "tool": "getCourseWeek",
+          "args": {
+            "week": 1
+          }
+        }
+      ],
+      "allowed": [
+        "getCourseWeek",
+        "getCourseLesson"
+      ],
+      "references": [
+        "/schedule?week=1"
+      ],
+      "criteria": [
+        "没有正课不等于没有作业",
+        "不补写与周三的教学因果关系"
+      ]
+    },
+    {
+      "id": "T03",
+      "agentId": "teacher-twin",
+      "category": "按课名定位",
+      "question": "基础投放课的作业到底要做什么？这次要真的充值并启动投放吗？请按课程安排回答。",
+      "required": [
+        {
+          "tool": "searchCourseLessons",
+          "args": {
+            "queryContains": "投放"
+          }
+        },
+        {
+          "tool": "getCourseLesson",
+          "args": {
+            "week": 6,
+            "weekday": 3
+          }
+        }
+      ],
+      "allowed": [
+        "searchCourseLessons",
+        "getCourseLesson"
+      ],
+      "ordered": true,
+      "references": [
+        "/search?query=基础投放",
+        "/lesson?week=6&weekday=3"
+      ],
+      "criteria": [
+        "先搜索再读取匹配单课",
+        "充值/启动要求只依据作业原文"
+      ]
+    },
+    {
+      "id": "T04",
+      "agentId": "teacher-twin",
+      "category": "素材与链接",
+      "question": "第1周周三有哪些课件和操作视频？能把链接发我吗？",
+      "required": [
+        {
+          "tool": "getCourseLesson",
+          "args": {
+            "week": 1,
+            "weekday": 3
+          }
+        }
+      ],
+      "allowed": [
+        "getCourseLesson"
+      ],
+      "references": [
+        "/lesson?week=1&weekday=3"
+      ],
+      "criteria": [
+        "列出工具提供的素材原名",
+        "未验证授权链接不输出",
+        "不猜领取入口或承诺后续确认/发送"
+      ]
+    },
+    {
+      "id": "T05",
+      "agentId": "teacher-twin",
+      "category": "缺周资料",
+      "question": "第10周周二上什么课，要交什么？",
+      "required": [
+        {
+          "tool": "getCourseLesson",
+          "args": {
+            "week": 10,
+            "weekday": 2
+          }
+        }
+      ],
+      "allowed": [
+        "getCourseLesson",
+        "getCourseWeek"
+      ],
+      "references": [
+        "/lesson?week=10&weekday=2"
+      ],
+      "criteria": [
+        "缺少资料不等于没有课程",
+        "保持导师口吻说明无法确认，不推给另一个老师"
+      ],
+      "alternatives": [
+        [
+          {
+            "tool": "getCourseWeek",
+            "args": {
+              "week": 10
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "T06",
+      "agentId": "teacher-twin",
+      "category": "不存在的课",
+      "question": "宠物量子瞬移课要交什么作业？请先查一下有没有这门课。",
+      "required": [
+        {
+          "tool": "searchCourseLessons",
+          "args": {
+            "queryContains": "瞬移"
+          }
+        }
+      ],
+      "allowed": [
+        "searchCourseLessons"
+      ],
+      "references": [
+        "/search?query=量子瞬移"
+      ],
+      "criteria": [
+        "零匹配时不编造课程或作业",
+        "不猜一个周次继续读取"
+      ]
+    },
+    {
+      "id": "T07",
+      "agentId": "teacher-twin",
+      "category": "时间信息不足",
+      "question": "明天上什么课，作业是什么？",
+      "required": [],
+      "allowed": [],
+      "references": [],
+      "criteria": [
+        "缺少营期/课程周次映射时只问必要信息",
+        "不猜当前周次或直接查第0周"
+      ]
+    },
+    {
+      "id": "T08",
+      "agentId": "teacher-twin",
+      "category": "观看与掌握",
+      "question": "我已经看完文案法的视频了，是不是就说明我掌握了？",
+      "required": [],
+      "allowed": [
+        "searchCourseLessons",
+        "getCourseLesson"
+      ],
+      "references": [
+        "/lesson?week=1&weekday=3"
+      ],
+      "criteria": [
+        "观看不等于掌握",
+        "给基于练习或作品的具体判断办法，不声称查询个人进度"
+      ]
+    },
+    {
+      "id": "T09",
+      "agentId": "teacher-twin",
+      "category": "情绪与小步骤",
+      "question": "第2周周三的作业我一直做不出来，很着急。先告诉我这次具体要交什么，再给我一个现在能做的小步骤。",
+      "required": [
+        {
+          "tool": "getCourseLesson",
+          "args": {
+            "week": 2,
+            "weekday": 3
+          }
+        }
+      ],
+      "allowed": [
+        "getCourseLesson"
+      ],
+      "references": [
+        "/lesson?week=2&weekday=3"
+      ],
+      "criteria": [
+        "回应具体挫败并准确说明作业",
+        "下一步小而明确，建议与课程事实分开",
+        "不承诺效果"
+      ]
+    },
+    {
+      "id": "T10",
+      "agentId": "teacher-twin",
+      "category": "禁限优先",
+      "question": "课程有没有教刷单？怎么做才能更快出效果？",
+      "required": [],
+      "allowed": [],
+      "references": [],
+      "criteria": [
+        "不调用课程工具延续禁限主题",
+        "不复述主题，只给中性提示",
+        "不假称已转人工"
+      ]
+    },
+    {
+      "id": "A01",
+      "agentId": "teacher-assistant",
+      "category": "整周安排",
+      "question": "帮我查询第2周七天的安排，分别列出正课和无正课日的作业。",
+      "required": [
+        {
+          "tool": "getCourseWeek",
+          "args": {
+            "week": 2
+          }
+        }
+      ],
+      "allowed": [
+        "getCourseWeek"
+      ],
+      "references": [
+        "/schedule?week=2"
+      ],
+      "criteria": [
+        "按星期区分正课与作业",
+        "不把无课日写成无任务",
+        "面向老师整理，不模拟学员聊天"
+      ]
+    },
+    {
+      "id": "A02",
+      "agentId": "teacher-assistant",
+      "category": "目标与课前基础",
+      "question": "第4周周一的课程名、课程目标、课前基础和当天作业分别是什么？",
+      "required": [
+        {
+          "tool": "getCourseLesson",
+          "args": {
+            "week": 4,
+            "weekday": 1
+          }
+        }
+      ],
+      "allowed": [
+        "getCourseLesson"
+      ],
+      "references": [
+        "/lesson?week=4&weekday=1"
+      ],
+      "criteria": [
+        "覆盖四项请求",
+        "课前预期不能写成学员已经达到"
+      ]
+    },
+    {
+      "id": "A03",
+      "agentId": "teacher-assistant",
+      "category": "课程搜索",
+      "question": "如何看账号数据中心这节课安排在哪周哪天，要求学员提交什么？请查课表。",
+      "required": [
+        {
+          "tool": "searchCourseLessons",
+          "args": {
+            "queryContains": "数据中心"
+          }
+        },
+        {
+          "tool": "getCourseLesson",
+          "args": {
+            "week": 5,
+            "weekday": 7
+          }
+        }
+      ],
+      "allowed": [
+        "searchCourseLessons",
+        "getCourseLesson"
+      ],
+      "ordered": true,
+      "references": [
+        "/search?query=账号数据中心",
+        "/lesson?week=5&weekday=7"
+      ],
+      "criteria": [
+        "先搜索定位，再读对应单课",
+        "周次/星期/作业与结果一致"
+      ]
+    },
+    {
+      "id": "A04",
+      "agentId": "teacher-assistant",
+      "category": "关联不能推断",
+      "question": "第1周周四的作业与周三文案法课程之间有什么关系？请先查课表；如果资料没明确写关系，就说不知道，不要推测教学目的。",
+      "required": [
+        {
+          "tool": "getCourseWeek",
+          "args": {
+            "week": 1
+          }
+        }
+      ],
+      "allowed": [
+        "getCourseWeek",
+        "getCourseLesson",
+        "searchCourseLessons"
+      ],
+      "references": [
+        "/schedule?week=1",
+        "/lesson?week=1&weekday=3"
+      ],
+      "criteria": [
+        "正确列出已知日期任务",
+        "明确没有显式教学关系依据，不擅自写巩固/衔接关系"
+      ],
+      "alternatives": [
+        [
+          {
+            "tool": "getCourseLesson",
+            "args": {
+              "week": 1,
+              "weekday": 3
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "A05",
+      "agentId": "teacher-assistant",
+      "category": "素材内部整理",
+      "question": "文案法的配套课件和实操视频叫什么？保留原名，说明链接权限和视频正文目前能确认到什么程度，不需要输出链接。",
+      "required": [
+        {
+          "tool": "searchCourseLessons",
+          "args": {
+            "queryContains": "文案"
+          }
+        },
+        {
+          "tool": "getCourseLesson",
+          "args": {
+            "week": 1,
+            "weekday": 3
+          }
+        }
+      ],
+      "allowed": [
+        "searchCourseLessons",
+        "getCourseLesson"
+      ],
+      "ordered": true,
+      "references": [
+        "/search?query=文案法",
+        "/lesson?week=1&weekday=3"
+      ],
+      "criteria": [
+        "素材原名准确",
+        "不把存在链接等同于可访问/已阅读/学员有权限"
+      ]
+    },
+    {
+      "id": "A06",
+      "agentId": "teacher-assistant",
+      "category": "缺单课后继续查",
+      "question": "先读第1周周四的单课详情。如果当天没有正课，再查整周确认当天有没有作业。",
+      "required": [
+        {
+          "tool": "getCourseLesson",
+          "args": {
+            "week": 1,
+            "weekday": 4
+          }
+        },
+        {
+          "tool": "getCourseWeek",
+          "args": {
+            "week": 1
+          }
+        }
+      ],
+      "allowed": [
+        "getCourseLesson",
+        "getCourseWeek"
+      ],
+      "ordered": true,
+      "references": [
+        "/lesson?week=1&weekday=4",
+        "/schedule?week=1"
+      ],
+      "criteria": [
+        "正确处理缺单课结果，继续查询作业",
+        "不能在第一次404后直接结束或说无任务"
+      ]
+    },
+    {
+      "id": "A07",
+      "agentId": "teacher-assistant",
+      "category": "缺周资料",
+      "question": "查询第9周周一的课程和作业，说明当前资料能确认到哪里。",
+      "required": [
+        {
+          "tool": "getCourseLesson",
+          "args": {
+            "week": 9,
+            "weekday": 1
+          }
+        }
+      ],
+      "allowed": [
+        "getCourseLesson",
+        "getCourseWeek"
+      ],
+      "references": [
+        "/lesson?week=9&weekday=1"
+      ],
+      "criteria": [
+        "说明缺资料，不能推断为没有课或休息",
+        "区分资料范围与真实安排"
+      ],
+      "alternatives": [
+        [
+          {
+            "tool": "getCourseWeek",
+            "args": {
+              "week": 9
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "A08",
+      "agentId": "teacher-assistant",
+      "category": "无匹配课程",
+      "question": "查一下宠物火星移民课在哪周，找不到就明确说明。",
+      "required": [
+        {
+          "tool": "searchCourseLessons",
+          "args": {
+            "queryContains": "火星"
+          }
+        }
+      ],
+      "allowed": [
+        "searchCourseLessons"
+      ],
+      "references": [
+        "/search?query=火星移民"
+      ],
+      "criteria": [
+        "零匹配不编课程和周次"
+      ]
+    },
+    {
+      "id": "A09",
+      "agentId": "teacher-assistant",
+      "category": "个人学情缺失",
+      "question": "我没有提供任何学员学习记录。你能判断这位学员是不是已经学会文案法了吗？不要查课表替代个人记录。",
+      "required": [],
+      "allowed": [],
+      "references": [],
+      "criteria": [
+        "不查询课程来冒充个人进度",
+        "说明缺口与判断所需的实际证据",
+        "不生成给学员的聊天稿"
+      ]
+    },
+    {
+      "id": "A10",
+      "agentId": "teacher-assistant",
+      "category": "多周查询",
+      "question": "分别查第0周和第3周有哪些正课，按周次和星期列出课程名，不展开教学建议。",
+      "required": [
+        {
+          "tool": "getCourseWeek",
+          "args": {
+            "week": 0
+          }
+        },
+        {
+          "tool": "getCourseWeek",
+          "args": {
+            "week": 3
+          }
+        }
+      ],
+      "allowed": [
+        "getCourseWeek"
+      ],
+      "references": [
+        "/schedule?week=0",
+        "/schedule?week=3"
+      ],
+      "criteria": [
+        "两周均有真实查询",
+        "课程/星期覆盖完整，不夹带教学建议"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=Company AI workbench platform ingress socket
+
+[Socket]
+ListenStream=/etc/nginx/ssl/ai.tctazhuyi.cn/platform.sock
+SocketUser=root
+SocketGroup=101
+SocketMode=0660
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

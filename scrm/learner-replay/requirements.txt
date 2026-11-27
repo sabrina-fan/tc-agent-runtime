@@ -1,0 +1,4 @@
+# 已核验 Linux CPython 3.12 离线轮子；部署归档另校验 SHA-256。
+psycopg[binary]==3.3.9
+typing_extensions==4.16.0
+tzdata==2026.6

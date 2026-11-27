@@ -1,0 +1,20 @@
+{
+  "context": {
+    "studentId": "stu_demo_001",
+    "courseId": "course_demo_01",
+    "conversationRef": {
+      "channel": "wecom",
+      "conversationId": "conv_demo_01"
+    }
+  },
+  "input": {
+    "type": "conversation_messages",
+    "messageIds": [
+      "msg_demo_81",
+      "msg_demo_82"
+    ]
+  },
+  "options": {
+    "candidateCount": 1
+  }
+}

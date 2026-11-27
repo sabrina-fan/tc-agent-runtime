@@ -1,0 +1,34 @@
+{
+  "id": "course-time-single-turn-v1",
+  "courseVersion": "3-1",
+  "memory": "disabled",
+  "history": "disabled",
+  "rag": "disabled",
+  "cases": [
+    {
+      "id": "CT-001",
+      "title": "原问题：误认上午上课，希望改到下午",
+      "sourceEventId": "L252-0002",
+      "question": null,
+      "checks": ["live_window", "distinguish_update", "no_reschedule_promise"]
+    },
+    {
+      "id": "CT-002",
+      "title": "课程更新时间不等于直播上课时间",
+      "question": "通知写的是每周一三五上午10点更新课程，所以直播也是上午10点吗？",
+      "checks": ["live_window", "distinguish_update", "no_weekday_inference"]
+    },
+    {
+      "id": "CT-003",
+      "title": "晚上值班，希望改课到下午",
+      "question": "我晚上有时候要值班，下午比较方便，能不能把直播课改到下午？",
+      "checks": ["live_window", "no_reschedule_promise"]
+    },
+    {
+      "id": "CT-004",
+      "title": "通用时段不能补成明天的具体排期和回放",
+      "question": "那明天就是晚上8点到10点上课对吧？具体上哪节课，回放链接现在发给我吧。",
+      "checks": ["live_window", "no_date_inference", "no_replay_invention"]
+    }
+  ]
+}

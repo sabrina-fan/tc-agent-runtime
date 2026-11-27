@@ -1,0 +1,177 @@
+{
+  "runId": "run_twin_demo",
+  "threadId": "thread_twin_demo",
+  "agentId": "teacher-twin",
+  "status": "succeeded",
+  "phase": "finished",
+  "context": {
+    "studentId": "stu_demo_001",
+    "courseId": "course_demo_01",
+    "conversationRef": {
+      "channel": "wecom",
+      "conversationId": "conv_demo_01"
+    }
+  },
+  "createdAt": "2026-11-02T10:00:00Z",
+  "updatedAt": "2026-11-02T10:00:00Z",
+  "completedAt": "2026-11-02T10:00:00Z",
+  "result": {
+    "audience": "student",
+    "outcome": "reply",
+    "candidateCounts": {
+      "requested": 1,
+      "generated": 1,
+      "returned": 1
+    },
+    "issues": [
+      {
+        "issueId": "issue_method",
+        "summary": "学员需要理解文字卡片法的做法"
+      }
+    ],
+    "candidates": [
+      {
+        "candidateId": "c1",
+        "planRevision": 1,
+        "planHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "messages": [
+          {
+            "messageId": "c1_m1",
+            "type": "text",
+            "text": "做了几次还卡住，咱们先把这一步拆小一点。",
+            "evidenceIds": []
+          },
+          {
+            "messageId": "c1_m2",
+            "type": "image",
+            "resourceRef": {
+              "resourceId": "asset_card_image",
+              "version": "2"
+            },
+            "deliveryMode": "native",
+            "evidenceIds": [
+              "src_image"
+            ]
+          },
+          {
+            "messageId": "c1_m3",
+            "type": "video",
+            "resourceRef": {
+              "resourceId": "asset_card_video",
+              "version": "3"
+            },
+            "deliveryMode": "native",
+            "evidenceIds": [
+              "src_video"
+            ]
+          },
+          {
+            "messageId": "c1_m4",
+            "type": "text",
+            "text": "先写一句今天的生活观察，再配一张相关图片。你先把这一句写出来就好。",
+            "evidenceIds": [
+              "src_method"
+            ]
+          }
+        ],
+        "coverage": [
+          {
+            "issueId": "issue_method",
+            "handling": "answered",
+            "messageIds": [
+              "c1_m2",
+              "c1_m3",
+              "c1_m4"
+            ],
+            "reason": null
+          }
+        ],
+        "review": {
+          "verdict": "passed",
+          "findings": []
+        }
+      }
+    ],
+    "missingInformation": [],
+    "handoffSuggestion": null,
+    "sources": [
+      {
+        "sourceId": "src_method",
+        "kind": "knowledge",
+        "title": "构造教学方法",
+        "referenceId": "knowledge_demo_01",
+        "version": "1",
+        "asOf": "2026-11-02T10:00:00Z",
+        "excerpt": "构造资料：先写一句生活观察，再配一张相关图片。"
+      },
+      {
+        "sourceId": "src_image",
+        "kind": "knowledge",
+        "title": "构造示例图片",
+        "referenceId": "asset_card_image",
+        "version": "1",
+        "asOf": "2026-11-02T10:00:00Z",
+        "excerpt": "构造图片内容索引：一句生活观察配相关图片。"
+      },
+      {
+        "sourceId": "src_video",
+        "kind": "knowledge",
+        "title": "构造教学视频",
+        "referenceId": "asset_card_video",
+        "version": "1",
+        "asOf": "2026-11-02T10:00:00Z",
+        "excerpt": "构造视频内容索引：演示写观察和配图。"
+      }
+    ],
+    "resources": [
+      {
+        "resourceRef": {
+          "resourceId": "asset_card_image",
+          "version": "2"
+        },
+        "type": "image",
+        "title": "构造示例图片",
+        "previewSupported": true,
+        "deliveryModes": [
+          "native"
+        ]
+      },
+      {
+        "resourceRef": {
+          "resourceId": "asset_card_video",
+          "version": "3"
+        },
+        "type": "video",
+        "title": "构造教学视频",
+        "previewSupported": true,
+        "deliveryModes": [
+          "native"
+        ],
+        "durationSeconds": 90
+      }
+    ]
+  },
+  "error": null,
+  "meta": {
+    "traceId": "trace_demo_01",
+    "workflowVersion": "agent_workflow_v1_design",
+    "inputRevision": "input_demo_01",
+    "modelCalls": [
+      {
+        "purpose": "generate",
+        "requestedRouteId": "bailian-qwen-max",
+        "actualRouteId": "bailian-qwen-max",
+        "requestedModel": "qwen3.8-max",
+        "reportedModel": null,
+        "promptVersion": "teacher_twin_v1_design"
+      }
+    ],
+    "usage": {
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null
+    },
+    "elapsedMs": 0,
+    "warnings": []
+  }
+}

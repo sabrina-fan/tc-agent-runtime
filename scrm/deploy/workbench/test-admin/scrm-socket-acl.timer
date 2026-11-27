@@ -1,0 +1,11 @@
+[Unit]
+Description=Reconcile nginx access ACLs on SCRM test ingress sockets
+
+[Timer]
+OnBootSec=20s
+OnUnitActiveSec=30s
+AccuracySec=1s
+Unit=scrm-socket-acl.service
+
+[Install]
+WantedBy=timers.target

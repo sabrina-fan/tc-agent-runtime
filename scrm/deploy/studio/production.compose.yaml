@@ -1,0 +1,86 @@
+name: scrm-runtime-production
+
+x-runtime: &runtime
+  restart: unless-stopped
+  network_mode: host
+  user: node
+  read_only: true
+  init: true
+  tmpfs:
+    - /tmp:size=128m,mode=1777
+  security_opt:
+    - no-new-privileges:true
+  cap_drop: [ALL]
+  stop_grace_period: 20s
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: '3'
+
+services:
+  platform:
+    <<: *runtime
+    image: ${SCRM_PLATFORM_IMAGE:?Set an approved platform image digest}
+    command: [node, --import, tsx, src/platform-server.ts]
+    env_file: ["${SCRM_PLATFORM_ENV_FILE:-/etc/scrm/platform.env}"]
+    environment:
+      NODE_ENV: production
+      MASTRA_TELEMETRY_DISABLED: '1'
+      MASTRA_OFFLINE: '1'
+      SCRM_PLATFORM_PORT: '12146'
+      SCRM_QUALITY_DIR: /var/lib/scrm/quality
+    volumes:
+      - ${SCRM_RESOURCE_DIR:-/srv/scrm/resources}:/run/scrm/resources:ro
+      - ${SCRM_SECRET_DIR:-/etc/scrm/secrets}:/run/scrm/secrets:ro
+      - ${SCRM_PLATFORM_STATE_DIR:-/srv/scrm/platform-state}:/var/lib/scrm
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:12146/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  management:
+    <<: *runtime
+    image: ${SCRM_MANAGEMENT_IMAGE:?Set an approved management image digest}
+    command: [node, --import, tsx, src/studio-server.ts]
+    env_file: ["${SCRM_MANAGEMENT_ENV_FILE:-/etc/scrm/management.env}"]
+    environment:
+      NODE_ENV: production
+      MASTRA_TELEMETRY_DISABLED: '1'
+      MASTRA_OFFLINE: '1'
+      SCRM_STUDIO_PORT: '12144'
+      SCRM_QA_PORT: '12145'
+      SCRM_QUALITY_DIR: /var/lib/scrm/quality
+    volumes:
+      - ${SCRM_RESOURCE_DIR:-/srv/scrm/resources}:/run/scrm/resources:ro
+      - ${SCRM_SECRET_DIR:-/etc/scrm/secrets}:/run/scrm/secrets:ro
+      - ${SCRM_MANAGEMENT_STATE_DIR:-/srv/scrm/management-state}:/var/lib/scrm
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:12145/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  studio:
+    <<: *runtime
+    profiles: [studio]
+    image: ${SCRM_STUDIO_IMAGE:?Set an approved studio image digest}
+    command: [node, --import, tsx, src/platform-studio.ts]
+    env_file: ["${SCRM_STUDIO_ENV_FILE:-/etc/scrm/studio.env}"]
+    environment:
+      NODE_ENV: production
+      MASTRA_TELEMETRY_DISABLED: '1'
+      MASTRA_OFFLINE: '1'
+      SCRM_PLATFORM_STUDIO_PORT: '12148'
+      SCRM_STUDIO_PLATFORM_URL: http://127.0.0.1:12146
+    volumes:
+      - ${SCRM_SECRET_DIR:-/etc/scrm/secrets}:/run/scrm/secrets:ro
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:12148/api/agents').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s

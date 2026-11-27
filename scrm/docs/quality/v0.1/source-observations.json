@@ -1,0 +1,87 @@
+{
+  "observedOn": "2026-11-03",
+  "timezone": "Asia/Shanghai",
+  "purpose": "Design source observations only; not an executable runtime snapshot or a test result. Main and legacy workspaces contain uncommitted changes.",
+  "sources": [
+    {
+      "workspace": "<workspaces>/scrm-agent-runtime",
+      "path": "scrm/runtime/src/mastra/index.ts",
+      "sha256": "b50b16cdfe307c4dfc5b748a772108c304417410279a39ae188c1f18beb63962"
+    },
+    {
+      "workspace": "<workspaces>/scrm-agent-runtime",
+      "path": "scrm/runtime/src/qa.ts",
+      "sha256": "d124e128e8ccf952f7e28c22b09c384e8ef65dfe5464091b40adc9624405189f"
+    },
+    {
+      "workspace": "<workspaces>/scrm-agent-runtime",
+      "path": "scrm/runtime/src/agent-profiles.ts",
+      "sha256": "16b8081170916555259d6f2b32132046e625e973538ab7c4a2a90934b67d2c79"
+    },
+    {
+      "workspace": "<workspaces>/scrm-agent-runtime",
+      "path": "scrm/runtime/src/course-skills.ts",
+      "sha256": "36e6ec18e75f94dfbfbbc75dcb29d2729bf8087ab58d9b24dfa3153413845f57"
+    },
+    {
+      "workspace": "<workspaces>/scrm-agent-runtime",
+      "path": "scrm/runtime/src/course-tools.ts",
+      "sha256": "5ce852ae73cc43424bf887250495bf651b573cb6256821600b6a657697a2180d"
+    },
+    {
+      "workspace": "<workspaces>/scrm-agent-runtime",
+      "path": "scrm/runtime/src/gateway.ts",
+      "sha256": "194e145dc93a3b75531fa19e31fd122e463cbff759f84fe21b1100e19a72249c"
+    },
+    {
+      "workspace": "<workspaces>/scrm-agent-runtime-eval",
+      "path": "scrm/runtime/src/course-evaluate.ts",
+      "sha256": "3ce675d0ba0e1f898bf89646bab9d5860c6d2107eb631fcfeffbadba7a45e61e"
+    },
+    {
+      "workspace": "<workspaces>/scrm-agent-runtime-eval",
+      "path": "scrm/runtime/src/trace.ts",
+      "sha256": "ad641e3612d9f739245cc104aadbc9ca07970eb6fbe1f3d656937cc2f06eea7f"
+    },
+    {
+      "workspace": "<workspaces>/scrm-agent-runtime-eval",
+      "path": "scrm/runtime/src/course-eval-core.ts",
+      "sha256": "8fa07c0294e47f606dd04c0526540e3fc1d5b7bbd46c77b2b7e36ed3e1308723"
+    },
+    {
+      "workspace": "<workspaces>/scrm-agent-runtime-eval",
+      "path": "scrm/runtime/fixtures/course-tool-eval.v1.json",
+      "sha256": "c316b1c93f4a071fba494b765972131e25277be17681f059b94706fad8bed7d2"
+    },
+    {
+      "workspace": "<workspaces>/scrm-agent-runtime",
+      "path": "packages/server/src/server/handlers/datasets.ts",
+      "sha256": "73ddf4148b9060cc008c713384c3841ace75b268a6be5b02a7e5584d0d0dd784"
+    },
+    {
+      "workspace": "<workspaces>/scrm-agent-runtime",
+      "path": "packages/core/src/datasets/experiment/agent-model.ts",
+      "sha256": "9c1b805d12670a2db36bde51dd1a14a72c9a15077d8d1abd3ed3b776fcf820aa"
+    },
+    {
+      "workspace": "<workspaces>/scrm-agent-runtime",
+      "path": "observability/mastra/src/exporters/mastra-storage.ts",
+      "sha256": "b5349f89f347544b9588db4da4a4f2414e67054a23204adea80c383fa7ecd217"
+    },
+    {
+      "workspace": "<workspaces>/scrm-agent-runtime",
+      "path": "observability/mastra/src/span_processors/sensitive-data-filter.ts",
+      "sha256": "85f03049975d0ba73e08725b233c7299173cccb046b4dc53ec4dfe4c1136ea5f"
+    },
+    {
+      "workspace": "<workspaces>/scrm-agent-runtime",
+      "path": "stores/libsql/src/storage/index.ts",
+      "sha256": "729934dcc97b68100afc339cb0a4e85e1d628cbbe80033d161c477513946a9d4"
+    },
+    {
+      "workspace": "<workspaces>/scrm-agent-runtime",
+      "path": "packages/playground/src/pages/experiments/review-queue/index.tsx",
+      "sha256": "aaeec5d29add7c43006e7884c6052b52210a06ba637af0823400f7b07cde39b6"
+    }
+  ]
+}

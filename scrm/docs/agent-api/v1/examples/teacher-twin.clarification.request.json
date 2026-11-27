@@ -1,0 +1,14 @@
+{
+  "context": {
+    "studentId": "stu_demo_001"
+  },
+  "input": {
+    "type": "message",
+    "parts": [
+      {
+        "type": "text",
+        "text": "老师，明天上什么课？"
+      }
+    ]
+  }
+}
