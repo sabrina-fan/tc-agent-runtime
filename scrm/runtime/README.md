@@ -2,6 +2,12 @@
 
 首批固定 Token API 通过 `pnpm --dir scrm/runtime platform` 独立启动。接口和知识包见 [AI 中台首批方案](../docs/ai-platform-first-release.v0.1.md)。现有 QA 和 Studio 使用各自的本机入口。
 
+## 学员带货助手演示
+
+配置型 `commerce-seller` 面向学员，是明确自称 AI 的抖音/小红书带货学习助手，可答平台问题、给初步选品方向并写文案。它已纳入 OPC 带货教练的选品、素材、发布指导和复盘流程，但当前只具备联网搜索，不具备 OPC 工作台商品推送或后台操作工具。提示词和演示问题见[演示题单](./docs/commerce-agent-demo.md)。它不读取旧版韩宇文档、知识库或实时商品后台，只使用通用建议与联网公开网页搜索。
+
+本机 pnpm studio 从本目录私密 .env 读取配置，服务器使用 management.env。COMMERCE_MODEL=bailian/deepseek-v4.1-flash 仅切换 commerce-seller。另需 COMMERCE_BAILIAN_BASE_URL、COMMERCE_BAILIAN_API_KEY 和 COMMERCE_REASONING_EFFORT（low 或 medium）。此路由只接收文本。删除 COMMERCE_MODEL 并重启可恢复 agents.json 的默认模型。追问建议器仍需 ARK_API_KEY。搜索和商品工具使用各自的凭据。私密文件权限设为 0600，不提交密钥。
+
 ## 历史话术 PostgreSQL 迁移
 
 历史搜索及旧 `ai-2-1` 检索仅使用私密环境中的 `SCRM_HISTORY_DATABASE_URL`，缺失时失败关闭，不回退读取 SQLite。语料、索引描述、完整 `history-source-v1` 会话与512维向量一起保存到 `scrm_history` schema；BM25 仍由相同中文分词器从 PG 语料建立内存索引，向量使用精确余弦距离，保留原 RRF、可选重排及接口。媒体文件、媒体清单及查询 embedding 缓存仍在 `SCRM_RAW_CHAT_DIR`，不属于本次 PG 迁移。媒体授权当前仍核对本地 `history-source.json/index.json` 的成员关系与摘要，因此有媒体的部署必须保留这两份与 PG 活动版本一致的只读文件；普通搜索和原会话正文不依赖它们。生产配置仍须显式指定该私密目录。

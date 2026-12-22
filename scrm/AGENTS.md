@@ -13,3 +13,8 @@
 - Java 与 Runtime 的修改范围、工作树、端口、数据库和交接文件独立登记；已有其他任务改动不得覆盖。
 - origin 当前是 Mastra 官方公共仓库，不向它推送公司业务、文档或凭据。尚未创建或配置公司私有远端。
 - 后续对框架/应用作实质改动前使用独立 feature 分支；main 保留用户指定的上游基线，避免把自动拉取和业务迁移混在一个步骤。
+
+## 小它跨项目架构图维护
+
+修改小它 commerce-seller、followup-suggester、模型、提示词、商品工具、MCP、追踪或相关配置后，完成任务前同步更新 BOOMAI 的 `docs/architecture/xiaota.md`、对应节点和源码索引。Markdown 是内容源，HTML 是生成物。核对运行配置与代码默认值的区别，勿记录密钥或真实对话。
+本机在 TC 仓库根目录执行 `python3 ~/boomai/boomai-material/scripts/xiaota-architecture.py --tc "$PWD" --write`，再将 `--write` 换成 `--check` 校验。在其他目录使用该工作树根目录的绝对路径。跨仓库缺失时明确报告未同步的内容，不要仅刷新指纹。

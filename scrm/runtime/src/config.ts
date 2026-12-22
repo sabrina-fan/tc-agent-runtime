@@ -16,12 +16,12 @@ export type Route = {
   account: 'company' | 'personal';
   model: string;
   baseURL: string;
-  credential: 'BAILIAN_API_KEY' | 'DEEPSEEK_API_KEY';
+  credential: 'BAILIAN_API_KEY' | 'DEEPSEEK_API_KEY' | 'ARK_API_KEY' | 'COMMERCE_BAILIAN_API_KEY';
   thinkingFormat: 'bailian' | 'deepseek';
   imageInput: boolean;
 };
 
-function baseURL(value: string, provider: 'bailian' | 'deepseek'): string {
+export function baseURL(value: string, provider: 'bailian' | 'deepseek'): string {
   const url = new URL(value);
   const allowed =
     provider === 'deepseek'
@@ -112,6 +112,7 @@ function privateEnv(path: string): Record<string, string> {
 export function credentialFor(route: Route): string {
   const environmentKey = process.env[route.credential];
   if (environmentKey) return environmentKey;
+  if (route.credential === 'COMMERCE_BAILIAN_API_KEY') throw new Error('MODEL_CREDENTIAL_MISSING');
   const configuredFile = route.credential === 'BAILIAN_API_KEY'
     ? process.env.SCRM_SECRETS_FILE : process.env.SCRM_RELAY_SECRETS_FILE;
   if (process.env.NODE_ENV === 'production') {

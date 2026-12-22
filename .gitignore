@@ -107,3 +107,14 @@ om-reflector-fixture.json
 # SCRM 本机运行与业务数据
 /scrm/verification/
 /scrm/evaluation/weekly-learner-questions/
+
+# SCRM runtime 本机真跑脚本与业务数据（含密钥，绝不入库）
+.ark-*.mjs
+.followup-real-check.mjs
+.onepara-check.mjs
+.sheet-materials/
+*.xlsx
+*.ref/
+~$*
+.workbuddy/
+DEPLOY_RUNBOOK.md

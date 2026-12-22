@@ -1,0 +1,906 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MP-003 抽帧联调草案",
+    "version": "0.1.0",
+    "description": "仅供离线契约核对。应用与环境由服务身份确认，所有操作均核验租户及命名空间。幂等键作用域为应用、环境、租户和命名空间。短时授权续签不改变任务身份。"
+  },
+  "security": [
+    {
+      "service": []
+    }
+  ],
+  "paths": {
+    "/v1/media/frame-jobs": {
+      "post": {
+        "operationId": "submitFrame",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FrameRequest"
+              },
+              "examples": {
+                "timestamp": {
+                  "value": {
+                    "contractVersion": "0.1.0",
+                    "context": {
+                      "clientId": "example-app",
+                      "environment": "test",
+                      "tenantId": "tenant-1",
+                      "namespace": "wb:cy",
+                      "actorId": "user-1",
+                      "traceId": "trace-1"
+                    },
+                    "idempotencyKey": "frame-001",
+                    "assetVersionId": "demo-001",
+                    "mode": "timestamp",
+                    "timeMs": 750,
+                    "transfer": {
+                      "readGrants": [
+                        {
+                          "role": "source",
+                          "url": "https://cos.example.invalid/source.mp4",
+                          "expiresAt": "2030-01-01T00:05:00Z",
+                          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                          "byteSize": 8192
+                        }
+                      ],
+                      "writeGrant": {
+                        "url": "https://cos.example.invalid/frame.png",
+                        "expiresAt": "2030-01-01T00:05:00Z",
+                        "maxBytes": 4096,
+                        "contentType": "image/png"
+                      }
+                    }
+                  }
+                },
+                "tail": {
+                  "value": {
+                    "contractVersion": "0.1.0",
+                    "context": {
+                      "clientId": "example-app",
+                      "environment": "test",
+                      "tenantId": "tenant-1",
+                      "namespace": "wb:jm",
+                      "actorId": "user-1",
+                      "traceId": "trace-1"
+                    },
+                    "idempotencyKey": "frame-002",
+                    "assetVersionId": "demo-001",
+                    "mode": "tail",
+                    "transfer": {
+                      "readGrants": [
+                        {
+                          "role": "source",
+                          "url": "https://cos.example.invalid/source.mp4",
+                          "expiresAt": "2030-01-01T00:05:00Z",
+                          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                          "byteSize": 8192
+                        }
+                      ],
+                      "writeGrant": {
+                        "url": "https://cos.example.invalid/frame.png",
+                        "expiresAt": "2030-01-01T00:05:00Z",
+                        "maxBytes": 4096,
+                        "contentType": "image/png"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/Status202"
+          },
+          "400": {
+            "$ref": "#/components/responses/Status400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Status403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Status409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        }
+      }
+    },
+    "/v1/executions/lookup": {
+      "post": {
+        "operationId": "lookupExecution",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Lookup"
+              },
+              "examples": {
+                "lookup": {
+                  "value": {
+                    "contractVersion": "0.1.0",
+                    "context": {
+                      "clientId": "example-app",
+                      "environment": "test",
+                      "tenantId": "tenant-1",
+                      "namespace": "wb:cy",
+                      "actorId": "user-1",
+                      "traceId": "trace-1"
+                    },
+                    "idempotencyKey": "frame-001"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Status200"
+          },
+          "400": {
+            "$ref": "#/components/responses/Status400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Status403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        }
+      }
+    },
+    "/v1/executions/{id}": {
+      "get": {
+        "operationId": "getExecution",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-TENANT-ID",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-NAMESPACE",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-ACTOR-ID",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-TRACE-ID",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Status200"
+          },
+          "400": {
+            "$ref": "#/components/responses/Status400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Status403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        }
+      }
+    },
+    "/v1/executions/{id}/cancel": {
+      "post": {
+        "operationId": "cancelExecution",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-TENANT-ID",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-NAMESPACE",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-ACTOR-ID",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-TRACE-ID",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/CancelRequested"
+          },
+          "400": {
+            "$ref": "#/components/responses/Status400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Status403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "service": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "PlatformContext": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "clientId",
+          "environment",
+          "tenantId",
+          "namespace",
+          "actorId",
+          "traceId"
+        ],
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "environment": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "actorId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "traceId": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "ReadGrant": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url",
+          "expiresAt",
+          "role",
+          "sha256",
+          "byteSize"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://[^/?#\\s]+/[^\\s]*$"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "byteSize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "WriteGrant": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url",
+          "expiresAt",
+          "maxBytes",
+          "contentType"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://[^/?#\\s]+/[^\\s]*$"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "maxBytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "contentType": {
+            "type": "string",
+            "enum": [
+              "image/png",
+              "image/jpeg"
+            ]
+          }
+        }
+      },
+      "MediaTransferSpec": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "readGrants",
+          "writeGrant"
+        ],
+        "properties": {
+          "readGrants": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/ReadGrant"
+            }
+          },
+          "writeGrant": {
+            "$ref": "#/components/schemas/WriteGrant"
+          }
+        }
+      },
+      "FrameRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "contractVersion",
+          "context",
+          "idempotencyKey",
+          "assetVersionId",
+          "transfer",
+          "mode"
+        ],
+        "properties": {
+          "contractVersion": {
+            "type": "string",
+            "const": "0.1.0"
+          },
+          "context": {
+            "$ref": "#/components/schemas/PlatformContext"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assetVersionId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transfer": {
+            "$ref": "#/components/schemas/MediaTransferSpec"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "tail",
+              "timestamp"
+            ]
+          },
+          "timeMs": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "const": "timestamp"
+              },
+              "timeMs": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "mode",
+              "timeMs"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "const": "tail"
+              },
+              "timeMs": false
+            },
+            "required": [
+              "mode"
+            ]
+          }
+        ]
+      },
+      "Lookup": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "contractVersion",
+          "context",
+          "idempotencyKey"
+        ],
+        "properties": {
+          "contractVersion": {
+            "type": "string",
+            "const": "0.1.0"
+          },
+          "context": {
+            "$ref": "#/components/schemas/PlatformContext"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "Accepted": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "executionId"
+        ],
+        "properties": {
+          "executionId": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "Output": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "byteSize",
+          "sha256",
+          "contentType"
+        ],
+        "properties": {
+          "byteSize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "contentType": {
+            "type": "string",
+            "enum": [
+              "image/png",
+              "image/jpeg"
+            ]
+          }
+        }
+      },
+      "Problem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "traceId",
+          "retryable"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "traceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "retryable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Execution": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "executionId",
+          "status",
+          "progress"
+        ],
+        "properties": {
+          "executionId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "progress": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "output": {
+            "$ref": "#/components/schemas/Output"
+          },
+          "error": {
+            "$ref": "#/components/schemas/Problem"
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "status": {
+                "const": "succeeded",
+                "type": "string"
+              },
+              "progress": {
+                "const": 100
+              },
+              "output": {
+                "$ref": "#/components/schemas/Output"
+              },
+              "error": false
+            },
+            "required": [
+              "status",
+              "output"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "status": {
+                "const": "failed",
+                "type": "string"
+              },
+              "output": false,
+              "error": {
+                "$ref": "#/components/schemas/Problem"
+              }
+            },
+            "required": [
+              "status",
+              "error"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "status": {
+                "enum": [
+                  "queued",
+                  "running",
+                  "cancelled"
+                ],
+                "type": "string"
+              },
+              "output": false,
+              "error": false
+            },
+            "type": "object",
+            "required": [
+              "status"
+            ]
+          }
+        ]
+      }
+    },
+    "responses": {
+      "Status202": {
+        "description": "已持久化，重复提交返回原执行编号",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Accepted"
+            },
+            "examples": {
+              "accepted": {
+                "value": {
+                  "executionId": "run-001"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Status400": {
+        "description": "INVALID_REQUEST",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "examples": {
+              "failure": {
+                "value": {
+                  "code": "INVALID_REQUEST",
+                  "traceId": "trace-1",
+                  "retryable": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "Status401": {
+        "description": "UNAUTHENTICATED",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "examples": {
+              "failure": {
+                "value": {
+                  "code": "UNAUTHENTICATED",
+                  "traceId": "trace-1",
+                  "retryable": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "Status403": {
+        "description": "FORBIDDEN",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "examples": {
+              "failure": {
+                "value": {
+                  "code": "FORBIDDEN",
+                  "traceId": "trace-1",
+                  "retryable": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "Status409": {
+        "description": "IDEMPOTENCY_CONFLICT",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "examples": {
+              "failure": {
+                "value": {
+                  "code": "IDEMPOTENCY_CONFLICT",
+                  "traceId": "trace-1",
+                  "retryable": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "Status503": {
+        "description": "UNAVAILABLE",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "examples": {
+              "failure": {
+                "value": {
+                  "code": "UNAVAILABLE",
+                  "traceId": "trace-1",
+                  "retryable": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "Status200": {
+        "description": "执行状态",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Execution"
+            },
+            "examples": {
+              "queued": {
+                "value": {
+                  "executionId": "run-001",
+                  "status": "queued",
+                  "progress": 0
+                }
+              },
+              "running": {
+                "value": {
+                  "executionId": "run-001",
+                  "status": "running",
+                  "progress": 40
+                }
+              },
+              "succeeded": {
+                "value": {
+                  "executionId": "run-001",
+                  "status": "succeeded",
+                  "progress": 100,
+                  "output": {
+                    "byteSize": 1024,
+                    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                    "contentType": "image/png"
+                  }
+                }
+              },
+              "failed": {
+                "value": {
+                  "executionId": "run-001",
+                  "status": "failed",
+                  "progress": 40,
+                  "error": {
+                    "code": "GRANT_EXPIRED",
+                    "traceId": "trace-1",
+                    "retryable": false
+                  }
+                }
+              },
+              "cancelled": {
+                "value": {
+                  "executionId": "run-001",
+                  "status": "cancelled",
+                  "progress": 40
+                }
+              }
+            }
+          }
+        }
+      },
+      "Status404": {
+        "description": "NOT_FOUND",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "examples": {
+              "failure": {
+                "value": {
+                  "code": "NOT_FOUND",
+                  "traceId": "trace-1",
+                  "retryable": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "CancelRequested": {
+        "description": "取消请求已受理，以最终执行状态为准",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Accepted"
+            },
+            "examples": {
+              "accepted": {
+                "value": {
+                  "executionId": "run-001"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -3,6 +3,7 @@ import type { ToolsInput } from '@mastra/core/agent';
 import { Mastra } from '@mastra/core/mastra';
 import { z } from 'zod';
 import { agentProfiles } from '../agent-profiles.js';
+import { createConfiguredAgents } from '../agent-config.js';
 import { courseSkillsMetadata, getCourseSkillsWorkspace } from '../course-skills.js';
 import { createCourseTools } from '../course-tools.js';
 import { createScrmGateway, studioProfileInstructions } from '../gateway.js';
@@ -64,9 +65,16 @@ const agents = Object.fromEntries(
   ]),
 );
 
+// L2 配置驱动：agents.json 里声明的 Agent 在这里合并进来。
+// 内置两个仍由 agentProfiles 构造，配置不能覆盖它们的 id；删掉这段即回到纯硬编码。
+const studioAgents: Record<string, Agent> = {
+  ...agents,
+  ...createConfiguredAgents({ reservedIds: Object.keys(agents) }),
+};
+
 export const mastra = new Mastra({
   ...(await qualityMastraConfig()),
-  agents,
+  agents: studioAgents,
   ...(fourSourceRag ? { workflows: { 'unified-four-source-reply': unifiedReplyWorkflow } } : {}),
   gateways: { scrm: createScrmGateway({ fourSourceRag }) },
   logger: false,

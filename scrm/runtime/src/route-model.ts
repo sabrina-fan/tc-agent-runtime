@@ -28,6 +28,7 @@ export function createRouteModel(
     maxRequests?: number;
     jsonObject?: boolean;
     prepareToolResults?: (messages: Record<string, unknown>[]) => void;
+    prepareRequestBody?: (body: Record<string, unknown>) => void;
   },
 ) {
   const record: TransportRecord = {
@@ -81,6 +82,7 @@ export function createRouteModel(
       if (options.jsonObject) body.response_format = { type: 'json_object' };
       if (route.thinkingFormat === 'bailian') body.enable_thinking = options.thinking ?? false;
       else body.thinking = { type: options.thinking ? 'enabled' : 'disabled' };
+      options.prepareRequestBody?.(body);
       record.requestCount++;
       completed = false;
       record.status = 'running';

@@ -11,6 +11,7 @@ const tests = [
   'src/test-loopback-only.test.mjs',
   'src/image-understanding.test.ts', 'src/wecom-archive-client.test.ts', 'src/wecom-conversation.test.ts', 'src/guide-answer-match.test.ts', 'src/qa.test.ts', 'src/course.test.ts', 'src/quality.test.ts',
   'src/sidebar-origin.test.ts', 'src/sidebar-contract.test.ts', 'src/platform-sidebar-wire.test.ts', 'src/platform.test.ts', 'src/platform-sse.test.ts', 'src/platform-answer.test.ts', 'src/platform-studio-model.test.ts', 'src/history-search.test.ts', 'src/history-media.test.ts',
+  'src/agent-config.test.ts', 'src/commerce-search.test.ts', 'src/chat-gateway.test.ts', 'src/e2e-gateway.test.ts', 'src/followup-suggestions.test.ts', 'src/catalog-mcp.test.ts', 'src/catalog-tools.test.ts',
   'src/lifecycle.test.ts', 'src/lifecycle-viewer.test.ts', 'src/student-mock.test.ts', 'src/course-time.test.ts',
   'src/course-eval-core.test.ts', 'src/production-config.test.ts', 'src/private-file.test.ts', 'src/langfuse.test.ts', 'src/langfuse-evaluation.test.ts', 'src/quality-acceptance.test.ts', 'src/learner-context.test.ts', 'src/quality-storage.test.ts',
   'src/run-foundation.test.ts', 'src/assistant-v1-api.test.ts', 'src/local-assistant-v1.test.ts',

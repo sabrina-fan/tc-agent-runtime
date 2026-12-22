@@ -1,0 +1,26 @@
+{
+  "agents": [
+    {
+      "id": "commerce-seller",
+      "name": "带货助手",
+      "description": "面向学员的 AI 带货学习助手：回答抖音、小红书等平台的带货问题，提供选品建议与文案草稿，联网检索公开来源。",
+      "audience": "learner",
+      "promptFile": "commerce-seller.v0.5.md",
+      "model": "ark/doubao-seed-2-1-lite-260915",
+      "maxSteps": 16,
+      "tools": ["catalog-products", "commerce-web-search"]
+    },
+    {
+      "id": "followup-suggester",
+      "name": "追问建议器",
+      "description": "会话结束后根据最近一轮问答生成 2 条追问建议，供前端「继续问」展示。轻量任务：无工具、单步、小输出。",
+      "audience": "learner",
+      "promptFile": "followup-suggester.v0.1.md",
+      "model": "bailian/deepseek-v4.1-flash",
+      "thinking": false,
+      "maxSteps": 1,
+      "temperature": 0.6,
+      "tools": []
+    }
+  ]
+}

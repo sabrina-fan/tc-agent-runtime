@@ -12,8 +12,12 @@ import { localLangfuse } from './langfuse.js';
 
 test('sequential request owners export after the previous exporter shuts down', async () => {
   let received = 0;
+  let payload = Buffer.alloc(0);
   const server = createServer(async (req, res) => {
-    for await (const _chunk of req) { /* Drain OTLP without recording payloads. */ }
+    const chunks: Buffer[] = [];
+    for await (const chunk of req) chunks.push(Buffer.from(chunk));
+    payload = Buffer.concat(chunks);
+    if (req.headers['content-encoding'] === 'gzip') payload = (await import('node:zlib')).gunzipSync(payload);
     if (req.url === '/api/public/otel/v1/traces') received++;
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end('{}');
@@ -50,6 +54,8 @@ test('sequential request owners export after the previous exporter shuts down', 
           } as unknown as AnyExportedSpan,
         });
         await exporter.flush();
+        const expected = String(index).padStart(32, '0');
+        assert.ok(payload.includes(expected) || payload.includes(Buffer.from(expected, 'hex')), 'OTLP 缺少原始追踪号');
         assert(received > before, `request ${index} must export to the local OTLP receiver`);
       } finally {
         await exporter.shutdown();

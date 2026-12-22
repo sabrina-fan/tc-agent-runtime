@@ -93,7 +93,7 @@ def main():
     with tarfile.open(fileobj=io.BytesIO(snapshot), mode="r:") as archive:
         for entry in archive:
             name = entry.name
-            application = name.startswith(APPLICATION) or name == "scrm/runtime/package.json"
+            application = name.startswith(APPLICATION) or name in ("scrm/runtime/package.json", "scrm/runtime/agents.json")
             dependency = any(name == path or name.startswith(path + "/") for path in dependency_paths)
             if not application and not dependency:
                 continue
